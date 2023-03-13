@@ -142,7 +142,8 @@ const addNavHead = (el) => {
     --secondary-color-selected: #1da894;
     --header-font-color: #E1E1FF;
     --font-color: #292A2D;
-    --bg-color: white;
+    --bg-color: #FFFFFF;
+    --bg-color-selected: #e6e6e6;
     --border-color: #E1E1FF;
     --font-size-large: 1.125rem;
     --font-size-medium: 1rem;
@@ -157,6 +158,7 @@ const addNavHead = (el) => {
     --header-font-color: #E1E1FF;
     --font-color: #E1E1FF;
     --bg-color: #292A2D;
+    --bg-color-selected: #212224;
     --border-color: #202124;
     --font-size-large: 1.125rem;
     --font-size-medium: 1rem;
@@ -277,7 +279,7 @@ html, body{
         user-select: none; /* Standard syntax */
         overflow: hidden;
         max-width: 40px;
-        transition: max-width 1s;
+        transition: max-width 0.3s;
     }
 
     @media (max-width: 750px) {
@@ -299,7 +301,7 @@ html, body{
 
     .nav:hover, .nav.active {
         max-width: 1000px;
-        transition: max-width 1s;
+        transition: max-width 0.5s;
     }
 
     .nav-head {
@@ -318,6 +320,9 @@ html, body{
         align-items: center;
     }
 
+    .nav-head:hover .nav-head-click{
+        background-color: var(--bg-color-selected);
+    }
 
     .nav-label {
         overflow: hidden;
