@@ -1,152 +1,391 @@
 <script setup>
 import { ref } from 'vue';
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
-import Dropdown from '@/Components/Dropdown.vue';
-import DropdownLink from '@/Components/DropdownLink.vue';
-import NavLink from '@/Components/NavLink.vue';
-import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
-import { Link } from '@inertiajs/vue3';
+document.documentElement.setAttribute('data-theme', 'dark');
 
-const showingNavigationDropdown = ref(false);
+const sidebar = ref(null);
+
+const navToggle = () => {
+    sidebar.value.classList.toggle('active');
+};
+
+const navHeads = ref([]);
+
+const navClicked = (index) => {
+    for (let i = 0; i < navHeads.value.length; i++) {
+        if(i == index) {
+            navHeads.value[i].classList.toggle('active');
+        }
+        else{
+            navHeads.value[i].classList.remove('active');
+        }
+    }
+};
+
+const addNavHead = (el) => {
+  navHeads.value.push(el);
+}
 </script>
 
 <template>
-    <div>
-        <div class="min-h-screen bg-gray-100">
-            <nav class="bg-white border-b border-gray-100">
-                <!-- Primary Navigation Menu -->
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex justify-between h-16">
-                        <div class="flex">
-                            <!-- Logo -->
-                            <div class="shrink-0 flex items-center">
-                                <Link :href="route('dashboard')">
-                                    <ApplicationLogo
-                                        class="block h-9 w-auto fill-current text-gray-800"
-                                    />
-                                </Link>
-                            </div>
+    <div class="view">
+        <div class="grid">
+            <header class="header">
 
-                            <!-- Navigation Links -->
-                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                                <NavLink :href="route('dashboard')" :active="route().current('dashboard')">
-                                    Dashboard
-                                </NavLink>
-                            </div>
-                        </div>
-
-                        <div class="hidden sm:flex sm:items-center sm:ml-6">
-                            <!-- Settings Dropdown -->
-                            <div class="ml-3 relative">
-                                <Dropdown align="right" width="48">
-                                    <template #trigger>
-                                        <span class="inline-flex rounded-md">
-                                            <button
-                                                type="button"
-                                                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150"
-                                            >
-                                                {{ $page.props.auth.user.name }}
-
-                                                <svg
-                                                    class="ml-2 -mr-0.5 h-4 w-4"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    viewBox="0 0 20 20"
-                                                    fill="currentColor"
-                                                >
-                                                    <path
-                                                        fill-rule="evenodd"
-                                                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                                        clip-rule="evenodd"
-                                                    />
-                                                </svg>
-                                            </button>
-                                        </span>
-                                    </template>
-
-                                    <template #content>
-                                        <DropdownLink :href="route('profile.edit')"> Profile </DropdownLink>
-                                        <DropdownLink :href="route('logout')" method="post" as="button">
-                                            Log Out
-                                        </DropdownLink>
-                                    </template>
-                                </Dropdown>
-                            </div>
-                        </div>
-
-                        <!-- Hamburger -->
-                        <div class="-mr-2 flex items-center sm:hidden">
-                            <button
-                                @click="showingNavigationDropdown = !showingNavigationDropdown"
-                                class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out"
-                            >
-                                <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                                    <path
-                                        :class="{
-                                            hidden: showingNavigationDropdown,
-                                            'inline-flex': !showingNavigationDropdown,
-                                        }"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M4 6h16M4 12h16M4 18h16"
-                                    />
-                                    <path
-                                        :class="{
-                                            hidden: !showingNavigationDropdown,
-                                            'inline-flex': showingNavigationDropdown,
-                                        }"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M6 18L18 6M6 6l12 12"
-                                    />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
+                <div class="logo-box">
+                    <img class="logo-image-large" src="storage/basicall/logo-large.svg" alt="Logo">
+                    <img class="logo-image-small" src="storage/basicall/logo-small.png" alt="Logo">
                 </div>
 
-                <!-- Responsive Navigation Menu -->
-                <div
-                    :class="{ block: showingNavigationDropdown, hidden: !showingNavigationDropdown }"
-                    class="sm:hidden"
-                >
-                    <div class="pt-2 pb-3 space-y-1">
-                        <ResponsiveNavLink :href="route('dashboard')" :active="route().current('dashboard')">
-                            Dashboard
-                        </ResponsiveNavLink>
-                    </div>
-
-                    <!-- Responsive Settings Options -->
-                    <div class="pt-4 pb-1 border-t border-gray-200">
-                        <div class="px-4">
-                            <div class="font-medium text-base text-gray-800">
-                                {{ $page.props.auth.user.name }}
-                            </div>
-                            <div class="font-medium text-sm text-gray-500">{{ $page.props.auth.user.email }}</div>
-                        </div>
-
-                        <div class="mt-3 space-y-1">
-                            <ResponsiveNavLink :href="route('profile.edit')"> Profile </ResponsiveNavLink>
-                            <ResponsiveNavLink :href="route('logout')" method="post" as="button">
-                                Log Out
-                            </ResponsiveNavLink>
-                        </div>
-                    </div>
+                <div class="header-nav-toggle" v-on:click="() => navToggle()">
+                    <img src="storage/basicall/arrow.png">
                 </div>
-            </nav>
 
-            <!-- Page Heading -->
-            <header class="bg-white shadow" v-if="$slots.header">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                    <slot name="header" />
+                <div class="header-login-box">
+                    <img src="storage/basicall/arrow.png">
                 </div>
+
             </header>
+            <nav class="nav" ref="sidebar">
 
-            <!-- Page Content -->
-            <main>
+                <div class="nav-head" :ref="addNavHead">
+                    <div class="nav-head-click" v-on:click="() => navClicked(0)">
+                        <img src="storage/basicall/logo-small.png">
+
+                        <span class="nav-label">Agent beheer
+                            <img src="storage/basicall/arrow.png">
+                        </span>
+                    </div>
+
+                    <div class="nav-items">
+                        <a class="nav-item" href="#">Account Rechten</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                    </div>
+                </div>
+
+                <div class="nav-head" :ref="addNavHead">
+                    <span class="nav-head-click" v-on:click="() => navClicked(1)">
+                        <img src="storage/basicall/logo-small.png">
+
+                        <span class="nav-label">Callcenter beheer
+                            <img src="storage/basicall/arrow.png">
+                        </span>
+                    </span>
+
+                    <div class="nav-items">
+                        <a class="nav-item" href="#">Account Rechten</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                    </div>
+                </div>
+
+                <div class="nav-head" :ref="addNavHead">
+                    <span class="nav-head-click" v-on:click="() => navClicked(2)">
+                        <img src="storage/basicall/logo-small.png">
+
+                        <span class="nav-label">Callcenter beheer
+                            <img src="storage/basicall/arrow.png">
+                        </span>
+                    </span>
+
+                    <div class="nav-items">
+                        <a class="nav-item" href="#">Account Rechten</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Account Rechten</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                    </div>
+                </div>
+
+                <div class="nav-head" :ref="addNavHead">
+                    <span class="nav-head-click" v-on:click="() => navClicked(3)">
+                        <img src="storage/basicall/logo-small.png">
+
+                        <span class="nav-label">Callcenter beheer
+                            <img src="storage/basicall/arrow.png">
+                        </span>
+                    </span>
+
+                    <div class="nav-items">
+                        <a class="nav-item" href="#">Account Rechten</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                        <a class="nav-item" href="#">Projecten Toewijzen</a>
+                    </div>
+                </div>
+
+            </nav>
+            <main class="main">
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
                 <slot />
             </main>
+            <footer class="footer">
+                <p>Basicall 2023</p>
+            </footer>
         </div>
     </div>
 </template>
+
+<style>
+
+:root {
+    --primary-color: #21334E;
+    --primary-color-selected: #1a293e;
+    --secondary-color: #24D2B9;
+    --secondary-color-selected: #1da894;
+    --header-font-color: #E1E1FF;
+    --font-color: #292A2D;
+    --bg-color: white;
+    --border-color: #E1E1FF;
+    --font-size-large: 1.125rem;
+    --font-size-medium: 1rem;
+    --font-size-small: 0.875rem;
+}
+
+[data-theme="dark"] {
+    --primary-color: #202124;
+    --primary-color-selected: #1a1a1d;
+    --secondary-color: #24D2B9;
+    --secondary-color-selected: #1da894;
+    --header-font-color: #E1E1FF;
+    --font-color: #E1E1FF;
+    --bg-color: #292A2D;
+    --border-color: #202124;
+    --font-size-large: 1.125rem;
+    --font-size-medium: 1rem;
+    --font-size-small: 0.875rem;
+}
+
+html, body{
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    font-size: var(--font-size-large);
+}
+
+    .view {
+        height: 100svh;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    /* Define CSS Grid layout */
+    .grid {
+        display: grid;
+        height: 100%;
+        grid-template-columns: fit-content(100%) 1fr;
+        grid-template-rows: fit-content(100%) 1fr fit-content(100%);
+        grid-template-areas:
+          "header header"
+          "left main"
+          "left footer";
+        margin: 0;
+    }
+
+
+
+
+    /* Define header styles */
+    .header {
+        grid-area: header;
+        display: flex;
+        background-color: var(--primary-color);
+        color: var(--header-font-color);
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* IE 10 and IE 11 */
+        user-select: none; /* Standard syntax */
+    }
+
+
+    .header-nav-toggle {
+        padding: 5px;
+    }
+
+    .header-nav-toggle img {
+        height: 30px;
+    }
+
+    .header-nav-toggle:hover {
+        background-color: var(--primary-color-selected);
+        cursor: pointer;
+    }
+
+
+
+    .header-login-box {
+        margin-left: auto;
+        padding: 5px;
+    }
+
+    .header-login-box img {
+        height: 30px;
+    }
+
+    .header-login-box:hover {
+        background-color: var(--primary-color-selected);
+        cursor: pointer;
+    }
+
+
+
+
+    .logo-box {
+        padding: 5px;
+    }
+
+    .logo-box img {
+        height: 30px;
+    }
+
+    .logo-box:hover {
+        background-color: var(--primary-color-selected);
+        cursor: pointer;
+    }
+
+    .logo-image-small {
+        display: none;
+    }
+
+
+    @media (max-width: 750px) {
+        .logo-image-large {
+            display: none;
+        }
+        .logo-image-small {
+            display: block;
+            height: 30px;
+        }
+    }
+
+
+
+
+    /* Define left menu styles */
+    .nav {
+        grid-area: left;
+        display: flex;
+        flex-direction: column;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* IE 10 and IE 11 */
+        user-select: none; /* Standard syntax */
+        overflow: hidden;
+        max-width: 40px;
+        transition: max-width 1s;
+    }
+
+    @media (max-width: 750px) {
+        .nav {
+            max-width: 100svw;
+        }
+        .nav:not(.active) {
+            max-width: 0px;
+        }
+        .main, .footer {
+            display: none;
+        }
+        .nav:not(.active) ~ .main,
+        .nav:not(.active) ~ .footer {
+            display: block;
+        }
+    }
+
+
+    .nav:hover, .nav.active {
+        max-width: 1000px;
+        transition: max-width 1s;
+    }
+
+    .nav-head {
+        cursor: pointer;
+        padding-top: 10px;
+    }
+
+    .nav-head img {
+        display: inline;
+        padding: 5px;
+        height: 40px;
+    }
+
+    .nav-head-click {
+        display: flex;
+        align-items: center;
+    }
+
+
+    .nav-label {
+        overflow: hidden;
+        display:inline;
+        padding-left: 5px;
+        white-space: nowrap;
+    }
+
+    .nav-label img {
+        height: 20px;
+        transform: rotate(90deg);
+        transition: transform 0.1s;
+    }
+
+    .nav-head.active .nav-head-click .nav-label img {
+        transform: rotate(-90deg);
+    }
+
+    .nav-items {
+        padding-left: 10px;
+        padding-right: 10px;
+        overflow: hidden;
+        white-space: nowrap;
+        max-height: 0;
+        transition: max-height 0.1s;
+        font-size: var(--font-size-medium);
+    }
+
+    .nav:hover .active .nav-items, .nav.active .active .nav-items {
+        max-height: 1000px;
+        transition: max-height 0.5s
+    }
+
+    .nav-item {
+        padding-bottom: 1px;
+        display: block;
+    }
+
+    .nav-item:hover {
+        padding-bottom: 0px;
+        border-bottom: 1px solid var(--secondary-color);
+    }
+
+
+
+
+
+
+
+
+
+
+    /* Define main content styles */
+    .main {
+        grid-area: main;
+        padding: 20px;
+        border-left: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+
+
+
+    /* Define footer styles */
+    .footer {
+        grid-area: footer;
+        padding: 3px;
+        font-size: var(--font-size-small);
+    }
+
+</style>
