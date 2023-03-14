@@ -168,7 +168,7 @@ const addNavHead = (el) => {
 html, body{
     background-color: var(--bg-color);
     color: var(--font-color);
-    font-size: var(--font-size-large);
+    font-size: var(--font-size-medium);
 }
 
     .view {
@@ -307,6 +307,7 @@ html, body{
     .nav-head {
         cursor: pointer;
         padding-top: 10px;
+        font-size: var(--font-size-large);
     }
 
     .nav-head img {
