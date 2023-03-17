@@ -2,10 +2,14 @@
 import { ref } from 'vue';
 document.documentElement.setAttribute('data-theme', 'dark');
 
-const sidebar = ref(null);
-
 const navToggle = () => {
-    sidebar.value.classList.toggle('active');
+    var el = document.getElementById('aside-left');
+    if(el.getAttribute('aria-expanded') == 'true') {
+        el.setAttribute("aria-expanded", false);
+    }
+    else{
+        el.setAttribute("aria-expanded", true);
+    }
 };
 
 const navHeads = ref([]);
@@ -13,10 +17,16 @@ const navHeads = ref([]);
 const navClicked = (index) => {
     for (let i = 0; i < navHeads.value.length; i++) {
         if(i == index) {
-            navHeads.value[i].classList.toggle('active');
+            var expanded = navHeads.value[i].getAttribute("aria-expanded");
+            if(expanded == 'true') {
+                navHeads.value[i].setAttribute("aria-expanded", false);
+            }
+            else{
+                navHeads.value[i].setAttribute("aria-expanded", true);
+            }
         }
         else{
-            navHeads.value[i].classList.remove('active');
+            navHeads.value[i].setAttribute("aria-expanded", false);
         }
     }
 };
@@ -27,371 +37,374 @@ const addNavHead = (el) => {
 </script>
 
 <template>
-    <div class="view">
-        <div class="grid">
-            <header class="header">
+   <div class="grid">
+        <header>
+            <div class="header-box">
+                <img class="logo-image-large" src="storage/basicall/logo-large.svg" alt="Logo">
+                <img class="logo-image-small" src="storage/basicall/logo-small.png" alt="Logo">
+            </div>
 
-                <div class="logo-box">
-                    <img class="logo-image-large" src="storage/basicall/logo-large.svg" alt="Logo">
-                    <img class="logo-image-small" src="storage/basicall/logo-small.png" alt="Logo">
-                </div>
+            <div class="header-box" v-on:click="() => navToggle()">
+                <img src="storage/basicall/arrow.png">
+            </div>
+        </header>
 
-                <div class="header-nav-toggle" v-on:click="() => navToggle()">
-                    <img src="storage/basicall/arrow.png">
-                </div>
+        <aside aria-expanded="false" id="aside-left">
+            <div aria-expanded="false" :ref="addNavHead">
+                <p v-on:click="() => navClicked(0)">
+                    <img src="storage/basicall/logo-small.png">
+                    <span>Agent beheer</span>
+                    <i class="icon">()</i>
+                </p>
 
-                <div class="header-login-box">
-                    <img src="storage/basicall/arrow.png">
-                </div>
+                <ul>
+                    <li>Agenten</li>
+                    <li>Project toewijzen</li>
+                    <li>Account rechten</li>
+                </ul>
+            </div>
 
-            </header>
-            <nav class="nav" ref="sidebar">
+            <div aria-expanded="false" :ref="addNavHead">
+                <p v-on:click="() => navClicked(1)">
+                    <img src="storage/basicall/logo-small.png">
+                    <span>Operatie beheer</span>
+                    <i class="icon">()</i>
+                </p>
 
-                <div class="nav-head" :ref="addNavHead">
-                    <div class="nav-head-click" v-on:click="() => navClicked(0)">
-                        <img src="storage/basicall/logo-small.png">
+                <ul>
+                    <li>Agenten</li>
+                    <li>Project toewijzen</li>
+                    <li>Account rechten</li>
+                </ul>
+            </div>
 
-                        <span class="nav-label">Agent beheer
-                            <img src="storage/basicall/arrow.png">
-                        </span>
-                    </div>
+            <div aria-expanded="false" :ref="addNavHead">
+                <p v-on:click="() => navClicked(2)">
+                    <img src="storage/basicall/logo-small.png">
+                    <span>Project beheer</span>
+                    <i class="icon">()</i>
+                </p>
 
-                    <div class="nav-items">
-                        <a class="nav-item" href="#">Account Rechten</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                    </div>
-                </div>
+                <ul>
+                    <li>Agenten</li>
+                    <li>Project toewijzen</li>
+                    <li>Account rechten</li>
+                </ul>
+            </div>
 
-                <div class="nav-head" :ref="addNavHead">
-                    <span class="nav-head-click" v-on:click="() => navClicked(1)">
-                        <img src="storage/basicall/logo-small.png">
+            <div aria-expanded="false" :ref="addNavHead">
+                <p v-on:click="() => navClicked(3)">
+                    <img src="storage/basicall/logo-small.png">
+                    <span>Rapportages</span>
+                    <i class="icon">()</i>
+                </p>
 
-                        <span class="nav-label">Callcenter beheer
-                            <img src="storage/basicall/arrow.png">
-                        </span>
-                    </span>
+                <ul>
+                    <li>Agenten</li>
+                    <li>Project toewijzen</li>
+                    <li>Account rechten</li>
+                    <li>Agenten</li>
+                    <li>Project toewijzen</li>
+                    <li>Account rechten</li>
+                    <li>Agenten</li>
+                    <li>Project toewijzen</li>
+                    <li>Account rechten</li>
+                    <li>Agenten</li>
+                    <li>resultcode Rapportage</li>
+                    <li>Account rechten</li>
+                </ul>
+            </div>
 
-                    <div class="nav-items">
-                        <a class="nav-item" href="#">Account Rechten</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                    </div>
-                </div>
+            <div aria-expanded="false" :ref="addNavHead">
+                <p v-on:click="() => navClicked(4)">
+                    <img src="storage/basicall/logo-small.png">
+                    <span>Callcenter beheer</span>
+                    <i class="icon">()</i>
+                </p>
 
-                <div class="nav-head" :ref="addNavHead">
-                    <span class="nav-head-click" v-on:click="() => navClicked(2)">
-                        <img src="storage/basicall/logo-small.png">
+                <ul>
+                    <li>Agenten</li>
+                    <li>Project toewijzen</li>
+                    <li>Account rechten</li>
+                </ul>
+            </div>
 
-                        <span class="nav-label">Callcenter beheer
-                            <img src="storage/basicall/arrow.png">
-                        </span>
-                    </span>
+            <div aria-expanded="false" :ref="addNavHead">
+                <p v-on:click="() => navClicked(5)">
+                    <img src="storage/basicall/logo-small.png">
+                    <span>Instellingen</span>
+                    <i class="icon">()</i>
+                </p>
 
-                    <div class="nav-items">
-                        <a class="nav-item" href="#">Account Rechten</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Account Rechten</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                    </div>
-                </div>
+                <ul>
+                    <li>Agenten</li>
+                    <li>Project toewijzen</li>
+                    <li>Account rechten</li>
+                </ul>
+            </div>
+        </aside>
 
-                <div class="nav-head" :ref="addNavHead">
-                    <span class="nav-head-click" v-on:click="() => navClicked(3)">
-                        <img src="storage/basicall/logo-small.png">
+        <aside aria-expanded="false" id="aside-right">
 
-                        <span class="nav-label">Callcenter beheer
-                            <img src="storage/basicall/arrow.png">
-                        </span>
-                    </span>
+        </aside>
 
-                    <div class="nav-items">
-                        <a class="nav-item" href="#">Account Rechten</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                        <a class="nav-item" href="#">Projecten Toewijzen</a>
-                    </div>
-                </div>
-
-            </nav>
-            <main class="main">
-                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-                <slot />
-            </main>
-            <footer class="footer">
-                <p>Basicall 2023</p>
-            </footer>
-        </div>
-    </div>
+        <main>
+            <slot/>
+        </main>
+   </div>
 </template>
 
 <style>
-
 :root {
-    --primary-color: #21334E;
-    --primary-color-selected: #1a293e;
-    --secondary-color: #24D2B9;
-    --secondary-color-selected: #1da894;
-    --header-font-color: #E1E1FF;
-    --font-color: #292A2D;
+    --primary-color-darker: #1B273E;
+    --primary-color: #233250;
+    --primary-color-lighter: #2b4369;
+
+    --secondary-color-darker: #00c6a7;
+    --secondary-color: #24d2b8;
+    --secondary-color-lighter: #77e0cd;
+
+    --bg-color-darker: #F2F2F2;
     --bg-color: #FFFFFF;
-    --bg-color-selected: #e6e6e6;
-    --border-color: #E1E1FF;
-    --font-size-large: 1.125rem;
-    --font-size-medium: 1rem;
-    --font-size-small: 0.875rem;
+
+    --font-color: #000000;
+    --font-color-inverse: #FFFFFF;
+
+  /* Step -10: 4.00px → 4.93px */
+  --step--10: clamp(0.25rem, calc(0.24rem + 0.06vw), 0.31rem);
+
+  /* Step -9: 4.50px → 5.54px */
+  --step--9: clamp(0.28rem, calc(0.27rem + 0.06vw), 0.35rem);
+
+  /* Step -8: 5.07px → 6.24px */
+  --step--8: clamp(0.32rem, calc(0.30rem + 0.07vw), 0.39rem);
+
+  /* Step -7: 5.70px → 7.02px */
+  --step--7: clamp(0.36rem, calc(0.34rem + 0.08vw), 0.44rem);
+
+  /* Step -6: 6.41px → 7.89px */
+  --step--6: clamp(0.40rem, calc(0.38rem + 0.09vw), 0.49rem);
+
+  /* Step -5: 7.21px → 8.88px */
+  --step--5: clamp(0.45rem, calc(0.43rem + 0.10vw), 0.56rem);
+
+  /* Step -4: 8.12px → 9.99px */
+  --step--4: clamp(0.51rem, calc(0.49rem + 0.12vw), 0.62rem);
+
+  /* Step -3: 9.13px → 11.24px */
+  --step--3: clamp(0.57rem, calc(0.55rem + 0.13vw), 0.70rem);
+
+  /* Step -2: 10.27px → 12.64px */
+  --step--2: clamp(0.64rem, calc(0.61rem + 0.15vw), 0.79rem);
+
+  /* Step -1: 11.56px → 14.22px */
+  --step--1: clamp(0.72rem, calc(0.69rem + 0.16vw), 0.89rem);
+
+  /* Step 0: 13.00px → 16.00px */
+  --step-0: clamp(0.81rem, calc(0.78rem + 0.19vw), 1.00rem);
+
+  /* Step 1: 14.63px → 18.00px */
+  --step-1: clamp(0.91rem, calc(0.88rem + 0.21vw), 1.13rem);
+
+  /* Step 2: 16.45px → 20.25px */
+  --step-2: clamp(1.03rem, calc(0.98rem + 0.23vw), 1.27rem);
+
+  /* Step 3: 18.51px → 22.78px */
+  --step-3: clamp(1.16rem, calc(1.11rem + 0.26vw), 1.42rem);
+
+  /* Step 4: 20.82px → 25.63px */
+  --step-4: clamp(1.30rem, calc(1.25rem + 0.30vw), 1.60rem);
+
+  /* Step 5: 23.43px → 28.83px */
+  --step-5: clamp(1.46rem, calc(1.40rem + 0.33vw), 1.80rem);
+
+  /* Step 6: 26.35px → 32.44px */
+  --step-6: clamp(1.65rem, calc(1.58rem + 0.38vw), 2.03rem);
+
+  /* Step 7: 29.65px → 36.49px */
+  --step-7: clamp(1.85rem, calc(1.77rem + 0.42vw), 2.28rem);
+
+  /* Step 8: 33.36px → 41.05px */
+  --step-8: clamp(2.09rem, calc(2.00rem + 0.47vw), 2.57rem);
+
+  /* Step 9: 37.52px → 46.18px */
+  --step-9: clamp(2.35rem, calc(2.24rem + 0.53vw), 2.89rem);
+
+  /* Step 10: 42.22px → 51.96px */
+  --step-10: clamp(2.64rem, calc(2.53rem + 0.60vw), 3.25rem);
 }
 
 [data-theme="dark"] {
-    --primary-color: #202124;
-    --primary-color-selected: #1a1a1d;
-    --secondary-color: #24D2B9;
-    --secondary-color-selected: #1da894;
-    --header-font-color: #E1E1FF;
-    --font-color: #E1E1FF;
-    --bg-color: #292A2D;
-    --bg-color-selected: #212224;
-    --border-color: #202124;
-    --font-size-large: 1.125rem;
-    --font-size-medium: 1rem;
-    --font-size-small: 0.875rem;
+    --primary-color-darker: #111111;
+    --primary-color: #1F1F1F;
+    --primary-color-lighter: #2B2B2B;
+
+    --secondary-color-darker: #00c6a7;
+    --secondary-color: #24d2b8;
+    --secondary-color-lighter: #77e0cd;
+
+    --bg-color-darker: #050505;
+    --bg-color: #121212;
+
+    --font-color: #F2F2F2;
+    --font-color-inverse: #FFFFFF;
 }
 
-html, body{
-    background-color: var(--bg-color);
+header,
+#aside-left,
+#aside-right {
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+}
+
+.grid {
+    min-height: 100vh;
+    min-height: 100lvh;
+    display: grid;
+    grid-template-areas:
+    "header header header"
+    "aside-left main aside-right";
+    grid-template-columns: fit-content(100%) 1fr;
+    grid-template-rows: fit-content(100%) 1fr fit-content(100%);
+    font-size: var(--step-0);
     color: var(--font-color);
-    font-size: var(--font-size-medium);
+    background-color: var(--bg-color);
 }
 
-    .view {
-        height: 100svh;
-        margin: 0;
-        padding: 0;
-        border: 0;
-    }
-
-    /* Define CSS Grid layout */
-    .grid {
-        display: grid;
-        height: 100%;
-        grid-template-columns: fit-content(100%) 1fr;
-        grid-template-rows: fit-content(100%) 1fr fit-content(100%);
-        grid-template-areas:
-          "header header"
-          "left main"
-          "left footer";
-        margin: 0;
-    }
+header {
+    grid-area: header;
+    display: flex;
+    height: var(--step-9);
+    color: var(--font-color-inverse);
+    background-color: var(--primary-color);
+}
 
 
+.header-box {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    height: 100%;
+    padding-left: var(--step--5);
+    padding-right: var(--step--5);
+}
 
+.header-box img {
+    height: var(--step-7);
+}
 
-    /* Define header styles */
-    .header {
-        grid-area: header;
-        display: flex;
-        background-color: var(--primary-color);
-        color: var(--header-font-color);
-        -webkit-user-select: none; /* Safari */
-        -ms-user-select: none; /* IE 10 and IE 11 */
-        user-select: none; /* Standard syntax */
-    }
+.header-box:hover {
+    background-color: var(--primary-color-lighter);
+    cursor: pointer;
+}
 
+.logo-image-small {
+    display: none;
+}
 
-    .header-nav-toggle {
-        padding: 5px;
-    }
+#aside-right {
+    grid-area: aside-right;
 
-    .header-nav-toggle img {
-        height: 30px;
-    }
+}
 
-    .header-nav-toggle:hover {
-        background-color: var(--primary-color-selected);
-        cursor: pointer;
-    }
+#aside-left {
+    grid-area: aside-left;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: var(--step-10);
+    font-size: var(--step-2);
+    padding-top: 20px;
+    transition: max-width 0.5s;
+}
 
+#aside-left img{
+    padding: var(--step--5);
+    display: inline;
+    width: var(--step-10);
+}
 
+#aside-left div p:hover {
+    cursor: pointer;
+    background-color: var(--bg-color-darker);
+}
 
-    .header-login-box {
-        margin-left: auto;
-        padding: 5px;
-    }
+#aside-left[aria-expanded='true'],
+#aside-left:hover {
+    max-width: 1000px;
+}
 
-    .header-login-box img {
-        height: 30px;
-    }
+#aside-left div ul {
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: pointer;
+    padding-left: var(--step-0);
+    font-size: var(--step-1);
+    max-height: 0;
+    transition: max-height 0.1s;
+}
 
-    .header-login-box:hover {
-        background-color: var(--primary-color-selected);
-        cursor: pointer;
-    }
+#aside-left:hover div[aria-expanded='true'] ul,
+#aside-left[aria-expanded='true'] div[aria-expanded='true'] ul {
+    max-height: 1000px;
+    transition: max-height 0.5s;
+}
 
-
-
-
-    .logo-box {
-        padding: 5px;
-    }
-
-    .logo-box img {
-        height: 30px;
-    }
-
-    .logo-box:hover {
-        background-color: var(--primary-color-selected);
-        cursor: pointer;
-    }
-
-    .logo-image-small {
-        display: none;
-    }
-
-
-    @media (max-width: 750px) {
-        .logo-image-large {
-            display: none;
-        }
-        .logo-image-small {
-            display: block;
-            height: 30px;
-        }
-    }
+#aside-left div ul li:hover{
+    text-decoration: underline;
+    text-decoration-color: var(--secondary-color);
+}
 
 
 
-
-    /* Define left menu styles */
-    .nav {
-        grid-area: left;
-        display: flex;
-        flex-direction: column;
-        -webkit-user-select: none; /* Safari */
-        -ms-user-select: none; /* IE 10 and IE 11 */
-        user-select: none; /* Standard syntax */
-        overflow: hidden;
-        max-width: 40px;
-        transition: max-width 0.3s;
-    }
-
-    @media (max-width: 750px) {
-        .nav {
-            max-width: 100svw;
-        }
-        .nav:not(.active) {
-            max-width: 0px;
-        }
-        .main, .footer {
-            display: none;
-        }
-        .nav:not(.active) ~ .main,
-        .nav:not(.active) ~ .footer {
-            display: block;
-        }
-    }
+main {
+    border-left: 1px solid var(--bg-color-darker);
+    border-right: 1px solid var(--bg-color-darker);
+    padding: var(--step--5);
+}
 
 
-    .nav:hover, .nav.active {
-        max-width: 1000px;
-        transition: max-width 0.5s;
-    }
+@media (max-width: 750px) {
 
-    .nav-head {
-        cursor: pointer;
-        padding-top: 10px;
-        font-size: var(--font-size-large);
-    }
+#aside-left div {
+    font-size: var(--step-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-    .nav-head img {
-        display: inline;
-        padding: 5px;
-        height: 40px;
-    }
+#aside-left p {
+    text-align: center;
+    width: 100%;
+}
 
-    .nav-head-click {
-        display: flex;
-        align-items: center;
-    }
+#aside-left div ul {
+    font-size: var(--step-3);
+    text-align: center;
+    width: 100%;
+}
 
-    .nav-head:hover .nav-head-click{
-        background-color: var(--bg-color-selected);
-    }
+.logo-image-large {
+    display: none;
+}
+.logo-image-small {
+    display: block;
+}
 
-    .nav-label {
-        overflow: hidden;
-        display:inline;
-        padding-left: 5px;
-        white-space: nowrap;
-    }
+#aside-left[aria-expanded='false'] {
+    width: 0;
+}
 
-    .nav-label img {
-        height: 20px;
-        transform: rotate(90deg);
-        transition: transform 0.1s;
-    }
+#aside-left[aria-expanded='true'] {
+    grid-column: 1/3;
+}
 
-    .nav-head.active .nav-head-click .nav-label img {
-        transform: rotate(-90deg);
-    }
-
-    .nav-items {
-        padding-left: 10px;
-        padding-right: 10px;
-        overflow: hidden;
-        white-space: nowrap;
-        max-height: 0;
-        transition: max-height 0.1s;
-        font-size: var(--font-size-medium);
-    }
-
-    .nav:hover .active .nav-items, .nav.active .active .nav-items {
-        max-height: 1000px;
-        transition: max-height 0.5s
-    }
-
-    .nav-item {
-        padding-bottom: 1px;
-        display: block;
-    }
-
-    .nav-item:hover {
-        padding-bottom: 0px;
-        border-bottom: 1px solid var(--secondary-color);
-    }
-
-
-
-
-
-
-
-
-
-
-    /* Define main content styles */
-    .main {
-        grid-area: main;
-        padding: 20px;
-        border-left: 1px solid var(--border-color);
-        border-bottom: 1px solid var(--border-color);
-    }
-
-
-
-
-    /* Define footer styles */
-    .footer {
-        grid-area: footer;
-        padding: 3px;
-        font-size: var(--font-size-small);
-    }
+#aside-left[aria-expanded='true'] ~ main,
+#aside-left[aria-expanded='true'] ~ #aside-right,
+#aside-left:hover ~ main,
+#aside-left:hover~ #aside-right {
+    display: none;
+}
+}
 
 </style>
