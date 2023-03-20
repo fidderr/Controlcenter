@@ -39,14 +39,31 @@ const addNavHead = (el) => {
 <template>
    <div class="grid">
         <header>
-            <div class="header-box">
-                <img class="logo-image-large" src="storage/basicall/logo-large.svg" alt="Logo">
-                <img class="logo-image-small" src="storage/basicall/logo-small.png" alt="Logo">
+            <div class="header-box-left">
+                <div class="header-box">
+                    <img class="logo-image-large" src="storage/basicall/logo-large.svg" alt="Logo">
+                    <img class="logo-image-small" src="storage/basicall/logo-small.png" alt="Logo">
+                </div>
+
+                <div class="header-box" v-on:click="() => navToggle()">
+                    <i class="far fa-bars"></i>
+                </div>
             </div>
 
-            <div class="header-box" v-on:click="() => navToggle()">
-                <img src="storage/basicall/arrow.png">
+
+            <div class="header-box-right">
+                <div class="header-box">
+                    <i class="far fa-bell"></i>
+                </div>
+
+                <div class="header-box">
+                    <i class="far fa-user-circle"></i>
+                </div>
             </div>
+
+
+
+
         </header>
 
         <aside aria-expanded="false" id="aside-left">
@@ -207,24 +224,42 @@ header,
 
 header {
     grid-area: header;
-    display: flex;
-    height: var(--step-9);
+    display: grid;
+    grid-template-areas:
+    "header-left header-right";
+    grid-template-columns: 1fr fit-content(100%);
+    max-height: var(--step-10);
     color: var(--font-color-inverse);
     background-color: var(--primary-color);
 }
 
+.header-box-left {
+    grid-area: header-left;
+    display: inline-flex;
+    align-items: center;
+}
+
+
+.header-box-right {
+    grid-area: header-right;
+    display: inline-flex;
+    align-items: center;
+}
+
 
 .header-box {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    width: fit-content;
     height: 100%;
-    padding-left: var(--step--5);
-    padding-right: var(--step--5);
+    padding: var(--step--10) var(--step--5) var(--step--10) var(--step--5);
 }
 
 .header-box img {
     height: var(--step-7);
+}
+
+.header-box i {
+    font-size: var(--step-2);
 }
 
 .header-box:hover {
