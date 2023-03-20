@@ -1,6 +1,9 @@
 <script setup>
 import { ref } from 'vue';
+
 // document.documentElement.setAttribute('data-theme', 'dark');
+
+axios.post('api/menu').then(response => console.log(response));
 
 const navToggle = () => {
     var el = document.getElementById('aside-left');
