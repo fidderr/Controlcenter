@@ -9,6 +9,8 @@ class Menu extends Model
 {
     use HasFactory;
     protected $table = 'menu';
+    protected $primaryKey = 'menu_id';
     public $timestamps = false;
+
     protected $guarded = [];
 }

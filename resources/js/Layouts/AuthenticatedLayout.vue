@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import { Link } from '@inertiajs/vue3';
 
 // document.documentElement.setAttribute('data-theme', 'dark');
 
@@ -50,6 +51,7 @@ const addNavHead = (el) => {
 
                 <div class="header-box" v-on:click="() => navToggle()">
                     <i class="far fa-bars"></i>
+                    <Link :href="route('logout')" method="post" as="button">test</Link>
                 </div>
             </div>
 

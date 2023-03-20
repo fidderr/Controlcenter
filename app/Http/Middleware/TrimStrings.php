@@ -15,5 +15,8 @@ class TrimStrings extends Middleware
         'current_password',
         'password',
         'password_confirmation',
+        'current_wachtwoord',
+        'wachtwoord',
+        'wachtwoord_confirmation',
     ];
 }

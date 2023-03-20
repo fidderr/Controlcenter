@@ -9,6 +9,8 @@ class Hoofdmenu extends Model
 {
     use HasFactory;
     protected $table = 'hoofdmenu';
+    protected $primaryKey = 'hoofdmenu_id';
     public $timestamps = false;
+
     protected $guarded = [];
 }
