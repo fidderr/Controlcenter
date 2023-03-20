@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-document.documentElement.setAttribute('data-theme', 'dark');
+// document.documentElement.setAttribute('data-theme', 'dark');
 
 const navToggle = () => {
     var el = document.getElementById('aside-left');
@@ -52,9 +52,8 @@ const addNavHead = (el) => {
         <aside aria-expanded="false" id="aside-left">
             <div aria-expanded="false" :ref="addNavHead">
                 <p v-on:click="() => navClicked(0)">
-                    <img src="storage/basicall/logo-small.png">
+                    <i class="far fa-users"></i>
                     <span>Agent beheer</span>
-                    <i class="icon">()</i>
                 </p>
 
                 <ul>
@@ -66,74 +65,8 @@ const addNavHead = (el) => {
 
             <div aria-expanded="false" :ref="addNavHead">
                 <p v-on:click="() => navClicked(1)">
-                    <img src="storage/basicall/logo-small.png">
+                    <i class="far fa-users"></i>
                     <span>Operatie beheer</span>
-                    <i class="icon">()</i>
-                </p>
-
-                <ul>
-                    <li>Agenten</li>
-                    <li>Project toewijzen</li>
-                    <li>Account rechten</li>
-                </ul>
-            </div>
-
-            <div aria-expanded="false" :ref="addNavHead">
-                <p v-on:click="() => navClicked(2)">
-                    <img src="storage/basicall/logo-small.png">
-                    <span>Project beheer</span>
-                    <i class="icon">()</i>
-                </p>
-
-                <ul>
-                    <li>Agenten</li>
-                    <li>Project toewijzen</li>
-                    <li>Account rechten</li>
-                </ul>
-            </div>
-
-            <div aria-expanded="false" :ref="addNavHead">
-                <p v-on:click="() => navClicked(3)">
-                    <img src="storage/basicall/logo-small.png">
-                    <span>Rapportages</span>
-                    <i class="icon">()</i>
-                </p>
-
-                <ul>
-                    <li>Agenten</li>
-                    <li>Project toewijzen</li>
-                    <li>Account rechten</li>
-                    <li>Agenten</li>
-                    <li>Project toewijzen</li>
-                    <li>Account rechten</li>
-                    <li>Agenten</li>
-                    <li>Project toewijzen</li>
-                    <li>Account rechten</li>
-                    <li>Agenten</li>
-                    <li>resultcode Rapportage</li>
-                    <li>Account rechten</li>
-                </ul>
-            </div>
-
-            <div aria-expanded="false" :ref="addNavHead">
-                <p v-on:click="() => navClicked(4)">
-                    <img src="storage/basicall/logo-small.png">
-                    <span>Callcenter beheer</span>
-                    <i class="icon">()</i>
-                </p>
-
-                <ul>
-                    <li>Agenten</li>
-                    <li>Project toewijzen</li>
-                    <li>Account rechten</li>
-                </ul>
-            </div>
-
-            <div aria-expanded="false" :ref="addNavHead">
-                <p v-on:click="() => navClicked(5)">
-                    <img src="storage/basicall/logo-small.png">
-                    <span>Instellingen</span>
-                    <i class="icon">()</i>
                 </p>
 
                 <ul>
@@ -318,13 +251,17 @@ header {
     transition: max-width 0.5s;
 }
 
-#aside-left img{
-    padding: var(--step--5);
-    display: inline;
-    width: var(--step-10);
+#aside-left span {
+    font-size: var(--step-3);
+    padding-right: 10px;
 }
 
-#aside-left div p:hover {
+#aside-left i {
+    padding: var(--step--5);
+    font-size: var(--step-5);
+}
+
+#aside-left div p:hover, #aside-left div[aria-expanded='true'] p {
     cursor: pointer;
     background-color: var(--bg-color-darker);
 }
