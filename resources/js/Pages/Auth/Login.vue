@@ -8,7 +8,7 @@ import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
-    naam: '',
+    login: '',
     wachtwoord: '',
 });
 
@@ -25,19 +25,19 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="naam" value="naam" />
+                <InputLabel for="login" value="login" />
 
                 <TextInput
-                    id="naam"
+                    id="login"
                     type="text"
                     class="mt-1 block w-full"
-                    v-model="form.naam"
+                    v-model="form.login"
                     required
                     autofocus
                     autocomplete="username"
                 />
 
-                <InputError class="mt-2" :message="form.errors.naam" />
+                <InputError class="mt-2" :message="form.errors.login" />
             </div>
 
             <div class="mt-4">

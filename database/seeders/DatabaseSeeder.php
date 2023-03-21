@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         $this->call([
-            // AgentSeeder::class,
+            AgentSeeder::class,
         	HoofdmenuSeeder::class,
         	MenuSeeder::class,
             MenuRechtenSeeder::class,

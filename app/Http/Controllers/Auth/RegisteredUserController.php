@@ -32,13 +32,13 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'naam' => 'required|string|max:255|unique:'.Agent::class,
+            'login' => 'required|string|max:255|unique:'.Agent::class,
             'wachtwoord' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
         $user = Agent::create([
-            'naam' => $request->naam,
-            'login' => $request->naam,
+            'naam' => $request->login,
+            'login' => $request->login,
             'wachtwoord' => Hash::make($request->wachtwoord),
         ]);
 

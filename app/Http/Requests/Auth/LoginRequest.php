@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Debugbar;
+use App\Models\Agent;
 
 class LoginRequest extends FormRequest
 {
@@ -29,7 +29,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'naam' => ['required', 'string'],
+            'login' => ['required', 'string'],
             'wachtwoord' => ['required', 'string'],
         ];
     }
@@ -43,14 +43,17 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('naam', 'wachtwoord'))) {
+        $user = Agent::where('login',$this->login)->first();
+
+        if(!$user || !hash::check($this->wachtwoord, $user->wachtwoord)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'naam' => trans('auth.failed'),
+                'login' => trans('auth.failed'),
             ]);
         }
 
+        Auth::login($user);
         RateLimiter::clear($this->throttleKey());
     }
 
@@ -70,7 +73,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'naam' => trans('auth.throttle', [
+            'login' => trans('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),
@@ -82,6 +85,6 @@ class LoginRequest extends FormRequest
      */
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->input('naam')).'|'.$this->ip());
+        return Str::transliterate(Str::lower($this->input('login')).'|'.$this->ip());
     }
 }
