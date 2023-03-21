@@ -4,7 +4,12 @@ import { Link } from '@inertiajs/vue3';
 
 // document.documentElement.setAttribute('data-theme', 'dark');
 
-axios.post('api/menu').then(response => console.log(response));
+const hoofdmenus = ref({});
+
+const fetchHoofdmenus = () => {
+    axios.post('api/sidebar').then(response => hoofdmenus.value = response.data);
+};
+fetchHoofdmenus();
 
 const navToggle = () => {
     var el = document.getElementById('aside-left');
@@ -51,7 +56,6 @@ const addNavHead = (el) => {
 
                 <div class="header-box" v-on:click="() => navToggle()">
                     <i class="far fa-bars"></i>
-                    <Link :href="route('logout')" method="post" as="button">test</Link>
                 </div>
             </div>
 
@@ -62,41 +66,35 @@ const addNavHead = (el) => {
                 </div>
 
                 <div class="header-box">
-                    <i class="far fa-user-circle"></i>
+                    <Link :href="route('logout')" method="post" as="button">
+                        <i class="far fa-user-circle"></i>
+                    </Link>
                 </div>
             </div>
-
-
-
-
         </header>
 
         <aside aria-expanded="false" id="aside-left">
-            <div aria-expanded="false" :ref="addNavHead">
-                <p v-on:click="() => navClicked(0)">
-                    <i class="far fa-users"></i>
-                    <span>Agent beheer</span>
+            <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index" :ref="addNavHead">
+                <p v-on:click="() => navClicked(index)">
+                    <i :class="hoofdmenu.hoofdmenu_icon"></i>
+                    <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
                 </p>
-
                 <ul>
-                    <li>Agenten</li>
-                    <li>Project toewijzen</li>
-                    <li>Account rechten</li>
+                   <li v-for="menu in hoofdmenu.Menus">{{ menu.menu_naam_web }}</li>
                 </ul>
             </div>
 
-            <div aria-expanded="false" :ref="addNavHead">
-                <p v-on:click="() => navClicked(1)">
+            <!-- <div aria-expanded="false" :ref="addNavHead">
+                <p v-on:click="() => navClicked(0)">
                     <i class="far fa-users"></i>
                     <span>Operatie beheer</span>
                 </p>
-
                 <ul>
                     <li>Agenten</li>
                     <li>Project toewijzen</li>
                     <li>Account rechten</li>
                 </ul>
-            </div>
+            </div> -->
         </aside>
 
         <aside aria-expanded="false" id="aside-right">
@@ -205,6 +203,10 @@ const addNavHead = (el) => {
     --font-color-inverse: #FFFFFF;
 }
 
+* {
+    font-family: "figtree";
+}
+
 header,
 #aside-left,
 #aside-right {
@@ -263,6 +265,10 @@ header {
     height: var(--step-7);
 }
 
+.header-box button {
+    font-size: var(--step-2);
+}
+
 .header-box i {
     font-size: var(--step-2);
 }
@@ -299,6 +305,10 @@ header {
 #aside-left i {
     padding: var(--step--5);
     font-size: var(--step-5);
+    width: var(--step-10);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #aside-left div p:hover, #aside-left div[aria-expanded='true'] p {
@@ -353,6 +363,14 @@ main {
 #aside-left p {
     text-align: center;
     width: 100%;
+}
+
+#aside-left p span{
+    font-size: var(--step-5);
+}
+
+#aside-left i {
+    font-size: var(--step-7);
 }
 
 #aside-left div ul {

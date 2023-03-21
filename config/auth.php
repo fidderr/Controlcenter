@@ -40,6 +40,10 @@ return [
             'driver' => 'session',
             'provider' => 'agent',
         ],
+        'sanctum' => [
+            'driver' => 'sanctum',
+            'provider' => 'agent',
+        ],
     ],
 
     /*

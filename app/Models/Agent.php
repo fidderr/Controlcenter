@@ -28,4 +28,12 @@ class Agent extends Authenticatable
         'wachtwoord'
     ];
 
+    public function isAdmin() {
+        return $this->type == 1;
+    }
+
+    public function isSuperAdmin() {
+        return $this->agent_id == -10;
+    }
+
 }

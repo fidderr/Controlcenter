@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('agent', function (Blueprint $table) {
-            $table->increments('agent_id');
+            $table->integer('agent_id',true);
             $table->string('naam')->nullable();
             $table->string('login',100)->nullable();
             $table->string('wachtwoord')->nullable();

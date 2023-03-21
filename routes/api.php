@@ -19,8 +19,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 
-Route::middleware('guest')->group(function () {
-
-    Route::post('/menu', [Controller::class, 'menu']);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/sidebar', [Controller::class, 'sidebar']);
 
 });

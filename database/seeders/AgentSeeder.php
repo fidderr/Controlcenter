@@ -15,7 +15,7 @@ class AgentSeeder extends Seeder
     public function run(): void
     {
         Agent::create( [
-            'agent_id'=>NULL,
+            'agent_id'=>-10,
             'naam'=>'Basicall',
             'login'=>'bc',
             'wachtwoord'=>'$2y$10$Iesvz/vPehMJx9LiKSYKV.yFOpEXv5kqbmc1KCMj4rOeyXALMtRVG',
