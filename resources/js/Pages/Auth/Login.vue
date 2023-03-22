@@ -20,7 +20,7 @@ const submit = () => {
 </script>
 
 <template>
-    <GuestLayout>
+    <!-- <GuestLayout> -->
         <Head title="Log in" />
 
         <form @submit.prevent="submit">
@@ -61,5 +61,5 @@ const submit = () => {
                 </PrimaryButton>
             </div>
         </form>
-    </GuestLayout>
+    <!-- </GuestLayout> -->
 </template>

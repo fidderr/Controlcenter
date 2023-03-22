@@ -14,12 +14,10 @@ use App\Http\Controllers\Controller;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
-
-
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/sidebar', [Controller::class, 'sidebar']);
+    // Route::get('/user', function (Request $request) {
+    //     return $request->user();
+    // });
 
+    Route::post('/sidebar', [Controller::class, 'sidebar']);
 });
