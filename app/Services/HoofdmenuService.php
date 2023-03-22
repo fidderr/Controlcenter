@@ -3,8 +3,27 @@ namespace App\Services;
 
 use App\Models\Hoofdmenu;
 use Auth;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Cache;
+use Debugbar;
+use App\Models\Menu;
 
 class HoofdmenuService {
+
+    static function setValues() {
+        return Cache::put('sidebar', Hoofdmenu::with(['Menus' => function($query) {
+            $query->select('menu_id', 'route', 'bc_only', 'hoofdmenu_id', 'menu_naam_web')
+            ->with('MenuRechten:rechten_id,type_id');
+        }])->get());
+    }
+
+    static function getValues() {
+        if (Cache::has('sidebar')) {
+            return Cache::get('sidebar');
+        }
+        HoofdmenuService::setValues();
+        return Cache::get('sidebar');
+    }
 
     static function sidebar() {
         $all = false;
@@ -17,60 +36,39 @@ class HoofdmenuService {
             $all = true;
         }
 
-        $menuItems = Hoofdmenu::
-        whereHas(
-            'Menus', function ($query) use ($bc_only, $all) {
-                $query->when(!$bc_only, function($query) {
-                    $query->where('bc_only','=','0');
-                });
-                $query->whereNotIn('menu.hoofdmenu_id',[-1,''])
-                ->select('hoofdmenu_id','menu_id','volgnr','route','bc_only','menu_naam_web')
-                ->when(!$all, function($query) {
-                    $query->whereHas('MenuRechten', function ($query){
-                        $query->select('rechten_id')->where('menu_rechten.type_id','=', Auth::user()->type)
-                        ->where('verborgen','!=','1');
-                   });
-                });
-            }
-        )
-        ->with([
-            'Menus' => function ($query) use ($bc_only, $all) {
-                $query->when(!$bc_only, function($query) {
-                    $query->where('bc_only','=','0');
-                });
-                $query->whereNotIn('menu.hoofdmenu_id',[-1,''])
-                ->select('hoofdmenu_id','menu_id','volgnr','route','bc_only','menu_naam_web')
-                ->when(!$all, function($query) {
-                    $query->whereHas('MenuRechten', function ($query) {
-                        $query->select('rechten_id')->where('menu_rechten.type_id','=', Auth::user()->type)
-                        ->where('verborgen','!=','1');
-                   })
-                   ->with([
-                       'MenuRecht' => function($query) {
-                           $query->select('*')
-                           ->where('menu_rechten.type_id','=', Auth::user()->type)
-                           ->where('verborgen','!=','1')
-                           ->select('menu_id','bewerken','alleen_lezen','verborgen');
-                       }
-                   ]);
-                });
-            }
-        ])
-        ->get()
-        ->sortBy(function ($item,$key) {
-            // $item->hoofdmenu_naam = __('sidebar.'.$item->hoofdmenu_naam);
-            $item->Menus->map(function($item) {
-                // $item->menu_naam_web = __('sidebar.'.$item->menu_naam_web);
-            });
-            return $item;
-        })
-        ->transform(function ($item) {
-            $item->Menus = $item->Menus->sortBy('menu_naam_web', SORT_NATURAL|SORT_FLAG_CASE)->values();
-            return $item;
-        })
-        ->sortBy('hoofdmenu_volgnr', SORT_NATURAL|SORT_FLAG_CASE);
+        $hoofdmenus = HoofdmenuService::getValues();
 
-         return $menuItems;
+        $hCount = count($hoofdmenus);
+        $hc = 0;
+
+        $newHoofdmenus = [];
+        do {
+            $hm = $hoofdmenus[$hc];
+            $mCount = count($hm->Menus);
+            $mc = 0;
+            if ($mCount !== 0) {
+                do {
+                    $m = $hm->Menus[$mc];
+
+                    if($m->MenuRechten->where('type_id',Auth::user()->type)->count() !== 0 || Auth::user()->isAdmin()) {
+                        if(Route::has($m->route)) {
+                            if(!isset($newHoofdmenus[$hc])) {
+                                unset($hm->Menus);
+                                $newHoofdmenus[$hc] = $hm;
+                                $newHoofdmenus[$hc]->Menus = collect();
+
+                            }
+                            unset($m->MenuRechten);
+                            $newHoofdmenus[$hc]->Menus->push($m);
+                        }
+                    }
+                    ++$mc;
+                } while ($mCount > $mc);
+            }
+            ++$hc;
+          } while ($hCount > $hc);
+
+        return $newHoofdmenus;
     }
 
 }

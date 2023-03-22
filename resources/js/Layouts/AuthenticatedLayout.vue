@@ -46,6 +46,7 @@ const addNavHead = (el) => {
 </script>
 
 <template>
+    <keep-alive>
    <div class="grid">
         <header>
             <div class="header-box-left">
@@ -80,7 +81,9 @@ const addNavHead = (el) => {
                     <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
                 </p>
                 <ul>
-                   <li v-for="menu in hoofdmenu.Menus">{{ menu.menu_naam_web }}</li>
+                   <li v-for="menu in hoofdmenu.Menus">
+                    <Link :href="route(menu.route)" method="get" as="button">{{ menu.menu_naam_web }}</Link>
+                   </li>
                 </ul>
             </div>
 
@@ -105,6 +108,7 @@ const addNavHead = (el) => {
             <slot/>
         </main>
    </div>
+</keep-alive>
 </template>
 
 <style>
@@ -223,7 +227,7 @@ header,
     "header header header"
     "aside-left main aside-right";
     grid-template-columns: fit-content(100%) 1fr;
-    grid-template-rows: fit-content(100%) 1fr fit-content(100%);
+    grid-template-rows: var(--step-10) 1fr fit-content(100%);
     font-size: var(--step-0);
     color: var(--font-color);
     background-color: var(--bg-color);
@@ -291,6 +295,7 @@ header {
     grid-area: aside-left;
     white-space: nowrap;
     overflow: hidden;
+    min-width: var(--step-10);
     max-width: var(--step-10);
     font-size: var(--step-2);
     padding-top: 20px;
@@ -388,6 +393,8 @@ main {
 
 #aside-left[aria-expanded='false'] {
     width: 0;
+    min-width: 0;
+    max-width: 0;
 }
 
 #aside-left[aria-expanded='true'] {
