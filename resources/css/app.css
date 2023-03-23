@@ -226,7 +226,6 @@ header {
     overflow: hidden;
     white-space: nowrap;
     cursor: pointer;
-    padding-left: var(--step-0);
     font-size: var(--step-1);
     max-height: 0;
     transition: max-height 0.1s;
@@ -238,7 +237,15 @@ header {
     transition: max-height 0.5s;
 }
 
-#aside-left div ul li:hover{
+#aside-left div ul li button{
+    display: inline-flex;
+    align-items: left;
+    justify-content: left;
+    padding-left: var(--step-0);
+    width: 100%;
+}
+
+#aside-left div ul li:hover button{
     text-decoration: underline;
     text-decoration-color: var(--secondary-color);
 }
@@ -278,6 +285,10 @@ main {
     font-size: var(--step-3);
     text-align: center;
     width: 100%;
+}
+
+#aside-left div ul li button {
+    justify-content: center;
 }
 
 .logo-image-large {
