@@ -128,11 +128,17 @@ header {
     grid-area: header;
     display: grid;
     grid-template-areas:
-    "header-left header-right";
-    grid-template-columns: 1fr fit-content(100%);
+    "header-logo header-left header-right";
+    grid-template-columns: fit-content(100%) 1fr fit-content(100%);
     max-height: var(--step-10);
     color: var(--font-color-inverse);
     background-color: var(--primary-color);
+}
+
+.header-box-logo {
+    grid-area: header-logo;
+    display: inline-flex;
+    align-items: center;
 }
 
 .header-box-left {

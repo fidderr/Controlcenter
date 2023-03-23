@@ -68,24 +68,27 @@ const navClicked = (index) => {
     <keep-alive>
    <div class="grid">
         <header>
-            <div class="header-box-left">
-                <div class="header-box">
+
+            <div class="header-box-logo">
+                <Link class="header-box" :href="route('/')" method="get" as="button">
                     <img class="logo-image-large" src="storage/basicall/logo-large.svg" alt="Logo">
                     <img class="logo-image-small" src="storage/basicall/logo-small.png" alt="Logo">
-                </div>
+                </Link>
+            </div>
 
-                <div class="header-box" v-on:click="() => navToggle()" v-if="loggedIn">
+            <div class="header-box-left" v-if="loggedIn">
+                <div class="header-box" v-on:click="() => navToggle()">
                     <i class="far fa-bars"></i>
                 </div>
             </div>
 
 
-            <div class="header-box-right">
-                <div class="header-box" v-if="loggedIn">
+            <div class="header-box-right" v-if="loggedIn">
+                <div class="header-box">
                     <i class="far fa-bell"></i>
                 </div>
 
-                <Link class="header-box" :href="route('logout')" method="post" as="button" v-if="loggedIn">
+                <Link class="header-box" :href="route('logout')" method="post" as="button">
                     <i class="far fa-user-circle"></i>
                 </Link>
             </div>
