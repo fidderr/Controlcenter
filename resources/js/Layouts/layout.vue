@@ -1,15 +1,40 @@
 <script setup>
-import { ref } from 'vue';
-import { Link } from '@inertiajs/vue3';
+import { ref, watch } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
+
+var loggedIn = ref(false);
+var hoofdmenus = ref({});
+var navHeads = ref([]);
+
+watch(usePage, (currentValue, oldValue) => {
+    if(currentValue.hasOwnProperty('props')) {
+        if(currentValue.props.auth.user !== null) {
+            loggedIn = true;
+
+            if(!Object.keys(hoofdmenus.value).length) {
+                hoofdmenus.value = {};
+                fetchHoofdmenus();
+            }
+
+            if(currentValue.props.update !== null) {
+                if(currentValue.props.update.includes('sidebar')) {
+                    hoofdmenus.value = {};
+                    fetchHoofdmenus();
+                }
+            }
+        }
+        else{
+            hoofdmenus.value = {};
+            loggedIn = false;
+        }
+    }
+});
 
 // document.documentElement.setAttribute('data-theme', 'dark');
-
-const hoofdmenus = ref({});
 
 const fetchHoofdmenus = () => {
     axios.post('api/sidebar').then(response => hoofdmenus.value = response.data);
 };
-fetchHoofdmenus();
 
 const navToggle = () => {
     var el = document.getElementById('aside-left');
@@ -20,8 +45,6 @@ const navToggle = () => {
         el.setAttribute("aria-expanded", true);
     }
 };
-
-const navHeads = ref([]);
 
 const navClicked = (index) => {
     for (let i = 0; i < navHeads.value.length; i++) {
@@ -39,10 +62,6 @@ const navClicked = (index) => {
         }
     }
 };
-
-const addNavHead = (el) => {
-  navHeads.value.push(el);
-}
 </script>
 
 <template>
@@ -55,25 +74,25 @@ const addNavHead = (el) => {
                     <img class="logo-image-small" src="storage/basicall/logo-small.png" alt="Logo">
                 </div>
 
-                <div class="header-box" v-on:click="() => navToggle()">
+                <div class="header-box" v-on:click="() => navToggle()" v-if="loggedIn">
                     <i class="far fa-bars"></i>
                 </div>
             </div>
 
 
             <div class="header-box-right">
-                <div class="header-box">
+                <div class="header-box" v-if="loggedIn">
                     <i class="far fa-bell"></i>
                 </div>
 
-                <Link class="header-box" :href="route('logout')" method="post" as="button">
+                <Link class="header-box" :href="route('logout')" method="post" as="button" v-if="loggedIn">
                     <i class="far fa-user-circle"></i>
                 </Link>
             </div>
         </header>
 
         <aside aria-expanded="false" id="aside-left">
-            <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index" :ref="addNavHead">
+            <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index" :ref="el => navHeads[index] = el">
                 <p v-on:click="() => navClicked(index)">
                     <i :class="hoofdmenu.hoofdmenu_icon"></i>
                     <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
@@ -84,18 +103,6 @@ const addNavHead = (el) => {
                    </li>
                 </ul>
             </div>
-
-            <!-- <div aria-expanded="false" :ref="addNavHead">
-                <p v-on:click="() => navClicked(0)">
-                    <i class="far fa-users"></i>
-                    <span>Operatie beheer</span>
-                </p>
-                <ul>
-                    <li>Agenten</li>
-                    <li>Project toewijzen</li>
-                    <li>Account rechten</li>
-                </ul>
-            </div> -->
         </aside>
 
         <aside aria-expanded="false" id="aside-right">

@@ -118,7 +118,7 @@ header,
     "header header header"
     "aside-left main aside-right";
     grid-template-columns: fit-content(100%) 1fr;
-    grid-template-rows: var(--step-10) 1fr fit-content(100%);
+    grid-template-rows: fit-content(100%) 1fr fit-content(100%);
     font-size: var(--step-0);
     color: var(--font-color);
     background-color: var(--bg-color);
