@@ -2,23 +2,23 @@
 import { ref, watch } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 
+// document.documentElement.setAttribute('data-theme', 'dark');
+
 var loggedIn = ref(false);
 var hoofdmenus = ref({});
-var navHeads = ref([]);
 
 watch(usePage, (currentValue, oldValue) => {
     if(currentValue.hasOwnProperty('props')) {
         if(currentValue.props.auth.user !== null) {
             loggedIn = true;
+            setSidebar();
 
             if(!Object.keys(hoofdmenus.value).length) {
-                hoofdmenus.value = {};
                 fetchHoofdmenus();
             }
 
             if(currentValue.props.update !== null) {
                 if(currentValue.props.update.includes('sidebar')) {
-                    hoofdmenus.value = {};
                     fetchHoofdmenus();
                 }
             }
@@ -30,10 +30,23 @@ watch(usePage, (currentValue, oldValue) => {
     }
 });
 
-// document.documentElement.setAttribute('data-theme', 'dark');
+const setSidebar = () => {
+    var elements = document.getElementsByClassName("menu-item");
+    for (let i = 0; i < elements.length; i++) {
+        const element = elements[i];
 
-const fetchHoofdmenus = () => {
-    axios.post('api/sidebar').then(response => hoofdmenus.value = response.data);
+        element.setAttribute("aria-current", false);
+        element.parentElement.parentElement.firstChild.setAttribute("aria-expanded", false);
+        if(element.firstChild.value === window.location.href) {
+            element.setAttribute("aria-current", true);
+            element.parentElement.parentElement.firstChild.setAttribute("aria-expanded", true);
+        }
+    }
+};
+
+const fetchHoofdmenus = async () => {
+    await axios.post('api/sidebar').then(response => hoofdmenus.value = response.data);
+    setSidebar();
 };
 
 const navToggle = () => {
@@ -46,26 +59,18 @@ const navToggle = () => {
     }
 };
 
-const navClicked = (index) => {
-    for (let i = 0; i < navHeads.value.length; i++) {
-        if(i == index) {
-            var expanded = navHeads.value[i].getAttribute("aria-expanded");
-            if(expanded == 'true') {
-                navHeads.value[i].setAttribute("aria-expanded", false);
-            }
-            else{
-                navHeads.value[i].setAttribute("aria-expanded", true);
-            }
-        }
-        else{
-            navHeads.value[i].setAttribute("aria-expanded", false);
-        }
+const navClicked = (el) => {
+    var elements = document.getElementsByClassName("hoofdmenu-item");
+    for (let i = 0; i < elements.length; i++) {
+        const element = elements[i];
+        element.setAttribute("aria-expanded", false);
     }
+    el.currentTarget.setAttribute("aria-expanded", true);
 };
 </script>
 
 <template>
-    <keep-alive>
+<keep-alive>
    <div class="grid">
         <header>
 
@@ -77,7 +82,7 @@ const navClicked = (index) => {
             </div>
 
             <div class="header-box-left" v-if="loggedIn">
-                <div class="header-box" v-on:click="() => navToggle()">
+                <div class="header-box" v-on:click="navToggle">
                     <i class="far fa-bars"></i>
                 </div>
             </div>
@@ -95,14 +100,16 @@ const navClicked = (index) => {
         </header>
 
         <aside aria-expanded="false" id="aside-left">
-            <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index" :ref="el => navHeads[index] = el">
-                <p v-on:click="() => navClicked(index)">
+            <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index">
+                <p v-on:click="navClicked" class="hoofdmenu-item">
                     <i :class="hoofdmenu.hoofdmenu_icon"></i>
                     <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
                 </p>
                 <ul>
-                   <li v-for="menu in hoofdmenu.Menus">
-                    <Link :href="route(menu.route)" method="get" as="button">{{ menu.menu_naam_web }}</Link>
+                   <li v-for="menu in hoofdmenu.Menus" class="menu-item">
+                        <Link :href="route(menu.route)" :value="route(menu.route)" method="get" as="button">
+                            {{ menu.menu_naam_web }}
+                        </Link>
                    </li>
                 </ul>
             </div>

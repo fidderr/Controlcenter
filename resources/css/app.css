@@ -212,7 +212,7 @@ header {
     justify-content: center;
 }
 
-#aside-left div p:hover, #aside-left div[aria-expanded='true'] p {
+#aside-left div p:hover, #aside-left div p[aria-expanded='true'] {
     cursor: pointer;
     background-color: var(--bg-color-darker);
 }
@@ -231,8 +231,8 @@ header {
     transition: max-height 0.1s;
 }
 
-#aside-left:hover div[aria-expanded='true'] ul,
-#aside-left[aria-expanded='true'] div[aria-expanded='true'] ul {
+#aside-left:hover div p[aria-expanded='true'] ~ ul,
+#aside-left[aria-expanded='true'] div p[aria-expanded='true'] ~ ul {
     max-height: 1000px;
     transition: max-height 0.5s;
 }
@@ -245,7 +245,7 @@ header {
     width: 100%;
 }
 
-#aside-left div ul li:hover button{
+#aside-left div ul li:hover button, #aside-left div ul li[aria-current='true']{
     text-decoration: underline;
     text-decoration-color: var(--secondary-color);
 }
