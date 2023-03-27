@@ -26,6 +26,10 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('Agenten');
     })->name('agenten');
 
+    Route::get('/agentstatus', function () {
+        return Inertia::render('AgentStatus');
+    })->name('agentstatus');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

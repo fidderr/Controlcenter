@@ -12,6 +12,10 @@
     --secondary-color: #24d2b8;
     --secondary-color-lighter: #77e0cd;
 
+    --action-color-darker: #DA8300;
+    --action-color: #F39200;
+    --action-color-lighter: #FF9F0E;
+
     --bg-color-darker: #F2F2F2;
     --bg-color: #FFFFFF;
 
@@ -86,10 +90,6 @@
     --primary-color-darker: #111111;
     --primary-color: #1F1F1F;
     --primary-color-lighter: #2B2B2B;
-
-    --secondary-color-darker: #00c6a7;
-    --secondary-color: #24d2b8;
-    --secondary-color-lighter: #77e0cd;
 
     --bg-color-darker: #050505;
     --bg-color: #121212;
@@ -212,7 +212,9 @@ header {
     justify-content: center;
 }
 
-#aside-left div p:hover, #aside-left div p[aria-expanded='true'] {
+#aside-left div p:hover,
+#aside-left div p[aria-expanded='true'],
+#aside-left div button[aria-expanded='true']  {
     cursor: pointer;
     background-color: var(--bg-color-darker);
 }
@@ -245,11 +247,15 @@ header {
     width: 100%;
 }
 
-#aside-left div ul li:hover button, #aside-left div ul li[aria-current='true']{
+#aside-left div ul li:hover button{
     text-decoration: underline;
     text-decoration-color: var(--secondary-color);
 }
 
+#aside-left div ul li[aria-current='true']{
+    text-decoration: underline;
+    text-decoration-color: var(--action-color);
+}
 
 
 main {

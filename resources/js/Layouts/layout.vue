@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, computed } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 
 // document.documentElement.setAttribute('data-theme', 'dark');
@@ -31,15 +31,28 @@ watch(usePage, (currentValue, oldValue) => {
 });
 
 const setSidebar = () => {
-    var elements = document.getElementsByClassName("menu-item");
+    var elements = document.getElementsByClassName("hoofdmenu-item");
     for (let i = 0; i < elements.length; i++) {
         const element = elements[i];
+        const children = element.parentElement.getElementsByClassName('menu-item');
 
-        element.setAttribute("aria-current", false);
-        element.parentElement.parentElement.firstChild.setAttribute("aria-expanded", false);
-        if(element.firstChild.value === window.location.href) {
-            element.setAttribute("aria-current", true);
-            element.parentElement.parentElement.firstChild.setAttribute("aria-expanded", true);
+        element.setAttribute("aria-expanded", false);
+
+        if(children.length === 0) {
+            console.log(children, element.value);
+            if(element.firstChild.value === window.location.href) {
+                element.setAttribute("aria-expanded", true);
+            }
+        }
+        else{
+            for (let index = 0; index < children.length; index++) {
+                const childElement = children[index];
+                childElement.setAttribute("aria-current", false);
+                if(childElement.firstChild.value === window.location.href) {
+                    childElement.setAttribute("aria-current", true);
+                    element.setAttribute("aria-expanded", true);
+                }
+            }
         }
     }
 };
@@ -101,17 +114,27 @@ const navClicked = (el) => {
 
         <aside aria-expanded="false" id="aside-left">
             <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index">
-                <p v-on:click="navClicked" class="hoofdmenu-item">
-                    <i :class="hoofdmenu.hoofdmenu_icon"></i>
-                    <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
-                </p>
-                <ul>
-                   <li v-for="menu in hoofdmenu.Menus" class="menu-item">
-                        <Link :href="route(menu.route)" :value="route(menu.route)" method="get" as="button">
-                            {{ menu.menu_naam_web }}
+                <div v-if="hoofdmenu.items.length > 1">
+                    <p v-on:click="navClicked" class="hoofdmenu-item">
+                        <i :class="hoofdmenu.hoofdmenu_icon"></i>
+                        <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
+                    </p>
+                     <ul>
+                        <li v-for="menu in hoofdmenu.items" class="menu-item">
+                            <Link :href="route(menu.route)" :value="route(menu.route)" method="get" as="button">
+                                {{ menu.menu_naam_web }}
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
+                <p class="hoofdmenu-item" v-else>
+                    <span class="menu-item">
+                        <Link :href="route(hoofdmenu.items[0].route)" :value="route(hoofdmenu.items[0].route)" method="get" as="button">
+                            <i :class="hoofdmenu.hoofdmenu_icon"></i>
+                            <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
                         </Link>
-                   </li>
-                </ul>
+                    </span>
+                </p>
             </div>
         </aside>
 

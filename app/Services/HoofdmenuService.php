@@ -37,7 +37,6 @@ class HoofdmenuService {
         }
 
         $hoofdmenus = HoofdmenuService::getValues();
-
         $hCount = count($hoofdmenus);
         $hc = 0;
 
@@ -55,11 +54,11 @@ class HoofdmenuService {
                             if(!isset($newHoofdmenus[$hc])) {
                                 unset($hm->Menus);
                                 $newHoofdmenus[$hc] = $hm;
-                                $newHoofdmenus[$hc]->Menus = collect();
+                                $newHoofdmenus[$hc]['items'] = collect();
 
                             }
                             unset($m->MenuRechten);
-                            $newHoofdmenus[$hc]->Menus->push($m);
+                            $newHoofdmenus[$hc]['items']->push($m);
                         }
                     }
                     ++$mc;
