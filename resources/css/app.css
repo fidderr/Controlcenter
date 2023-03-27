@@ -221,13 +221,22 @@ header {
     width: var(--step-10);
 }
 
-.hoofdmenu-item:is(:hover, [aria-expanded='true']) {
+.hoofdmenu-item:is(:hover, [aria-expanded='true']),
+.hoofdmenu-item:has(.menu-item[aria-expanded='true']) {
     background-color: var(--bg-color-darker);
 }
 
-.hoofdmenu-item a:is(:hover, [aria-expanded='true']),
-.hoofdmenu-item:is(:hover, [aria-expanded='true']) p {
-    text-shadow:0px 0px 1px var(--font-color);
+#aside-left:not(:hover, [aria-expanded='true']) .hoofdmenu-item:has(.menu-item[aria-expanded='true']),
+.hoofdmenu-item a:is(:hover, [aria-expanded='true']) span {
+    padding-bottom: 0px;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+#aside-left:not(:hover, [aria-expanded='true']) span,
+.hoofdmenu-item span,
+.hoofdmenu-item  {
+    padding-bottom: 2px;
+    border-bottom: 0px solid var(--secondary-color);
 }
 
 .menu-items {
