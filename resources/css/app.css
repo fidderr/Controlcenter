@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
     --primary-color-darker: #1B273E;
     --primary-color: #233250;
@@ -147,13 +146,11 @@ header {
     align-items: center;
 }
 
-
 .header-box-right {
     grid-area: header-right;
     display: inline-flex;
     align-items: center;
 }
-
 
 .header-box {
     display: inline-flex;
@@ -190,6 +187,8 @@ header {
 
 #aside-left {
     grid-area: aside-left;
+    display: flex;
+    flex-direction: column;
     white-space: nowrap;
     overflow: hidden;
     max-width: var(--step-10);
@@ -198,63 +197,48 @@ header {
     transition: max-width 0.5s;
 }
 
-#aside-left span {
-    font-size: var(--step-3);
-    padding-right: 10px;
-}
-
-#aside-left i {
-    padding: var(--step--5);
-    font-size: var(--step-5);
-    width: var(--step-10);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#aside-left div p:hover,
-#aside-left div p[aria-expanded='true'],
-#aside-left div button[aria-expanded='true']  {
-    cursor: pointer;
-    background-color: var(--bg-color-darker);
-}
-
-#aside-left[aria-expanded='true'],
-#aside-left:hover {
+#aside-left:is(:hover, [aria-expanded='true']) {
     max-width: 1000px;
 }
 
-#aside-left div ul {
-    overflow: hidden;
-    white-space: nowrap;
+.hoofdmenu-item {
     cursor: pointer;
+    padding-right: var(--step--10);
+}
+
+.hoofdmenu-item a {
+    display: block;
+}
+
+.hoofdmenu-item:has(p) a {
     font-size: var(--step-1);
+    padding-left: var(--step-0);
+}
+
+.hoofdmenu-item i {
+    padding: var(--step--5);
+    font-size: var(--step-5);
+    width: var(--step-10);
+}
+
+.hoofdmenu-item:is(:hover, [aria-expanded='true']) {
+    background-color: var(--bg-color-darker);
+}
+
+.hoofdmenu-item a:is(:hover, [aria-expanded='true']),
+.hoofdmenu-item:is(:hover, [aria-expanded='true']) p {
+    text-shadow:0px 0px 1px var(--font-color);
+}
+
+.menu-items {
     max-height: 0;
+    overflow: hidden;
     transition: max-height 0.1s;
 }
 
-#aside-left:hover div p[aria-expanded='true'] ~ ul,
-#aside-left[aria-expanded='true'] div p[aria-expanded='true'] ~ ul {
+#aside-left:is(:hover, [aria-expanded='true']) .hoofdmenu-item[aria-expanded='true'] .menu-items {
     max-height: 1000px;
     transition: max-height 0.5s;
-}
-
-#aside-left div ul li button{
-    display: inline-flex;
-    align-items: left;
-    justify-content: left;
-    padding-left: var(--step-0);
-    width: 100%;
-}
-
-#aside-left div ul li:hover button{
-    text-decoration: underline;
-    text-decoration-color: var(--secondary-color);
-}
-
-#aside-left div ul li[aria-current='true']{
-    text-decoration: underline;
-    text-decoration-color: var(--action-color);
 }
 
 
@@ -266,37 +250,6 @@ main {
 
 
 @media (max-width: 750px) {
-
-#aside-left div {
-    font-size: var(--step-4);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-#aside-left p {
-    text-align: center;
-    width: 100%;
-}
-
-#aside-left p span{
-    font-size: var(--step-5);
-}
-
-#aside-left i {
-    font-size: var(--step-7);
-}
-
-#aside-left div ul {
-    font-size: var(--step-3);
-    text-align: center;
-    width: 100%;
-}
-
-#aside-left div ul li button {
-    justify-content: center;
-}
-
 .logo-image-large {
     display: none;
 }
@@ -304,20 +257,23 @@ main {
     display: block;
 }
 
-#aside-left[aria-expanded='false'] {
+#aside-left {
     width: 0;
-    min-width: 0;
-    max-width: 0;
+    font-size: var(--step-6);
+    text-align: center;
 }
 
-#aside-left[aria-expanded='true'] {
-    grid-column: 1/3;
+#aside-left:is(:hover, [aria-expanded='true']) {
+    width: 100vw;
+    width: 100svw;
 }
 
-#aside-left[aria-expanded='true'] ~ main,
-#aside-left[aria-expanded='true'] ~ #aside-right,
-#aside-left:hover ~ main,
-#aside-left:hover~ #aside-right {
+.menu-items span {
+    font-size: var(--step-4);
+}
+
+#aside-left:is(:hover, [aria-expanded='true']) ~ main,
+#aside-left:is(:hover, [aria-expanded='true']) ~ #aside-right {
     display: none;
 }
 }

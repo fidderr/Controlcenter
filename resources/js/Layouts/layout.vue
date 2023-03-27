@@ -31,29 +31,22 @@ watch(usePage, (currentValue, oldValue) => {
 });
 
 const setSidebar = () => {
-    var elements = document.getElementsByClassName("hoofdmenu-item");
-    for (let i = 0; i < elements.length; i++) {
-        const element = elements[i];
-        const children = element.parentElement.getElementsByClassName('menu-item');
+    const menus = document.getElementsByClassName("menu-item");
 
-        element.setAttribute("aria-expanded", false);
+    for (let i = 0; i < menus.length; i++) {
+        const menu = menus[i];
+        const hoofdmenu = menu.parentElement.parentElement;
 
-        if(children.length === 0) {
-            console.log(children, element.value);
-            if(element.firstChild.value === window.location.href) {
-                element.setAttribute("aria-expanded", true);
-            }
+        menu.setAttribute("aria-expanded", false);
+        hoofdmenu.setAttribute("aria-expanded", false);
+
+        if(menu.href === window.location.href) {
+            menu.setAttribute("aria-expanded", true);
+            var activeHoofdmenu = hoofdmenu;
         }
-        else{
-            for (let index = 0; index < children.length; index++) {
-                const childElement = children[index];
-                childElement.setAttribute("aria-current", false);
-                if(childElement.firstChild.value === window.location.href) {
-                    childElement.setAttribute("aria-current", true);
-                    element.setAttribute("aria-expanded", true);
-                }
-            }
-        }
+    }
+    if(activeHoofdmenu) {
+        activeHoofdmenu.setAttribute("aria-expanded", true);
     }
 };
 
@@ -73,12 +66,13 @@ const navToggle = () => {
 };
 
 const navClicked = (el) => {
+    const target = el.currentTarget.parentElement;
     var elements = document.getElementsByClassName("hoofdmenu-item");
     for (let i = 0; i < elements.length; i++) {
         const element = elements[i];
         element.setAttribute("aria-expanded", false);
     }
-    el.currentTarget.setAttribute("aria-expanded", true);
+    target.setAttribute("aria-expanded", true);
 };
 </script>
 
@@ -113,28 +107,25 @@ const navClicked = (el) => {
         </header>
 
         <aside aria-expanded="false" id="aside-left">
-            <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index">
-                <div v-if="hoofdmenu.items.length > 1">
-                    <p v-on:click="navClicked" class="hoofdmenu-item">
+            <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index" class="hoofdmenu-item">
+                <template v-if="hoofdmenu.items.length > 1">
+                    <p v-on:click="navClicked">
                         <i :class="hoofdmenu.hoofdmenu_icon"></i>
                         <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
                     </p>
-                     <ul>
-                        <li v-for="menu in hoofdmenu.items" class="menu-item">
-                            <Link :href="route(menu.route)" :value="route(menu.route)" method="get" as="button">
-                                {{ menu.menu_naam_web }}
-                            </Link>
-                        </li>
-                    </ul>
-                </div>
-                <p class="hoofdmenu-item" v-else>
-                    <span class="menu-item">
-                        <Link :href="route(hoofdmenu.items[0].route)" :value="route(hoofdmenu.items[0].route)" method="get" as="button">
-                            <i :class="hoofdmenu.hoofdmenu_icon"></i>
-                            <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
+                    <div class="menu-items">
+                        <Link v-for="menu in hoofdmenu.items" :href="route(menu.route)" class="menu-item">
+                            <span>{{ menu.menu_naam_web }}</span>
                         </Link>
-                    </span>
-                </p>
+                    </div>
+                </template>
+
+                <div v-else>
+                    <Link :href="route(hoofdmenu.items[0].route)" class="menu-item">
+                        <i :class="hoofdmenu.hoofdmenu_icon"></i>
+                        <span>{{ hoofdmenu.items[0].menu_naam_web }}</span>
+                    </Link>
+                </div>
             </div>
         </aside>
 
