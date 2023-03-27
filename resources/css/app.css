@@ -201,40 +201,40 @@ header {
     max-width: 1000px;
 }
 
-.hoofdmenu-item {
+.mainmenu-item {
     cursor: pointer;
     padding-right: var(--step--10);
 }
 
-.hoofdmenu-item a {
+.mainmenu-item a {
     display: block;
 }
 
-.hoofdmenu-item:has(p) a {
+.mainmenu-item:has(p) a {
     font-size: var(--step-1);
     padding-left: var(--step-0);
 }
 
-.hoofdmenu-item i {
+.mainmenu-item i {
     padding: var(--step--5);
     font-size: var(--step-5);
     width: var(--step-10);
 }
 
-.hoofdmenu-item:is(:hover, [aria-expanded='true']),
-.hoofdmenu-item:has(.menu-item[aria-expanded='true']) {
+.mainmenu-item:is(:hover, [aria-expanded='true']),
+.mainmenu-item:has(.menu-item[aria-expanded='true']) {
     background-color: var(--bg-color-darker);
 }
 
-#aside-left:not(:hover, [aria-expanded='true']) .hoofdmenu-item:has(.menu-item[aria-expanded='true']),
-.hoofdmenu-item a:is(:hover, [aria-expanded='true']) span {
+#aside-left:not(:hover, [aria-expanded='true']) .mainmenu-item:has(.menu-item[aria-expanded='true']),
+.mainmenu-item a:is(:hover, [aria-expanded='true']) span {
     padding-bottom: 0px;
     border-bottom: 2px solid var(--secondary-color);
 }
 
 #aside-left:not(:hover, [aria-expanded='true']) span,
-.hoofdmenu-item span,
-.hoofdmenu-item  {
+.mainmenu-item span,
+.mainmenu-item  {
     padding-bottom: 2px;
     border-bottom: 0px solid var(--secondary-color);
 }
@@ -245,7 +245,7 @@ header {
     transition: max-height 0.1s;
 }
 
-#aside-left:is(:hover, [aria-expanded='true']) .hoofdmenu-item[aria-expanded='true'] .menu-items {
+#aside-left:is(:hover, [aria-expanded='true']) .mainmenu-item[aria-expanded='true'] .menu-items {
     max-height: 1000px;
     transition: max-height 0.5s;
 }

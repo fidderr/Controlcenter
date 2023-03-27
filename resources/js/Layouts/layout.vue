@@ -1,11 +1,11 @@
 <script setup>
-import { ref, watch, computed } from 'vue';
+import { ref, watch } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 
 // document.documentElement.setAttribute('data-theme', 'dark');
 
 var loggedIn = ref(false);
-var hoofdmenus = ref({});
+var mainMenus = ref({});
 
 watch(usePage, (currentValue, oldValue) => {
     if(currentValue.hasOwnProperty('props')) {
@@ -13,7 +13,7 @@ watch(usePage, (currentValue, oldValue) => {
             loggedIn = true;
             setSidebar();
 
-            if(!Object.keys(hoofdmenus.value).length) {
+            if(!Object.keys(mainMenus.value).length) {
                 fetchHoofdmenus();
             }
 
@@ -24,7 +24,7 @@ watch(usePage, (currentValue, oldValue) => {
             }
         }
         else{
-            hoofdmenus.value = {};
+            mainMenus.value = {};
             loggedIn = false;
         }
     }
@@ -35,14 +35,14 @@ const setSidebar = () => {
 
     for (let i = 0; i < menus.length; i++) {
         const menu = menus[i];
-        const hoofdmenu = menu.parentElement.parentElement;
+        const mainMenu = menu.parentElement.parentElement;
 
         menu.setAttribute("aria-expanded", false);
-        hoofdmenu.setAttribute("aria-expanded", false);
+        mainMenu.setAttribute("aria-expanded", false);
 
         if(menu.href === window.location.href) {
             menu.setAttribute("aria-expanded", true);
-            var activeHoofdmenu = hoofdmenu;
+            var activeHoofdmenu = mainMenu;
         }
     }
     if(activeHoofdmenu) {
@@ -51,7 +51,7 @@ const setSidebar = () => {
 };
 
 const fetchHoofdmenus = async () => {
-    await axios.post('api/sidebar').then(response => hoofdmenus.value = response.data);
+    await axios.post('api/sidebar').then(response => mainMenus.value = response.data);
     setSidebar();
 };
 
@@ -67,7 +67,7 @@ const navToggle = () => {
 
 const navClicked = (el) => {
     const target = el.currentTarget.parentElement;
-    var elements = document.getElementsByClassName("hoofdmenu-item");
+    var elements = document.getElementsByClassName("mainmenu-item");
     for (let i = 0; i < elements.length; i++) {
         const element = elements[i];
         element.setAttribute("aria-expanded", false);
@@ -107,23 +107,23 @@ const navClicked = (el) => {
         </header>
 
         <aside aria-expanded="false" id="aside-left">
-            <div v-for="(hoofdmenu, index) in hoofdmenus" :key="index" class="hoofdmenu-item">
-                <template v-if="hoofdmenu.items.length > 1">
+            <div v-for="(mainMenu, index) in mainMenus" :key="index" class="mainmenu-item">
+                <template v-if="mainMenu.items.length > 1">
                     <p v-on:click="navClicked">
-                        <i :class="hoofdmenu.hoofdmenu_icon"></i>
-                        <span>{{ hoofdmenu.hoofdmenu_naam }}</span>
+                        <i :class="mainMenu.hoofdmenu_icon"></i>
+                        <span>{{ mainMenu.hoofdmenu_naam }}</span>
                     </p>
                     <div class="menu-items">
-                        <Link v-for="menu in hoofdmenu.items" :href="route(menu.route)" class="menu-item">
+                        <Link v-for="menu in mainMenu.items" :href="route(menu.route)" class="menu-item">
                             <span>{{ menu.menu_naam_web }}</span>
                         </Link>
                     </div>
                 </template>
 
                 <div v-else>
-                    <Link :href="route(hoofdmenu.items[0].route)" class="menu-item">
-                        <i :class="hoofdmenu.hoofdmenu_icon"></i>
-                        <span>{{ hoofdmenu.items[0].menu_naam_web }}</span>
+                    <Link :href="route(mainMenu.items[0].route)" class="menu-item">
+                        <i :class="mainMenu.hoofdmenu_icon"></i>
+                        <span>{{ mainMenu.items[0].menu_naam_web }}</span>
                     </Link>
                 </div>
             </div>
