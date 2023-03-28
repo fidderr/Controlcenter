@@ -17,6 +17,8 @@ use App\Http\Controllers\Controller;
 |
 */
 
+Route::get('/language', [Controller::class, 'language']);
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');

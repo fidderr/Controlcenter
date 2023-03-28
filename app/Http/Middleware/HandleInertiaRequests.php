@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tightenco\Ziggy\Ziggy;
 use Illuminate\Support\Facades\Session;
-use Debugbar;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -40,9 +39,6 @@ class HandleInertiaRequests extends Middleware
                 return array_merge((new Ziggy)->toArray(), [
                     'location' => $request->url(),
                 ]);
-            },
-            'update' => function () use ($request) {
-                return Session::get('update');
             },
         ]);
     }

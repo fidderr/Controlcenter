@@ -1,0 +1,9 @@
+{
+    "login":        "Login",
+    "log_in":       "Inloggen",
+    "password":     "Wachtwoord",
+    "dashboard":    "Dashboard",
+    "agent-beheer": "Agent beheer",
+    "agentstatus":  "Agent status",
+    "agenten":      "Agenten"
+}

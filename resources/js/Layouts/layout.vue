@@ -1,34 +1,47 @@
 <script setup>
-import { ref, watch } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { ref, watch, computed } from 'vue';
+import { Link, usePage, router } from '@inertiajs/vue3';
 
 // document.documentElement.setAttribute('data-theme', 'dark');
 
-var loggedIn = ref(false);
 var mainMenus = ref({});
+var isProfileMenuOpen = ref(false);
+var locale = ref();
+
+const user = computed(() => {
+    if(usePage() != null && usePage().hasOwnProperty('props') && usePage().props.hasOwnProperty('auth')) {
+        return usePage().props.auth.user;
+    }
+    return false;
+});
 
 watch(usePage, (currentValue, oldValue) => {
-    if(currentValue.hasOwnProperty('props')) {
-        if(currentValue.props.auth.user !== null) {
-            loggedIn = true;
-            setSidebar();
+    if(user.value) {
+        setSidebar();
 
-            if(!Object.keys(mainMenus.value).length) {
-                fetchHoofdmenus();
-            }
-
-            if(currentValue.props.update !== null) {
-                if(currentValue.props.update.includes('sidebar')) {
-                    fetchHoofdmenus();
-                }
-            }
-        }
-        else{
-            mainMenus.value = {};
-            loggedIn = false;
+        if(!Object.keys(mainMenus.value).length) {
+            fetchHoofdmenus();
         }
     }
+    else{
+        mainMenus.value = {};
+    }
 });
+
+watch (locale, () => {
+    mainMenus.value = {};
+});
+
+const profileMenuClick = () => {
+    if(isProfileMenuOpen.value) {
+        isProfileMenuOpen.value = false;
+    }
+}
+
+const changeLanguage = (language) => {
+    router.get('/language', {language});
+    locale.value = language;
+}
 
 const setSidebar = () => {
     const menus = document.getElementsByClassName("menu-item");
@@ -88,21 +101,54 @@ const navClicked = (el) => {
                 </Link>
             </div>
 
-            <div class="header-box-left" v-if="loggedIn">
+            <div class="header-box-left" v-if="user">
                 <div class="header-box" v-on:click="navToggle">
                     <i class="far fa-bars"></i>
                 </div>
             </div>
 
 
-            <div class="header-box-right" v-if="loggedIn">
+            <div class="header-box-right" v-if="user">
                 <div class="header-box">
                     <i class="far fa-bell"></i>
                 </div>
 
-                <Link class="header-box" :href="route('logout')" method="post" as="button">
+                <div class="header-box" v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
                     <i class="far fa-user-circle"></i>
+
+                    <div class="menu-box" v-show="isProfileMenuOpen">
+                        <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse);font-size: var(--step-3);">
+                            <div>{{ user.naam }}</div>
+                        </div>
+
+                        <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse)">
+                            <Link class="link hover-underline" :href="route('logout')" method="post" as="div">
+                                2FA instellen
+                            </Link>
+                        </div>
+
+                        <div class="menu-box-item" style="padding-top:var(--step-1);padding-bottom:var(--step--1)">
+                            <span class="link" @click="changeLanguage('nl')">
+                                <img src="storage/basicall/nl.svg">
+                            </span>
+                            <span class="link" @click="changeLanguage('en')">
+                                <img src="storage/basicall/en.svg">
+                            </span>
+                        </div>
+
+                        <div class="menu-box-item" style="background-color: var(--bg-color-darker);">
+                            <Link class="link hover-underline" :href="route('logout')" method="post" as="button">
+                                logout
+                            </Link>
+                        </div>
+                    </div>
+
+                </div>
+
+                <Link class="header-box" :href="route('logout')" method="post" as="button">
+                    <i class="far fa-lock"></i>
                 </Link>
+
             </div>
         </header>
 

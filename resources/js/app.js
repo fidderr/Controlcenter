@@ -13,15 +13,32 @@ createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
-        return createApp({
+        const app = createApp({
             render: () =>
                 h(layout, {}, {
                     default: () => h(App, props),
             }),
         })
         .use(plugin)
-        .use(ZiggyVue, Ziggy)
-        .mount(el);
+        .use(ZiggyVue, Ziggy);
+
+        app.directive('click-outside', {
+            beforeMount(el, binding, vnode) {
+              el.clickOutsideEvent = function(event) {
+                if (!(el === event.target || el.contains(event.target))) {
+                  binding.value(el, event);
+                }
+              };
+              document.body.addEventListener('click', el.clickOutsideEvent);
+            },
+            unmounted(el) {
+              document.body.removeEventListener('click', el.clickOutsideEvent);
+            }
+        });
+
+        app.mount(el);
+
+        return app;
     },
     progress: {
         color: '#F39200',
