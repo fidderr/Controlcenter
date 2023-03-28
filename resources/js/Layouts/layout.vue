@@ -1,10 +1,11 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { Link, usePage, router } from '@inertiajs/vue3';
+import { Link, usePage, router, Head } from '@inertiajs/vue3';
 
 // document.documentElement.setAttribute('data-theme', 'dark');
 
 var isProfileMenuOpen = ref(false);
+var activeMenuName = ref('');
 
 const user = computed(() => {
     return usePage().props.auth.user;
@@ -36,6 +37,7 @@ const setSidebar = () => {
 
         if(menu.href === window.location.href) {
             menu.setAttribute("aria-expanded", true);
+            activeMenuName.value = menu.getAttribute('value');
             var activeHoofdmenu = mainMenu;
         }
     }
@@ -70,98 +72,99 @@ const navClicked = (el) => {
 </script>
 
 <template>
-<keep-alive>
-   <div class="grid">
-        <header>
+    <Head :title="activeMenuName" />
+    <keep-alive>
+        <div class="grid">
+            <header>
 
-            <div class="header-box-logo">
-                <Link class="header-box" :href="route('/')" method="get" as="button">
-                    <img class="logo-image-large" src="assets/logo-large.svg" alt="Logo">
-                    <img class="logo-image-small" src="assets/logo-small.png" alt="Logo">
-                </Link>
-            </div>
-
-            <div class="header-box-left" v-if="user">
-                <div class="header-box" v-on:click="navToggle">
-                    <i class="far fa-bars"></i>
-                </div>
-            </div>
-
-
-            <div class="header-box-right" v-if="user">
-                <div class="header-box">
-                    <i class="far fa-bell"></i>
-                </div>
-
-                <div class="header-box" v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
-                    <i class="far fa-user-circle"></i>
-
-                    <div class="menu-box" v-show="isProfileMenuOpen">
-                        <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse);font-size: var(--step-3);">
-                            <div>{{ user.naam }}</div>
-                        </div>
-
-                        <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse)">
-                            <Link class="link hover-underline" :href="route('logout')" method="post" as="div">
-                                2FA instellen
-                            </Link>
-                        </div>
-
-                        <div class="menu-box-item" style="padding-top:var(--step-1);padding-bottom:var(--step--1)">
-                            <span class="link" @click="changeLanguage('nl')">
-                                <img src="assets/nl.svg">
-                            </span>
-                            <span class="link" @click="changeLanguage('en')">
-                                <img src="assets/en.svg">
-                            </span>
-                        </div>
-
-                        <div class="menu-box-item" style="background-color: var(--bg-color-darker);">
-                            <Link class="link hover-underline" :href="route('logout')" method="post" as="button">
-                                logout
-                            </Link>
-                        </div>
-                    </div>
-
-                </div>
-
-                <Link class="header-box" :href="route('logout')" method="post" as="button">
-                    <i class="far fa-lock"></i>
-                </Link>
-
-            </div>
-        </header>
-
-        <aside aria-expanded="false" id="aside-left">
-            <div v-for="(mainMenu, index) in mainMenus" :key="index" class="mainmenu-item">
-                <template v-if="mainMenu.items.length > 1">
-                    <p v-on:click="navClicked">
-                        <i :class="mainMenu.hoofdmenu_icon"></i>
-                        <span>{{ mainMenu.hoofdmenu_naam }}</span>
-                    </p>
-                    <div class="menu-items">
-                        <Link v-for="menu in mainMenu.items" :href="route(menu.route)" class="menu-item">
-                            <span>{{ menu.menu_naam_web }}</span>
-                        </Link>
-                    </div>
-                </template>
-
-                <div v-else>
-                    <Link :href="route(mainMenu.items[0].route)" class="menu-item">
-                        <i :class="mainMenu.hoofdmenu_icon"></i>
-                        <span>{{ mainMenu.items[0].menu_naam_web }}</span>
+                <div class="header-box-logo">
+                    <Link class="header-box" :href="route('/')" method="get" as="button">
+                        <img class="logo-image-large" src="assets/logo-large.svg" alt="Logo">
+                        <img class="logo-image-small" src="assets/logo-small.png" alt="Logo">
                     </Link>
                 </div>
-            </div>
-        </aside>
 
-        <aside aria-expanded="false" id="aside-right">
+                <div class="header-box-left" v-if="user">
+                    <div class="header-box" v-on:click="navToggle">
+                        <i class="far fa-bars"></i>
+                    </div>
+                </div>
 
-        </aside>
 
-        <main>
-            <slot/>
-        </main>
-   </div>
-</keep-alive>
+                <div class="header-box-right" v-if="user">
+                    <div class="header-box">
+                        <i class="far fa-bell"></i>
+                    </div>
+
+                    <div class="header-box" v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
+                        <i class="far fa-user-circle"></i>
+
+                        <div class="menu-box" v-show="isProfileMenuOpen">
+                            <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse);font-size: var(--step-3);">
+                                <div>{{ user.naam }}</div>
+                            </div>
+
+                            <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse)">
+                                <Link class="link hover-underline" :href="route('logout')" method="post" as="div">
+                                    2FA instellen
+                                </Link>
+                            </div>
+
+                            <div class="menu-box-item" style="padding-top:var(--step-1);padding-bottom:var(--step--1)">
+                                <span class="link" @click="changeLanguage('nl')">
+                                    <img src="assets/nl.svg">
+                                </span>
+                                <span class="link" @click="changeLanguage('en')">
+                                    <img src="assets/en.svg">
+                                </span>
+                            </div>
+
+                            <div class="menu-box-item" style="background-color: var(--bg-color-darker);">
+                                <Link class="link hover-underline" :href="route('logout')" method="post" as="button">
+                                    logout
+                                </Link>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <Link class="header-box" :href="route('logout')" method="post" as="button">
+                        <i class="far fa-lock"></i>
+                    </Link>
+
+                </div>
+            </header>
+
+            <aside aria-expanded="false" id="aside-left">
+                <div v-for="(mainMenu, index) in mainMenus" :key="index" class="mainmenu-item">
+                    <template v-if="mainMenu.items.length > 1">
+                        <p v-on:click="navClicked">
+                            <i :class="mainMenu.hoofdmenu_icon"></i>
+                            <span>{{ mainMenu.hoofdmenu_naam }}</span>
+                        </p>
+                        <div class="menu-items">
+                            <Link v-for="menu in mainMenu.items" :href="route(menu.route)" class="menu-item" :value="menu.menu_naam_web">
+                                <span>{{ menu.menu_naam_web }}</span>
+                            </Link>
+                        </div>
+                    </template>
+
+                    <div v-else>
+                        <Link :href="route(mainMenu.items[0].route)" class="menu-item" :value="mainMenu.items[0].menu_naam_web">
+                            <i :class="mainMenu.hoofdmenu_icon"></i>
+                            <span>{{ mainMenu.items[0].menu_naam_web }}</span>
+                        </Link>
+                    </div>
+                </div>
+            </aside>
+
+            <aside aria-expanded="false" id="aside-right">
+
+            </aside>
+
+            <main>
+                <slot/>
+            </main>
+        </div>
+    </keep-alive>
 </template>
