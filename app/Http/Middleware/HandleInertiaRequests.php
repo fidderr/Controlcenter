@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tightenco\Ziggy\Ziggy;
 use Illuminate\Support\Facades\Session;
+use App\Services\HoofdmenuService;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -40,6 +41,11 @@ class HandleInertiaRequests extends Middleware
                     'location' => $request->url(),
                 ]);
             },
+            'mainMenus' => function () use ($request) {
+                if($request->user()) {
+                    return HoofdmenuService::sidebar();
+                }
+            }
         ]);
     }
 }

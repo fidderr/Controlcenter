@@ -1,35 +1,13 @@
 <script setup>
-import { ref, watch, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { Link, usePage, router } from '@inertiajs/vue3';
 
 // document.documentElement.setAttribute('data-theme', 'dark');
 
-var mainMenus = ref({});
 var isProfileMenuOpen = ref(false);
-var locale = ref();
 
 const user = computed(() => {
-    if(usePage() != null && usePage().hasOwnProperty('props') && usePage().props.hasOwnProperty('auth')) {
-        return usePage().props.auth.user;
-    }
-    return false;
-});
-
-watch(usePage, (currentValue, oldValue) => {
-    if(user.value) {
-        setSidebar();
-
-        if(!Object.keys(mainMenus.value).length) {
-            fetchHoofdmenus();
-        }
-    }
-    else{
-        mainMenus.value = {};
-    }
-});
-
-watch (locale, () => {
-    mainMenus.value = {};
+    return usePage().props.auth.user;
 });
 
 const profileMenuClick = () => {
@@ -40,8 +18,11 @@ const profileMenuClick = () => {
 
 const changeLanguage = (language) => {
     router.get('/language', {language});
-    locale.value = language;
 }
+
+const mainMenus = computed(() => {
+    return usePage().props.mainMenus;
+});
 
 const setSidebar = () => {
     const menus = document.getElementsByClassName("menu-item");
@@ -63,10 +44,9 @@ const setSidebar = () => {
     }
 };
 
-const fetchHoofdmenus = async () => {
-    await axios.post('api/sidebar').then(response => mainMenus.value = response.data);
+onMounted(() => {
     setSidebar();
-};
+});
 
 const navToggle = () => {
     var el = document.getElementById('aside-left');
@@ -96,8 +76,8 @@ const navClicked = (el) => {
 
             <div class="header-box-logo">
                 <Link class="header-box" :href="route('/')" method="get" as="button">
-                    <img class="logo-image-large" src="storage/basicall/logo-large.svg" alt="Logo">
-                    <img class="logo-image-small" src="storage/basicall/logo-small.png" alt="Logo">
+                    <img class="logo-image-large" src="assets/logo-large.svg" alt="Logo">
+                    <img class="logo-image-small" src="assets/logo-small.png" alt="Logo">
                 </Link>
             </div>
 
@@ -129,10 +109,10 @@ const navClicked = (el) => {
 
                         <div class="menu-box-item" style="padding-top:var(--step-1);padding-bottom:var(--step--1)">
                             <span class="link" @click="changeLanguage('nl')">
-                                <img src="storage/basicall/nl.svg">
+                                <img src="assets/nl.svg">
                             </span>
                             <span class="link" @click="changeLanguage('en')">
-                                <img src="storage/basicall/en.svg">
+                                <img src="assets/en.svg">
                             </span>
                         </div>
 

@@ -19,7 +19,7 @@ const submit = () => {
         <div class="flex items-center justify-center py-14">
             <div class="min-w-fit flex-col border bg-white px-6 py-14 shadow-md rounded-[4px] ">
                 <div class="mb-8 flex justify-center">
-                    <img class="w-32" src="storage/basicall/logo.png" alt="" />
+                    <img class="w-32" src="assets/logo.png" alt="" />
                 </div>
                 <div class="flex flex-col text-sm rounded-md w-80">
 

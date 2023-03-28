@@ -13,14 +13,10 @@ createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
-        const app = createApp({
-            render: () =>
-                h(layout, {}, {
-                    default: () => h(App, props),
-            }),
-        })
+        const app = createApp({render: () => h(App, props)})
         .use(plugin)
         .use(ZiggyVue, Ziggy);
+        app.component('layout', layout);
 
         app.directive('click-outside', {
             beforeMount(el, binding, vnode) {

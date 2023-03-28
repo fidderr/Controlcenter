@@ -51,14 +51,14 @@ class HoofdmenuService {
                     if($m->MenuRechten->where('type_id',Auth::user()->type)->count() !== 0 || Auth::user()->isAdmin()) {
                         if(Route::has($m->route)) {
                             if(!isset($newHoofdmenus[$hc])) {
-                                // unset($hm->Menus);
+                                unset($hm->Menus[$mc]);
                                 $hm->hoofdmenu_naam = __($hm->hoofdmenu_naam);
                                 $newHoofdmenus[$hc] = $hm;
                                 $newHoofdmenus[$hc]['items'] = collect();
 
                             }
-                            // unset($m->MenuRechten);
-                            // $m->menu_naam_web = __($hm->menu_naam_web);
+                            unset($m->MenuRechten);
+                            $m->menu_naam_web = __($m->menu_naam_web);
                             $newHoofdmenus[$hc]['items']->push($m);
                         }
                     }
