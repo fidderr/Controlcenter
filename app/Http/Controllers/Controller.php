@@ -17,8 +17,4 @@ class Controller extends BaseController
         session(['language' => $request->input('language')]);
         return redirect()->back();
     }
-
-    public function sidebar() {
-        return HoofdmenuService::sidebar();
-    }
 }
