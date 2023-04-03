@@ -332,3 +332,39 @@ main {
     display: none;
 }
 }
+
+.darkmode {
+    opacity: 0;
+    position: absolute;
+}
+
+.darkmode-label {
+    background-color: var(--bg-color-darker);
+    width: 70px;
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.darkmode-label .fa-moon,
+.darkmode-label .fa-sun {
+    color: var(--action-color);
+    padding: 5px;
+}
+
+
+.darkmode-label .ball {
+    background-color: var(--secondary-color);
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    border-radius: 50%;
+    transition: transform 0.2s linear;
+}
+
+.darkmode:checked + .darkmode-label .ball {
+    transform: translateX(40px);
+}

@@ -2,8 +2,6 @@
 import { ref, computed, onMounted } from 'vue';
 import { Link, usePage, router, Head } from '@inertiajs/vue3';
 
-// document.documentElement.setAttribute('data-theme', 'dark');
-
 var isProfileMenuOpen = ref(false);
 var activeMenuName = ref('');
 
@@ -19,6 +17,15 @@ const profileMenuClick = () => {
 
 const changeLanguage = (language) => {
     router.get('/language', {language});
+}
+
+const toggleSkin = () => {
+    if(document.documentElement.getAttribute('data-theme') == 'dark') {
+        document.documentElement.setAttribute('data-theme', 'light');
+    }
+    else{
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
 }
 
 const mainMenus = computed(() => {
@@ -117,6 +124,15 @@ const navClicked = (el) => {
                                 <span class="link" @click="changeLanguage('en')">
                                     <img src="assets/en.svg">
                                 </span>
+                            </div>
+
+                            <div class="menu-box-item">
+                                <input type="checkbox" class="darkmode" id="darkmode" @click="toggleSkin()">
+                                <label for="darkmode" class="darkmode-label">
+                                    <i class="fas fa-moon"></i>
+                                    <i class="fas fa-sun"></i>
+                                    <span class="ball"></span>
+                                </label>
                             </div>
 
                             <div class="menu-box-item" style="background-color: var(--bg-color-darker);">
