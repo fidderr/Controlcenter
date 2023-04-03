@@ -150,6 +150,7 @@ header {
     grid-area: header-right;
     display: inline-flex;
     align-items: center;
+    padding-right: var(--step--10);
 }
 
 .header-box {
@@ -206,14 +207,36 @@ header {
     cursor: pointer;
 }
 
-.hover-underline {
-    padding-bottom: 2px;
-    border-bottom: 0px solid var(--secondary-color);
+.hover-underline .hover-underline-target,
+.hover-underline:not(:has(.hover-underline-target)) {
+    position: relative;
 }
 
-.hover-underline:hover {
-    padding-bottom: 0;
-    border-bottom: 2px solid var(--secondary-color);
+.hover-underline .hover-underline-target:after,
+.hover-underline:not(:has(.hover-underline-target))::after {
+    width: 100%;
+    height: 3px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    background: var(--secondary-color);
+    content: "";
+    transform: scale(0,1);
+    transform-origin: 0;
+    transition-duration: 0.3s, 0.4s;
+    transition-delay: 0s, 0.2s;
+    transition-property: transform, background;
+    transition-timing-function: ease, ease;
+
+    will-change: transform;
+}
+
+.hover-underline:has(:hover, [aria-expanded='true']) .hover-underline-target:after,
+.hover-underline:has(:hover, [aria-expanded='true']):not(:has(.hover-underline-target)):after,
+.hover-underline:is(:hover, [aria-expanded='true']) .hover-underline-target:after,
+.hover-underline:is(:hover, [aria-expanded='true']):not(:has(.hover-underline-target)):after {
+    background: var(--action-color);
+    transform: scale(1,1);
 }
 
 #aside-right {
@@ -246,7 +269,8 @@ header {
     display: block;
 }
 
-.mainmenu-item:has(p) a {
+.mainmenu-item:has(p) button {
+    display: block;
     font-size: var(--step-1);
     padding-left: var(--step-0);
 }
@@ -262,19 +286,6 @@ header {
     background-color: var(--bg-color-darker);
 }
 
-#aside-left:not(:hover, [aria-expanded='true']) .mainmenu-item:has(.menu-item[aria-expanded='true']),
-.mainmenu-item a:is(:hover, [aria-expanded='true']) span {
-    padding-bottom: 0px;
-    border-bottom: 2px solid var(--secondary-color);
-}
-
-#aside-left:not(:hover, [aria-expanded='true']) span,
-.mainmenu-item span,
-.mainmenu-item  {
-    padding-bottom: 2px;
-    border-bottom: 0px solid var(--secondary-color);
-}
-
 .menu-items {
     max-height: 0;
     overflow: hidden;
@@ -285,7 +296,6 @@ header {
     max-height: 1000px;
     transition: max-height 0.5s;
 }
-
 
 main {
     border-left: 1px solid var(--bg-color-darker);

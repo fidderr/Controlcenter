@@ -35,7 +35,7 @@ const setSidebar = () => {
         menu.setAttribute("aria-expanded", false);
         mainMenu.setAttribute("aria-expanded", false);
 
-        if(menu.href === window.location.href) {
+        if(menu.getAttribute('route') === window.location.href) {
             menu.setAttribute("aria-expanded", true);
             activeMenuName.value = menu.getAttribute('value');
             var activeHoofdmenu = mainMenu;
@@ -105,7 +105,7 @@ const navClicked = (el) => {
                             </div>
 
                             <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse)">
-                                <Link class="link hover-underline" :href="route('logout')" method="post" as="div">
+                                <Link class="link hover-underline" :href="route('logout')" method="post" as="button">
                                     2FA instellen
                                 </Link>
                             </div>
@@ -127,32 +127,27 @@ const navClicked = (el) => {
                         </div>
 
                     </div>
-
-                    <Link class="header-box" :href="route('logout')" method="post" as="button">
-                        <i class="far fa-lock"></i>
-                    </Link>
-
                 </div>
             </header>
 
             <aside aria-expanded="false" id="aside-left">
-                <div v-for="(mainMenu, index) in mainMenus" :key="index" class="mainmenu-item">
+                <div v-for="(mainMenu, index) in mainMenus" :key="index" class="mainmenu-item" >
                     <template v-if="mainMenu.items.length > 1">
                         <p v-on:click="navClicked">
                             <i :class="mainMenu.hoofdmenu_icon"></i>
                             <span>{{ mainMenu.hoofdmenu_naam }}</span>
                         </p>
                         <div class="menu-items">
-                            <Link v-for="menu in mainMenu.items" :href="route(menu.route)" class="menu-item" :value="menu.menu_naam_web">
-                                <span>{{ menu.menu_naam_web }}</span>
+                            <Link v-for="menu in mainMenu.items" class="menu-item hover-underline" :route="route(menu.route)" :href="route(menu.route)" :value="menu.menu_naam_web" as="button">
+                                <span style="padding-bottom: 3px;" class="hover-underline-target">{{ menu.menu_naam_web }}</span>
                             </Link>
                         </div>
                     </template>
 
-                    <div v-else>
-                        <Link :href="route(mainMenu.items[0].route)" class="menu-item" :value="mainMenu.items[0].menu_naam_web">
+                    <div v-else class="hover-underline">
+                        <Link class="menu-item" :href="route(mainMenu.items[0].route)" :route="route(mainMenu.items[0].route)" :value="mainMenu.items[0].menu_naam_web" as="button">
                             <i :class="mainMenu.hoofdmenu_icon"></i>
-                            <span>{{ mainMenu.items[0].menu_naam_web }}</span>
+                            <span class="hover-underline-target">{{ mainMenu.items[0].menu_naam_web }}</span>
                         </Link>
                     </div>
                 </div>
