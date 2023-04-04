@@ -154,16 +154,16 @@ const navClicked = (el) => {
                             <span>{{ mainMenu.hoofdmenu_naam }}</span>
                         </p>
                         <div class="menu-items">
-                            <Link v-for="menu in mainMenu.items" class="menu-item hover-underline" :route="route(menu.route)" :href="route(menu.route)" :value="menu.menu_naam_web" as="button">
-                                <span style="padding-bottom: 3px;" class="hover-underline-target">{{ menu.menu_naam_web }}</span>
+                            <Link v-for="menu in mainMenu.items" class="menu-item hover-underline" :route="route(menu.route)" :href="route(menu.route)" :value="menu.route" as="button">
+                                <span class="hover-underline-target">{{ menu.route }}</span>
                             </Link>
                         </div>
                     </template>
 
                     <div v-else class="hover-underline">
-                        <Link class="menu-item" :href="route(mainMenu.items[0].route)" :route="route(mainMenu.items[0].route)" :value="mainMenu.items[0].menu_naam_web" as="button">
+                        <Link class="menu-item" :href="route(mainMenu.items[0].route)" :route="route(mainMenu.items[0].route)" :value="mainMenu.items[0].menu_naam" as="button">
                             <i :class="mainMenu.hoofdmenu_icon"></i>
-                            <span class="hover-underline-target">{{ mainMenu.items[0].menu_naam_web }}</span>
+                            <span class="hover-underline-target">{{ mainMenu.items[0].menu_naam }}</span>
                         </Link>
                     </div>
                 </div>

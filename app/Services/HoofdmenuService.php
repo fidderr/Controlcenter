@@ -11,7 +11,7 @@ class HoofdmenuService {
 
     static function setValues() {
         return Cache::put('sidebar', Hoofdmenu::with(['Menus' => function($query) {
-            $query->select('menu_id', 'route', 'bc_only', 'hoofdmenu_id', 'menu_naam_web')
+            $query->select('menu_id', 'hoofdmenu_id', 'route', 'bc_only')
             ->with('MenuRechten:rechten_id,type_id');
         }])->get());
     }
@@ -58,7 +58,7 @@ class HoofdmenuService {
 
                             }
                             unset($m->MenuRechten);
-                            $m->menu_naam_web = __($m->menu_naam_web);
+                            $m->menu_naam = __($m->route);
                             $newHoofdmenus[$hc]['items']->push($m);
                         }
                     }

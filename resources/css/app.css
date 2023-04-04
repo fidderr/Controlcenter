@@ -227,7 +227,6 @@ header {
     transition-delay: 0s, 0.2s;
     transition-property: transform, background;
     transition-timing-function: ease, ease;
-
     will-change: transform;
 }
 
@@ -265,12 +264,15 @@ header {
     padding-right: var(--step--10);
 }
 
-.mainmenu-item a {
+.mainmenu-item button {
     display: block;
+    text-align: left;
+    width: 100%;
 }
 
 .mainmenu-item:has(p) button {
-    display: block;
+    display: flex;
+    width: 100%;
     font-size: var(--step-1);
     padding-left: var(--step-0);
 }

@@ -21,15 +21,15 @@ Route::get('/language', [Controller::class, 'language']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard');
+        return Inertia::render('Dashboard/Dashboard');
     })->name('dashboard');
 
-    Route::get('/agenten', function () {
-        return Inertia::render('Agenten');
-    })->name('agenten');
+    Route::get('/agents', function () {
+        return Inertia::render('AgentManagment/Agents');
+    })->name('agents');
 
     Route::get('/agentstatus', function () {
-        return Inertia::render('AgentStatus');
+        return Inertia::render('AgentManagment/AgentStatus');
     })->name('agentstatus');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
