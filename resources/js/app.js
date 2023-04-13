@@ -1,11 +1,14 @@
 import './bootstrap';
+import '../css/normalize.css';
 import '../css/app.css';
+import 'uno.css';
 
 import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy/dist/vue.m';
 import layout from '@/Layouts/layout.vue';
+import HeaderBox from '@/Components/HeaderBox.vue';
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Basicall';
 
@@ -17,6 +20,7 @@ createInertiaApp({
         .use(plugin)
         .use(ZiggyVue, Ziggy);
         app.component('layout', layout);
+        app.component('HeaderBox', HeaderBox);
 
         app.directive('click-outside', {
             beforeMount(el, binding, vnode) {

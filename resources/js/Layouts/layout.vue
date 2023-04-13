@@ -3,7 +3,15 @@ import { ref, computed, onMounted } from 'vue';
 import { Link, usePage, router, Head } from '@inertiajs/vue3';
 
 var isProfileMenuOpen = ref(false);
-var activeMenuName = ref('');
+
+var currentMainMenuIndex = ref(null);
+var currentMenuIndex = ref(null);
+
+var expandedMainMenuIndex = ref(null);
+var expandedMenuIndex = ref(null);
+
+var isHovering = ref(false);
+var toggleLeftSidebar = ref(false);
 
 const user = computed(() => {
     return usePage().props.auth.user;
@@ -19,161 +27,137 @@ const changeLanguage = (language) => {
     router.get('/language', {language});
 }
 
-const toggleSkin = () => {
-    if(document.documentElement.getAttribute('data-theme') == 'dark') {
-        document.documentElement.setAttribute('data-theme', 'light');
-    }
-    else{
-        document.documentElement.setAttribute('data-theme', 'dark');
-    }
-}
-
 const mainMenus = computed(() => {
     return usePage().props.mainMenus;
 });
 
-const setSidebar = () => {
-    const menus = document.getElementsByClassName("menu-item");
+const MainClicked = (index) => {
+    expandedMenuIndex.value = null;
+    expandedMainMenuIndex.value = index;
+}
 
-    for (let i = 0; i < menus.length; i++) {
-        const menu = menus[i];
-        const mainMenu = menu.parentElement.parentElement;
-
-        menu.setAttribute("aria-expanded", false);
-        mainMenu.setAttribute("aria-expanded", false);
-
-        if(menu.getAttribute('route') === window.location.href) {
-            menu.setAttribute("aria-expanded", true);
-            activeMenuName.value = menu.getAttribute('value');
-            var activeHoofdmenu = mainMenu;
+const currentPageName = computed(() => {
+    if(currentMainMenuIndex.value !== null && currentMainMenuIndex.value !== undefined) {
+        if(currentMenuIndex.value !== null && currentMenuIndex.value !== undefined) {
+            return mainMenus.value[currentMainMenuIndex.value]['items'][currentMenuIndex.value].menu_naam;
         }
+        return mainMenus.value[currentMainMenuIndex.value]['items'][0].menu_naam;
     }
-    if(activeHoofdmenu) {
-        activeHoofdmenu.setAttribute("aria-expanded", true);
+    return 'Controlcenter';
+});
+
+const setSidebar = () => {
+    for (let mainIndex = 0; mainIndex < mainMenus.value.length; mainIndex++) {
+        const mainMenu = mainMenus.value[mainIndex];
+
+        for (let menuIndex = 0; menuIndex < mainMenu.items.length; menuIndex++) {
+            const menu = mainMenu.items[menuIndex];
+            if(route(menu.route) === window.location.href) {
+                currentMainMenuIndex.value = mainIndex;
+                currentMenuIndex.value = menuIndex;
+
+                expandedMainMenuIndex.value = mainIndex;
+                expandedMenuIndex.value = menuIndex;
+            }
+
+        }
     }
 };
 
 onMounted(() => {
     setSidebar();
 });
-
-const navToggle = () => {
-    var el = document.getElementById('aside-left');
-    if(el.getAttribute('aria-expanded') == 'true') {
-        el.setAttribute("aria-expanded", false);
-    }
-    else{
-        el.setAttribute("aria-expanded", true);
-    }
-};
-
-const navClicked = (el) => {
-    const target = el.currentTarget.parentElement;
-    var elements = document.getElementsByClassName("mainmenu-item");
-    for (let i = 0; i < elements.length; i++) {
-        const element = elements[i];
-        element.setAttribute("aria-expanded", false);
-    }
-    target.setAttribute("aria-expanded", true);
-};
 </script>
 
 <template>
-    <Head :title="activeMenuName" />
+    <Head :title="currentPageName" />
     <keep-alive>
-        <div class="grid">
-            <header>
+        <div id="layout" grid min-h-100svh min-h-100vh text-5 color-fontColor bg-backgroundColor>
 
-                <div class="header-box-logo">
-                    <Link class="header-box" :href="route('/')" method="get" as="button">
-                        <img class="logo-image-large" src="assets/logo-large.svg" alt="Logo">
-                        <img class="logo-image-small" src="assets/logo-small.png" alt="Logo">
-                    </Link>
+            <header grid max-h-12 bg-base-color color-fontColorSecondary select-none>
+
+                <div>
+                    <HeaderBox>
+                        <Link :href="route('/')" method="get" as="button">
+                            <img src="assets/logo-large.svg" alt="Logo" hidden md:block h-10>
+                            <img src="assets/logo-small.png" alt="Logo" block md:hidden h-10>
+                        </Link>
+                    </HeaderBox>
                 </div>
 
-                <div class="header-box-left" v-if="user">
-                    <div class="header-box" v-on:click="navToggle">
-                        <i class="far fa-bars"></i>
-                    </div>
+                <div v-if="user">
+                    <HeaderBox v-on:click="toggleLeftSidebar = !toggleLeftSidebar">
+                        <i class="i-ph-list"></i>
+                    </HeaderBox>
                 </div>
 
 
-                <div class="header-box-right" v-if="user">
-                    <div class="header-box">
-                        <i class="far fa-bell"></i>
-                    </div>
+                <div v-if="user">
+                    <HeaderBox>
+                        <i class="i-ph-bell"></i>
+                    </HeaderBox>
 
-                    <div class="header-box" v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
-                        <i class="far fa-user-circle"></i>
+                    <HeaderBox relative m-r-1 v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
+                        <i class="i-ph-user-circle"></i>
 
-                        <div class="menu-box" v-show="isProfileMenuOpen">
-                            <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse);font-size: var(--step-3);">
+                        <div v-show="isProfileMenuOpen" flex flex-col cursor-auto absolute right-0 b-1 b-solid border-color-backgroundColorSecondary class="top-[110%]">
+                            <div bg-base-color text-fontColorSecondary text-6 flex justify-around p-t-1 p-r-4 p-l-4 whitespace-nowrap>
                                 <div>{{ user.naam }}</div>
                             </div>
 
-                            <div class="menu-box-item" style="background-color: var(--primary-color);color: var(--font-color-inverse)">
-                                <Link class="link hover-underline" :href="route('logout')" method="post" as="button">
+                            <div bg-base-color text-fontColorSecondary text-5 flex justify-around p-b-1 p-r-4 p-l-4 whitespace-nowrap>
+                                <Link class="hover-clickable" :href="route('logout')" method="post" as="button">
                                     2FA instellen
                                 </Link>
                             </div>
 
-                            <div class="menu-box-item" style="padding-top:var(--step-1);padding-bottom:var(--step--1)">
-                                <span class="link" @click="changeLanguage('nl')">
-                                    <img src="assets/nl.svg">
-                                </span>
-                                <span class="link" @click="changeLanguage('en')">
-                                    <img src="assets/en.svg">
-                                </span>
+                            <div text-5 flex justify-around p-2 whitespace-nowrap h-12 items-center>
+                                <img src="assets/nl.svg" @click="changeLanguage('nl')" h-10 cursor-pointer>
+                                <img src="assets/en.svg" @click="changeLanguage('en')" h-10 cursor-pointer>
                             </div>
 
-                            <div class="menu-box-item">
-                                <input type="checkbox" class="darkmode" id="darkmode" @click="toggleSkin()">
-                                <label for="darkmode" class="darkmode-label">
-                                    <i class="fas fa-moon"></i>
-                                    <i class="fas fa-sun"></i>
-                                    <span class="ball"></span>
-                                </label>
-                            </div>
-
-                            <div class="menu-box-item" style="background-color: var(--bg-color-darker);">
-                                <Link class="link hover-underline" :href="route('logout')" method="post" as="button">
+                            <div bg-backgroundColorSecondary text-fontColor text-5 flex justify-around p-2 whitespace-nowrap>
+                                <Link class="hover-clickable" :href="route('logout')" method="post" as="button">
                                     logout
                                 </Link>
                             </div>
                         </div>
-
-                    </div>
+                    </HeaderBox>
                 </div>
             </header>
 
-            <aside aria-expanded="false" id="aside-left">
-                <div v-for="(mainMenu, index) in mainMenus" :key="index" class="mainmenu-item" >
+            <aside id="aside-left" select-none whitespace-nowrap overflow-hidden hover:max-w-screen :class="{'max-w-screen': toggleLeftSidebar, 'max-w-12': !toggleLeftSidebar}" transition-max-width duration-300 ease-in-out  @mouseover="isHovering=true" @mouseout="isHovering=false">
+                <div v-for="(mainMenu, mainMenuIndex) in mainMenus" :key="mainMenuIndex" :class="{'bg-stone-200': expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex}">
                     <template v-if="mainMenu.items.length > 1">
-                        <p v-on:click="navClicked">
-                            <i :class="mainMenu.hoofdmenu_icon"></i>
-                            <span>{{ mainMenu.hoofdmenu_naam }}</span>
-                        </p>
-                        <div class="menu-items">
-                            <Link v-for="menu in mainMenu.items" class="menu-item hover-underline" :route="route(menu.route)" :href="route(menu.route)" :value="menu.route" as="button">
-                                <span class="hover-underline-target">{{ menu.route }}</span>
+                        <button v-on:click="MainClicked(mainMenuIndex)" flex items-center w-full pr-1>
+                            <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-10 min-w-10></div>
+                            <div text-6>{{ mainMenu.hoofdmenu_naam }}</div>
+                        </button>
+                        <div flex flex-col pl-2 text-5 overflow-hidden transition-max-height duration-300 ease-in-out  
+                            :class="{
+                                'max-h-0': expandedMainMenuIndex !== mainMenuIndex || (!isHovering || !toggleLeftSidebar),
+                                'max-h-screen p-b-1': expandedMainMenuIndex === mainMenuIndex && (isHovering || toggleLeftSidebar),
+                            }">
+                            <Link v-for="(menu, menuIndex) in mainMenu.items" :key="menuIndex" class="hover-clickable" :href="route(menu.route)" as="button" :aria-expanded="(expandedMenuIndex === menuIndex && expandedMainMenuIndex === mainMenuIndex) || (currentMenuIndex === menuIndex && currentMainMenuIndex === mainMenuIndex)">
+                                <span class="hover-clickable-target">{{ menu.route }}</span>
                             </Link>
                         </div>
                     </template>
 
-                    <div v-else class="hover-underline">
-                        <Link class="menu-item" :href="route(mainMenu.items[0].route)" :route="route(mainMenu.items[0].route)" :value="mainMenu.items[0].menu_naam" as="button">
-                            <i :class="mainMenu.hoofdmenu_icon"></i>
-                            <span class="hover-underline-target">{{ mainMenu.items[0].menu_naam }}</span>
+                    <template v-else>
+                        <Link class="hover-clickable" :href="route(mainMenu.items[0].route)" as="button" flex items-center w-full pr-1>
+                            <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-10 min-w-10></div>
+                            <div class="hover-clickable-target" text-6 :aria-expanded="expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex">{{ mainMenu.items[0].menu_naam }}</div>
                         </Link>
-                    </div>
+                    </template>
                 </div>
             </aside>
 
-            <aside aria-expanded="false" id="aside-right">
+            <aside id="aside-right" select-none>
 
             </aside>
 
-            <main>
+            <main b-l-1px b-r-1px b-0 border-color-backgroundColorSecondary b-solid>
                 <slot/>
             </main>
         </div>
