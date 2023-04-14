@@ -89,6 +89,7 @@ onMounted(() => {
                     <HeaderBox v-on:click="toggleLeftSidebar = !toggleLeftSidebar">
                         <i class="i-ph-list"></i>
                     </HeaderBox>
+                    <slot name="header"></slot>
                 </div>
 
 
@@ -157,7 +158,7 @@ onMounted(() => {
 
             </aside>
 
-            <main b-l-1px b-r-1px b-0 border-color-backgroundColorSecondary b-solid>
+            <main b-l-1px b-r-1px b-0 border-color-backgroundColorSecondary b-solid p-1rem>
                 <slot/>
             </main>
         </div>

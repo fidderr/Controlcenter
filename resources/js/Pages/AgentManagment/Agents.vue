@@ -4,12 +4,18 @@
 
 <template>
     <layout>
-        <div class="py-12">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                    <div class="p-6 text-gray-900">Agent!</div>
-                </div>
-            </div>
+        <template v-slot:header>
+            <HeaderBox>
+                <i class="i-ph-user-plus"></i>
+            </HeaderBox>
+            <HeaderBox>
+                <i class="i-ph-eye-slash"></i>
+            </HeaderBox>
+        </template>
+
+        <div h-full>
+            test
         </div>
+
     </layout>
 </template>
