@@ -29,18 +29,29 @@ const __ = (value, replacements = {}) => {
     return translation;
 };
 
+const user = computed(() => {
+  return usePage().props.auth.user;
+});
+
+const mainMenus = computed(() => {
+  return usePage().props.mainMenus;
+});
 
 
 // make global outside of vue
-window.personalization = personalization;
-window.locale = locale;
+window.$personalization = personalization;
+window.$locale = locale;
 window.__ = __;
+window.$user = user;
+window.$mainMenus = mainMenus;
 
 // make global inside of vue
 export default {
   install: (app) => {
+    app.config.globalProperties.$personalization = personalization;
+    app.config.globalProperties.$locale = locale;
     app.config.globalProperties.__ = __;
-    app.config.globalProperties.locale = locale;
-    app.config.globalProperties.personalization = personalization;
+    app.config.globalProperties.$user = user;
+    app.config.globalProperties.$mainMenus = mainMenus;
   }
 };

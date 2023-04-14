@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { Link, usePage, router, Head } from '@inertiajs/vue3';
+import { Link, router, Head } from '@inertiajs/vue3';
 
 var isProfileMenuOpen = ref(false);
 
@@ -11,11 +11,7 @@ var expandedMainMenuIndex = ref(null);
 var expandedMenuIndex = ref(null);
 
 var isHovering = ref(false);
-var toggleLeftSidebar = ref(false);
-
-const user = computed(() => {
-    return usePage().props.auth.user;
-});
+var toggleLeftSidebar = ref($personalization.value.sidebar);
 
 const profileMenuClick = () => {
     if(isProfileMenuOpen.value) {
@@ -27,10 +23,6 @@ const changeLanguage = (language) => {
     router.get('/language', {language});
 }
 
-const mainMenus = computed(() => {
-    return usePage().props.mainMenus;
-});
-
 const MainClicked = (index) => {
     expandedMenuIndex.value = null;
     expandedMainMenuIndex.value = index;
@@ -39,16 +31,21 @@ const MainClicked = (index) => {
 const currentPageName = computed(() => {
     if(currentMainMenuIndex.value !== null && currentMainMenuIndex.value !== undefined) {
         if(currentMenuIndex.value !== null && currentMenuIndex.value !== undefined) {
-            return mainMenus.value[currentMainMenuIndex.value]['items'][currentMenuIndex.value].menu_naam;
+            return $mainMenus.value[currentMainMenuIndex.value]['items'][currentMenuIndex.value].menu_naam;
         }
-        return mainMenus.value[currentMainMenuIndex.value]['items'][0].menu_naam;
+        return $mainMenus.value[currentMainMenuIndex.value]['items'][0].menu_naam;
     }
     return 'Controlcenter';
 });
 
+const toggleSidebarClick = () => {
+     toggleLeftSidebar.value = !toggleLeftSidebar.value;
+     axios.post('api/sidebarPersonalization', {sidebar: toggleLeftSidebar.value});
+}
+
 const setSidebar = () => {
-    for (let mainIndex = 0; mainIndex < mainMenus.value.length; mainIndex++) {
-        const mainMenu = mainMenus.value[mainIndex];
+    for (let mainIndex = 0; mainIndex < $mainMenus.value.length; mainIndex++) {
+        const mainMenu = $mainMenus.value[mainIndex];
 
         for (let menuIndex = 0; menuIndex < mainMenu.items.length; menuIndex++) {
             const menu = mainMenu.items[menuIndex];
@@ -85,15 +82,15 @@ onMounted(() => {
                     </HeaderBox>
                 </div>
 
-                <div v-if="user">
-                    <HeaderBox v-on:click="toggleLeftSidebar = !toggleLeftSidebar">
+                <div v-if="$user">
+                    <HeaderBox v-on:click="toggleSidebarClick">
                         <i i-ph-list></i>
                     </HeaderBox>
                     <slot name="header"></slot>
                 </div>
 
 
-                <div v-if="user">
+                <div v-if="$user">
                     <HeaderBox>
                         <i i-ph-bell></i>
                     </HeaderBox>
@@ -103,7 +100,7 @@ onMounted(() => {
 
                         <div v-show="isProfileMenuOpen" flex flex-col cursor-auto absolute right-0 b-1 b-solid border-color-backgroundColorSecondary class="top-[110%]">
                             <div bg-base-color text-fontColorSecondary text-6 flex justify-around p-t-1 p-r-4 p-l-4 whitespace-nowrap>
-                                <div>{{ user.naam }}</div>
+                                <div>{{ $user.value.naam }}</div>
                             </div>
 
                             <div bg-base-color text-fontColorSecondary text-5 flex justify-around p-b-1 p-r-4 p-l-4 whitespace-nowrap>
@@ -128,7 +125,7 @@ onMounted(() => {
             </header>
 
             <aside id="aside-left" select-none whitespace-nowrap overflow-hidden hover:max-w-screen :class="{'max-w-screen': toggleLeftSidebar, 'max-w-12': !toggleLeftSidebar}" transition-max-width duration-300 ease-in-out  @mouseover="isHovering=true" @mouseout="isHovering=false">
-                <div v-for="(mainMenu, mainMenuIndex) in mainMenus" :key="mainMenuIndex" :class="{'bg-stone-200': expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex}">
+                <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="mainMenuIndex" :class="{'bg-stone-200': expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex}">
                     <template v-if="mainMenu.items.length > 1">
                         <button v-on:click="MainClicked(mainMenuIndex)" flex items-center w-full pr-1>
                             <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-10 min-w-10></div>
