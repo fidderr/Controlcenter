@@ -17,47 +17,47 @@ class HoofdmenuSeeder extends Seeder
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'dashboard',
-            'hoofdmenu_icon'=>'far fa-tachometer-alt-fast',
+            'hoofdmenu_icon'=>'i-ph-house',
         ],
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'agent-managment',
-            'hoofdmenu_icon'=>'far fa-user-friends',
+            'hoofdmenu_icon'=>'i-ph-users',
         ],
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'callcenter-managment',
-            'hoofdmenu_icon'=>'far fa-building',
+            'hoofdmenu_icon'=>'i-ph-buildings',
         ],
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'project-managment',
-            'hoofdmenu_icon'=>'far fa-briefcase',
+            'hoofdmenu_icon'=>'i-ph-projector-screen-chart',
         ],
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'operation-managment',
-            'hoofdmenu_icon'=>'far fa-headset',
+            'hoofdmenu_icon'=>'i-ph-headset',
         ],
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'report',
-            'hoofdmenu_icon'=>'far fa-chart-pie',
+            'hoofdmenu_icon'=>'i-ph-chart-pie-slice',
         ],
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'custom-report',
-            'hoofdmenu_icon'=>'far fa-user-chart',
+            'hoofdmenu_icon'=>'i-ph-chart-pie-slice',
         ],
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'settings',
-            'hoofdmenu_icon'=>'far fa-cog',
+            'hoofdmenu_icon'=>'i-ph-gear',
         ],
         [
             'hoofdmenu_id'=>NULL,
             'hoofdmenu_naam'=>'license-managment',
-            'hoofdmenu_icon'=>'far fa-eur',
+            'hoofdmenu_icon'=>'i-ph-currency-eur',
         ]
      ]);
     }

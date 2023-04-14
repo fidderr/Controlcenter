@@ -87,7 +87,7 @@ onMounted(() => {
 
                 <div v-if="user">
                     <HeaderBox v-on:click="toggleLeftSidebar = !toggleLeftSidebar">
-                        <i class="i-ph-list"></i>
+                        <i i-ph-list></i>
                     </HeaderBox>
                     <slot name="header"></slot>
                 </div>
@@ -95,11 +95,11 @@ onMounted(() => {
 
                 <div v-if="user">
                     <HeaderBox>
-                        <i class="i-ph-bell"></i>
+                        <i i-ph-bell></i>
                     </HeaderBox>
 
                     <HeaderBox relative m-r-1 v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
-                        <i class="i-ph-user-circle"></i>
+                        <i i-ph-user-circle></i>
 
                         <div v-show="isProfileMenuOpen" flex flex-col cursor-auto absolute right-0 b-1 b-solid border-color-backgroundColorSecondary class="top-[110%]">
                             <div bg-base-color text-fontColorSecondary text-6 flex justify-around p-t-1 p-r-4 p-l-4 whitespace-nowrap>
@@ -108,7 +108,7 @@ onMounted(() => {
 
                             <div bg-base-color text-fontColorSecondary text-5 flex justify-around p-b-1 p-r-4 p-l-4 whitespace-nowrap>
                                 <Link class="hover-clickable" :href="route('logout')" method="post" as="button">
-                                    2FA instellen
+                                    {{ __('setup_2fa') }}
                                 </Link>
                             </div>
 
@@ -119,7 +119,7 @@ onMounted(() => {
 
                             <div bg-backgroundColorSecondary text-fontColor text-5 flex justify-around p-2 whitespace-nowrap>
                                 <Link class="hover-clickable" :href="route('logout')" method="post" as="button">
-                                    logout
+                                    {{ __('logout') }}
                                 </Link>
                             </div>
                         </div>
@@ -140,7 +140,7 @@ onMounted(() => {
                                 'max-h-screen p-b-1': expandedMainMenuIndex === mainMenuIndex && (isHovering || toggleLeftSidebar),
                             }">
                             <Link v-for="(menu, menuIndex) in mainMenu.items" :key="menuIndex" class="hover-clickable" :href="route(menu.route)" as="button" :aria-expanded="(expandedMenuIndex === menuIndex && expandedMainMenuIndex === mainMenuIndex) || (currentMenuIndex === menuIndex && currentMainMenuIndex === mainMenuIndex)">
-                                <span class="hover-clickable-target">{{ menu.route }}</span>
+                                <span class="hover-clickable-target">{{ menu.menu_naam }}</span>
                             </Link>
                         </div>
                     </template>

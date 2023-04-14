@@ -45,6 +45,11 @@ class HandleInertiaRequests extends Middleware
                 if($request->user()) {
                     return HoofdmenuService::sidebar();
                 }
+            },
+            'personalization' => function () use ($request) {
+                if(session('personalization') !== null && $request->user()) {
+                    return session('personalization')->value;
+                }
             }
         ]);
     }

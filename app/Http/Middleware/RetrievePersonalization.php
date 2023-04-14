@@ -1,0 +1,23 @@
+<?php namespace App\Http\Middleware;
+
+use Closure;
+use App\Models\Personalization;
+use App\Services\personalizationService;
+
+class RetrievePersonalization {
+
+    public function handle($request, Closure $next)
+    {
+        if(session('personalization') === null && auth()->id() !== null) {
+            $personalization = Personalization::where('agent_id',auth()->id())->first();
+
+            if($personalization === null) {
+                $personalization = Personalization::create(['agent_id' => auth()->id(), 'value' => personalizationService::default()]);
+            }
+
+            session()->put('personalization', $personalization);
+        }
+
+        return $next($request);
+    }
+}
