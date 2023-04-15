@@ -11,19 +11,19 @@ class SetLocale {
         $locale = App::getFallbackLocale();
         $session = session('personalization');
 
-        if($session !== null && auth()->id() !== null) {
-            $personalization = json_decode($session->value);
+        if($session === null || auth()->id() === null) {
+            return $next($request); 
+        }
 
-            if (!isset($personalization->locale)) {
-                $personalization->locale = $locale;
+        $personalization = json_decode($session->value);
 
-                $value = json_encode($personalization);
-
-                personalizationService::update($value);
-            }
-            else{
-                $locale = $personalization->locale;
-            }
+        if(isset($personalization->locale)) {
+            $locale = $personalization->locale;
+        }
+        else {
+            $personalization->locale = $locale;
+            $value = json_encode($personalization);
+            personalizationService::update($value);
         }
 
         App::setLocale($locale);

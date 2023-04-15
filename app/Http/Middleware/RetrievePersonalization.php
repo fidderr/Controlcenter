@@ -3,19 +3,33 @@
 use Closure;
 use App\Models\Personalization;
 use App\Services\personalizationService;
-
 class RetrievePersonalization {
 
     public function handle($request, Closure $next)
     {
-        if(session('personalization') === null && auth()->id() !== null) {
-            $personalization = Personalization::where('agent_id',auth()->id())->first();
+        $session = session('personalization');
 
-            if($personalization === null) {
-                $personalization = Personalization::create(['agent_id' => auth()->id(), 'value' => personalizationService::default()]);
+        if(auth()->id() === null) {
+            return $next($request);
+        }
+
+        if($session !== null) {
+            if(json_decode($session->value) === null) {
+                personalizationService::update(personalizationService::default());
             }
+            return $next($request);
+        }
 
-            session()->put('personalization', $personalization);
+        $personalization = Personalization::where('agent_id',auth()->id())->first();
+
+        if($personalization === null) {
+            $personalization = Personalization::create(['agent_id' => auth()->id(), 'value' => personalizationService::default()]);
+        }
+
+        session()->put('personalization', $personalization);
+
+        if(json_decode($personalization->value) === null) {
+            personalizationService::update(personalizationService::default());
         }
 
         return $next($request);

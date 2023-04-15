@@ -12,27 +12,20 @@ class Controller extends BaseController
 {
     use AuthorizesRequests, ValidatesRequests;
 
-    public function language(Request $request) {
+    public function personalization(Request $request) {
         $session = session('personalization');
 
         $personalization = json_decode($session->value);
-        $personalization->locale = $request->input('language');
 
-        $value = json_encode($personalization);
+        if($request->has('personalization')) {
+            $updates = $request->input('personalization');
 
-        personalizationService::update($value);
+            foreach ($updates as $key => $update) {
+                $personalization->$key = $update;
+            }
 
-        return redirect()->back();
-    }
-
-    public function sidebarPersonalization(Request $request) {
-        $session = session('personalization');
-
-        $personalization = json_decode($session->value);
-        $personalization->sidebar = $request->input('sidebar');
-
-        $value = json_encode($personalization);
-
-        personalizationService::update($value);
+            $value = json_encode($personalization);
+            personalizationService::update($value);
+        }
     }
 }

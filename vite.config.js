@@ -36,7 +36,7 @@ export default defineConfig({
               },
             presets:[presetUno(), presetAttributify(), presetIcons()],
             safelist: [
-                 // you can find the icons at https://icon-sets.iconify.design/ph/
+                 // you can find the icons at https://icon-sets.iconify.design/ph/ or https://icones.netlify.app/collection/ph
                 'i-ph-house',
                 'i-ph-users',
                 'i-ph-buildings',
