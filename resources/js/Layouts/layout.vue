@@ -1,6 +1,6 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
-import { Link, Head, router } from '@inertiajs/vue3';
+import { ref, computed, watch } from 'vue';
+import { Link, Head, router, usePage } from '@inertiajs/vue3';
 
 var isProfileMenuOpen = ref(false);
 
@@ -63,9 +63,9 @@ const setSidebar = () => {
     }
 };
 
-onMounted(() => {
-    setSidebar();
-});
+watch(usePage, () => {
+  setSidebar();
+}, { immediate: true });
 </script>
 
 <template>
@@ -88,7 +88,8 @@ onMounted(() => {
                     <HeaderBox v-on:click="toggleSidebarClick">
                         <i i-ph-list></i>
                     </HeaderBox>
-                    <slot name="header"></slot>
+                    <!-- <slot name="header"></slot> -->
+                    <span data-slot="header" />
                 </div>
 
 

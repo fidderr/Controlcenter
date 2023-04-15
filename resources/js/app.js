@@ -8,6 +8,7 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy/dist/vue.m';
 import layout from '@/Layouts/layout.vue';
+import LayoutSlot from '@/Components/LayoutSlot.vue';
 import HeaderBox from '@/Components/HeaderBox.vue';
 import globals from '@/globals.js';
 
@@ -15,14 +16,18 @@ const appName = window.document.getElementsByTagName('title')[0]?.innerText || '
 
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
-    resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
+    resolve: async (name) => {
+      let page = await resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue'));
+      page.default.layout = name.startsWith('Public/') ? undefined : layout;
+      return page;
+    },
     setup({ el, App, props, plugin }) {
         const app = createApp({render: () => h(App, props)})
         .use(globals)
         .use(plugin)
         .use(ZiggyVue, Ziggy);
-        app.component('layout', layout);
         app.component('HeaderBox', HeaderBox);
+        app.component('LayoutSlot', LayoutSlot);
 
         app.directive('click-outside', {
             beforeMount(el, binding, vnode) {

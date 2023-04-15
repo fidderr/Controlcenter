@@ -3,19 +3,16 @@
 </script>
 
 <template>
-    <layout>
-        <template v-slot:header>
-            <HeaderBox>
-                <i class="i-ph-user-plus"></i>
-            </HeaderBox>
-            <HeaderBox>
-                <i class="i-ph-eye-slash"></i>
-            </HeaderBox>
-        </template>
+    <LayoutSlot slot="header">
+        <HeaderBox>
+            <i i-ph-user-plus></i>
+        </HeaderBox>
+        <HeaderBox>
+            <i i-ph-eye-slash></i>
+        </HeaderBox>
+    </LayoutSlot>
 
-        <div h-full>
-            test
-        </div>
-
-    </layout>
+    <div h-full>
+        {{ __('agents') }}
+    </div>
 </template>

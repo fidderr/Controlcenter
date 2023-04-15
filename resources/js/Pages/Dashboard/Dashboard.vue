@@ -3,7 +3,7 @@
 </script>
 
 <template>
-    <layout>
-        <div class="i-ph-house"></div>
-    </layout>
+    <div h-full>
+        {{ __('dashboard') }}
+    </div>
 </template>
