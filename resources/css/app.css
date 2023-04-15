@@ -3,28 +3,6 @@ button {
     @apply cursor-pointer;
 }
 
-#layout {
-    grid-template-areas:
-    "header header header"
-    "aside-left main aside-right";
-    grid-template-columns: fit-content(100%) 1fr;
-    grid-template-rows: fit-content(100%) 1fr fit-content(100%);
-}
-
-header {
-    grid-area: header;
-    grid-template-columns: fit-content(100%) 1fr fit-content(100%);
-}
-
-#aside-right {
-    grid-area: aside-right;
-
-}
-
-#aside-left {
-    grid-area: aside-left;
-}
-
 .hover-clickable .hover-clickable-target,
 .hover-clickable:not(:has(.hover-clickable-target)) {
     @apply relative;
