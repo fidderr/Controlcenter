@@ -72,7 +72,6 @@ watch(usePage, () => {
     <Head :title="currentPageName" />
     <keep-alive>
         <div flex flex-col h-screen text-5 color-fontColor bg-backgroundColor>
-
             <header flex max-h-12 bg-base-color color-fontColorSecondary select-none>
 
                 <div flex-none>
@@ -88,7 +87,6 @@ watch(usePage, () => {
                     <HeaderBox v-on:click="toggleSidebarClick">
                         <i i-ph-list></i>
                     </HeaderBox>
-                    <!-- <slot name="header"></slot> -->
                     <span data-slot="header" />
                 </div>
 

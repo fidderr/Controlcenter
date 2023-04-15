@@ -7,7 +7,6 @@ use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
 use App\Services\personalizationService;
-use Debugbar;
 class Controller extends BaseController
 {
     use AuthorizesRequests, ValidatesRequests;

@@ -4,12 +4,16 @@ import { usePage } from '@inertiajs/vue3';
 const files = import.meta.glob('../../lang/*.json');
 const messages = {};
 
-for (const path in files) {
-  await files[path]().then(module => {
-    const key = path.replace(/^.*\/([^/]+)\.json$/, '$1');
-    messages[key] = module.default;
-  });
+async function loadMessages() {
+  for (const path in files) {
+    await files[path]().then(module => {
+      const key = path.replace(/^.*\/([^/]+)\.json$/, '$1');
+      messages[key] = module.default;
+    });
+  }
 }
+
+loadMessages();
 
 const personalization = computed(() => {
     return JSON.parse(usePage().props.personalization);
