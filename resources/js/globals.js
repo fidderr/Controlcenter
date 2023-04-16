@@ -1,20 +1,6 @@
 import { computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 
-const files = import.meta.glob('../../lang/*.json');
-const messages = {};
-
-async function loadMessages() {
-  for (const path in files) {
-    await files[path]().then(module => {
-      const key = path.replace(/^.*\/([^/]+)\.json$/, '$1');
-      messages[key] = module.default;
-    });
-  }
-}
-
-loadMessages();
-
 const personalization = computed(() => {
     return JSON.parse(usePage().props.personalization);
 });
@@ -24,7 +10,11 @@ const locale = computed(() => {
 });
 
 const __ = (value, replacements = {}) => {
-    let translation = messages[locale.value][value] || value;
+    if($translations[locale.value] === undefined) {
+      return value;
+    }
+
+    let translation = $translations[locale.value][value] || value;
 
     Object.keys(replacements).forEach(r => {
         translation = translation.replace(`:${r}`, replacements[r]);
@@ -40,7 +30,6 @@ const user = computed(() => {
 const mainMenus = computed(() => {
   return usePage().props.mainMenus;
 });
-
 
 // make global outside of vue
 window.$personalization = personalization;

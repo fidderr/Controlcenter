@@ -12,6 +12,18 @@ import LayoutSlot from '@/Components/LayoutSlot.vue';
 import HeaderBox from '@/Components/HeaderBox.vue';
 import globals from '@/globals.js';
 
+const files = import.meta.glob('../../lang/*.json');
+ window.$translations = {};
+
+async function loadTranslations() {
+  for (const path in files) {
+    await files[path]().then(module => {
+      const key = path.replace(/^.*\/([^/]+)\.json$/, '$1');
+      window.$translations[key] = module.default;
+    });
+  }
+}
+
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Basicall';
 
 createInertiaApp({
@@ -21,7 +33,8 @@ createInertiaApp({
       page.default.layout = name.startsWith('Public/') ? undefined : layout;
       return page;
     },
-    setup({ el, App, props, plugin }) {
+    async setup({ el, App, props, plugin }) {
+        await loadTranslations();
         const app = createApp({render: () => h(App, props)})
         .use(globals)
         .use(plugin)
