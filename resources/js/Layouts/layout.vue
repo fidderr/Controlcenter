@@ -74,24 +74,21 @@ watch(usePage, () => {
         <div flex flex-col h-screen text-5 color-fontColor bg-backgroundColor>
             <header flex max-h-12 bg-base-color color-fontColorSecondary select-none>
 
-                <div flex-none>
+                <div flex-none flex>
                     <HeaderBox>
                         <Link :href="route('/')" method="get" as="button">
                             <img src="assets/logo-large.svg" alt="Logo" hidden md:block h-10>
                             <img src="assets/logo-small.png" alt="Logo" block md:hidden h-10>
                         </Link>
                     </HeaderBox>
-                </div>
-
-                <div flex-1>
                     <HeaderBox v-on:click="toggleSidebarClick">
                         <i i-ph-list></i>
                     </HeaderBox>
-                    <span data-slot="header" />
                 </div>
 
+                <div flex-1 flex overflow-y-hidden overflow-x-auto data-slot="header"></div>
 
-                <div flex-none>
+                <div flex-none flex>
                     <HeaderBox>
                         <i i-ph-bell></i>
                     </HeaderBox>
