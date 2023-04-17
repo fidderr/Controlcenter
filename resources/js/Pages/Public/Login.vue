@@ -14,7 +14,7 @@ const submit = () => {
 
 <template>
     <Head title="Log in" />
-
+    <Toast></Toast>
     <form @submit.prevent="submit">
         <div flex items-center justify-center bg-baseColor h-screen>
             <div min-w-fit flex-col border-1 px-6 py-14 bg-baseColorSecondary shadow-md rounded-10px w-80>

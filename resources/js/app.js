@@ -7,7 +7,8 @@ import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy/dist/vue.m';
-import layout from '@/Layouts/layout.vue';
+import Toast from '@/Components/Toast.vue';
+import Layout from '@/Layouts/Layout.vue';
 import LayoutSlot from '@/Components/LayoutSlot.vue';
 import HeaderBox from '@/Components/HeaderBox.vue';
 import Button from '@/Components/Button.vue';
@@ -32,7 +33,7 @@ createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: async (name) => {
       let page = await resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue'));
-      page.default.layout = name.startsWith('Public/') ? undefined : layout;
+      page.default.layout = name.startsWith('Public/') ? undefined : Layout;
       return page;
     },
     async setup({ el, App, props, plugin }) {
@@ -41,6 +42,7 @@ createInertiaApp({
         .use(globals)
         .use(plugin)
         .use(ZiggyVue, Ziggy);
+        app.component('Toast', Toast);
         app.component('HeaderBox', HeaderBox);
         app.component('LayoutSlot', LayoutSlot);
         app.component('Button', Button);
