@@ -72,13 +72,13 @@ watch(usePage, () => {
     <Head :title="currentPageName" />
     <keep-alive>
         <div flex flex-col h-screen text-5 color-fontColor bg-backgroundColor>
-            <header flex max-h-12 bg-base-color color-fontColorSecondary select-none>
+            <header flex max-h-10 bg-base-color color-fontColorSecondary select-none>
 
                 <div flex-none flex>
                     <HeaderBox>
                         <Link :href="route('/')" method="get" as="button">
-                            <img src="assets/logo-large.svg" alt="Logo" hidden md:block h-10>
-                            <img src="assets/logo-small.png" alt="Logo" block md:hidden h-10>
+                            <img src="assets/logo-large.svg" alt="Logo" hidden md:block h-7>
+                            <img src="assets/logo-small.png" alt="Logo" block md:hidden h-7>
                         </Link>
                     </HeaderBox>
                     <HeaderBox v-on:click="toggleSidebarClick">
@@ -123,14 +123,16 @@ watch(usePage, () => {
             </header>
 
             <div flex flex-row flex-1>
-                <aside select-none whitespace-nowrap overflow-hidden hover:max-w-screen :class="{'max-w-screen': toggleLeftSidebar, 'max-w-12': !toggleLeftSidebar}" transition-max-width duration-300 ease-in-out  @mouseover="isHovering=true" @mouseout="isHovering=false">
+                <aside select-none whitespace-nowrap overflow-hidden hover:max-w-screen transition-max-width duration-300 ease-in-out
+                :class="{'max-w-screen': toggleLeftSidebar, 'md:max-w-10 max-w-0': !toggleLeftSidebar}"
+                @mouseover="isHovering=true" @mouseout="isHovering=false">
                     <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="mainMenuIndex" :class="{'bg-stone-200': expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex}">
                         <template v-if="mainMenu.items.length > 1">
                             <button v-on:click="MainClicked(mainMenuIndex)" flex items-center w-full pr-1>
-                                <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-10 min-w-10></div>
-                                <div text-6>{{ mainMenu.hoofdmenu_naam }}</div>
+                                <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-8 min-w-8></div>
+                                <div text-5>{{ mainMenu.hoofdmenu_naam }}</div>
                             </button>
-                            <div flex flex-col pl-2 text-5 overflow-hidden transition-max-height duration-300 ease-in-out
+                            <div flex flex-col pl-2 text-4 overflow-hidden transition-max-height duration-300 ease-in-out
                                 :class="{
                                     'max-h-0': expandedMainMenuIndex !== mainMenuIndex || (!isHovering || !toggleLeftSidebar),
                                     'max-h-screen p-b-1': expandedMainMenuIndex === mainMenuIndex && (isHovering || toggleLeftSidebar),
@@ -143,8 +145,8 @@ watch(usePage, () => {
 
                         <template v-else>
                             <Link class="hover-clickable" :href="route(mainMenu.items[0].route)" as="button" flex items-center w-full pr-1>
-                                <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-10 min-w-10></div>
-                                <div class="hover-clickable-target" text-6 :aria-expanded="expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex">{{ mainMenu.items[0].menu_naam }}</div>
+                                <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-8 min-w-8></div>
+                                <div class="hover-clickable-target" text-5 :aria-expanded="expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex">{{ mainMenu.items[0].menu_naam }}</div>
                             </Link>
                         </template>
                     </div>
