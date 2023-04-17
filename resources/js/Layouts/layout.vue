@@ -71,9 +71,9 @@ watch(usePage, () => {
 <template>
     <Head :title="currentPageName" />
     <keep-alive>
-        <div flex flex-col h-screen text-5 color-fontColor bg-backgroundColor>
+        <div flex flex-col h-screen text-5 color-font bg-background>
             <Toast></Toast>
-            <header flex max-h-10 bg-base-color color-fontColorSecondary select-none>
+            <header flex max-h-10 bg-primary color-font-inverted select-none>
 
                 <div flex-none flex>
                     <HeaderBox>
@@ -97,21 +97,21 @@ watch(usePage, () => {
                     <HeaderBox relative m-r-1 v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
                         <i i-ph-user-circle></i>
 
-                        <div v-show="isProfileMenuOpen" flex flex-col cursor-auto absolute right-0 b-1 b-solid border-color-backgroundColorSecondary z-1000 shadow-xl class="top-[110%]">
+                        <div v-show="isProfileMenuOpen" flex flex-col cursor-auto absolute right-0 b-1 b-solid border-color-background-dark z-1000 shadow-xl class="top-[110%]">
 
-                            <div bg-base-color text-fontColorSecondary text-6 text-center px-4 py-1 whitespace-nowrap>
+                            <div bg-primary text-font-inverted text-6 text-center px-4 py-1 whitespace-nowrap>
                                 <div>{{ $user.value.naam }}</div>
                                 <Link text-5 class="hover-clickable" :href="route('logout')" method="post" as="button">
                                     {{ __('setup_2fa') }}
                                 </Link>
                             </div>
 
-                            <div bg-backgroundColor text-5 flex justify-around p-2 whitespace-nowrap h-12 items-center>
+                            <div bg-background text-5 flex justify-around p-2 whitespace-nowrap h-12 items-center>
                                 <img src="assets/nl.svg" @click="changeLanguage('nl')" h-10 cursor-pointer>
                                 <img src="assets/en.svg" @click="changeLanguage('en')" h-10 cursor-pointer>
                             </div>
 
-                            <Link class="hover-clickable" text-5 p-2 text-center bg-backgroundColorSecondary text-fontColor :href="route('logout')" method="post" as="button">
+                            <Link class="hover-clickable" text-5 p-2 text-center bg-background-dark text-font :href="route('logout')" method="post" as="button">
                                     <span class="hover-clickable-target">{{ __('logout') }}</span>
                             </Link>
                         </div>
@@ -149,7 +149,7 @@ watch(usePage, () => {
                     </div>
                 </aside>
 
-                <main flex-1 b-l-1px b-0 border-color-backgroundColorSecondary b-solid p-1rem>
+                <main flex-1 b-l-1px b-0 border-color-background-dark b-solid p-1rem>
                     <slot/>
                 </main>
             </div>

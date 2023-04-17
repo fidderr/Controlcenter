@@ -1,3 +1,7 @@
+body {
+    font-family: figtree;
+}
+
 button {
     all: unset;
     @apply cursor-pointer;
@@ -10,7 +14,7 @@ button {
 
 .hover-clickable .hover-clickable-target:after,
 .hover-clickable:not(:has(.hover-clickable-target))::after {
-    @apply bg-actionColor w-full h-2px absolute bottom--2px left-0px;
+    @apply bg-action w-full h-2px absolute bottom--2px left-0px;
     content: "";
     transform: scale(0,1);
     transform-origin: 0;
@@ -25,6 +29,6 @@ button {
 .hover-clickable:has(:hover, [aria-expanded='true']):not(:has(.hover-clickable-target)):after,
 .hover-clickable:is(:hover, [aria-expanded='true']) .hover-clickable-target:after,
 .hover-clickable:is(:hover, [aria-expanded='true']):not(:has(.hover-clickable-target)):after {
-    @apply bg-actionColorSecondary;
+    @apply bg-action-active;
     transform: scale(1,1);
 }

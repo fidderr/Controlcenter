@@ -19,9 +19,9 @@ defineExpose({ focus: () => input.value.focus() });
 <template>
     <input
         mb-5
-        b-backgroundColorSecondary
-        hover:b-actionColorSecondary
-        focus:b-actionColorSecondary
+        b-background-dark
+        hover:b-action-active
+        focus:b-action-active
         rounded-10px
         b-solid
         border-2

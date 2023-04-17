@@ -24,14 +24,10 @@ export default defineConfig({
             ],
             theme: {
                 colors: {
-                    baseColor: '#233250',
-                    baseColorSecondary: '#2b4369',
-                    actionColor: '#24d2b8',
-                    actionColorSecondary: '#F39200',
-                    backgroundColor: '#FFFFFF',
-                    backgroundColorSecondary: '#F2F2F2',
-                    fontColor: '#000000',
-                    fontColorSecondary: '#FFFFFF',
+                    primary: {DEFAULT: '#233250', dark: '', light: '#2b4369'},
+                    action: {DEFAULT: '#24d2b8', active: '#F39200'},
+                    background: {DEFAULT: '#FFFFFF', dark: '#F2F2F2'},
+                    font: {DEFAULT: '#000000', inverted: '#FFFFFF'},
                 }
               },
             presets:[presetUno(), presetAttributify(), presetIcons()],
