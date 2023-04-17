@@ -28,7 +28,21 @@ export default defineConfig({
                     action: {DEFAULT: '#24d2b8', active: '#F39200'},
                     background: {DEFAULT: '#FFFFFF', dark: '#F2F2F2'},
                     font: {DEFAULT: '#000000', inverted: '#FFFFFF'},
-                }
+                },
+                breakpoints: {
+                    '2xs': '160px',     // 10 rem
+                    'xs': '320px',      // 20 rem
+                    'sm': '480px',      // 30 rem
+                    'md': '640px',      // 40 rem
+                    'lg': '800px',      // 50 rem
+                    'xl': '960px',      // 60 rem
+                    '2xl': '1120px',    // 70 rem
+                    '3xl': '1280px',    // 80 rem
+                    '4xl': '1440px',    // 90 rem
+                    '5xl': '1600px',    // 100 rem
+                    '6xl': '1760px',    // 110 rem
+                    '7xl': '1920px',    // 120 rem
+                  },
               },
             presets:[presetUno(), presetAttributify(), presetIcons()],
             safelist: [
