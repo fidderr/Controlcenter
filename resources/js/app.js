@@ -10,6 +10,8 @@ import { ZiggyVue } from '../../vendor/tightenco/ziggy/dist/vue.m';
 import layout from '@/Layouts/layout.vue';
 import LayoutSlot from '@/Components/LayoutSlot.vue';
 import HeaderBox from '@/Components/HeaderBox.vue';
+import Button from '@/Components/Button.vue';
+import Input from '@/Components/Input.vue';
 import globals from '@/globals.js';
 
 const files = import.meta.glob('../../lang/*.json');
@@ -41,6 +43,8 @@ createInertiaApp({
         .use(ZiggyVue, Ziggy);
         app.component('HeaderBox', HeaderBox);
         app.component('LayoutSlot', LayoutSlot);
+        app.component('Button', Button);
+        app.component('Input', Input);
 
         app.directive('click-outside', {
             beforeMount(el, binding, vnode) {
