@@ -83,7 +83,7 @@ watch(usePage, () => {
                     </HeaderBox>
                 </div>
 
-                <div v-if="$user" flex-1>
+                <div flex-1>
                     <HeaderBox v-on:click="toggleSidebarClick">
                         <i i-ph-list></i>
                     </HeaderBox>
@@ -91,7 +91,7 @@ watch(usePage, () => {
                 </div>
 
 
-                <div v-if="$user" flex-none>
+                <div flex-none>
                     <HeaderBox>
                         <i i-ph-bell></i>
                     </HeaderBox>
@@ -133,7 +133,7 @@ watch(usePage, () => {
                                 <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-10 min-w-10></div>
                                 <div text-6>{{ mainMenu.hoofdmenu_naam }}</div>
                             </button>
-                            <div flex flex-col pl-2 text-5 overflow-hidden transition-max-height duration-300 ease-in-out  
+                            <div flex flex-col pl-2 text-5 overflow-hidden transition-max-height duration-300 ease-in-out
                                 :class="{
                                     'max-h-0': expandedMainMenuIndex !== mainMenuIndex || (!isHovering || !toggleLeftSidebar),
                                     'max-h-screen p-b-1': expandedMainMenuIndex === mainMenuIndex && (isHovering || toggleLeftSidebar),
