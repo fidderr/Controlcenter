@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use App\Models\Agent;
+use App\Services\AlertsService;
 
 class LoginRequest extends FormRequest
 {
@@ -47,6 +48,8 @@ class LoginRequest extends FormRequest
 
         if(!$user || !hash::check($this->wachtwoord, $user->wachtwoord)) {
             RateLimiter::hit($this->throttleKey());
+
+            AlertsService::create('error', 'Login not correct');
 
             throw ValidationException::withMessages([
                 'login' => trans('auth.failed'),

@@ -1,5 +1,6 @@
-import { computed } from 'vue';
+import { computed, watch, h, createApp } from 'vue';
 import { usePage } from '@inertiajs/vue3';
+import Alert from '@/Components/Alert.vue';
 
 const personalization = computed(() => {
     return JSON.parse(usePage().props.personalization);
@@ -30,6 +31,41 @@ const user = computed(() => {
 const mainMenus = computed(() => {
   return usePage().props.mainMenus;
 });
+
+const alerts = computed(() => {
+    if(usePage() !== null) {
+        return usePage().props.alerts;
+    }
+    return;
+});
+
+watch(alerts, (newValue, oldValue) => {
+    for (const key in newValue) {
+        const alert = newValue[key];
+        createAlert(alert.type, alert.message);
+    }
+});
+
+const createAlert = (type, message) => {
+    const alertComponent = h(Alert, {
+      type: type,
+      message: message,
+    });
+
+    const app = createApp({
+      render() {
+        return alertComponent;
+      },
+    });
+
+    const alertElement = document.createElement('div');
+    app.mount(alertElement);
+
+    const alertsContainer = document.querySelector('#alerts');
+    alertsContainer.insertBefore(alertElement, alertsContainer.firstChild);
+  };
+
+
 
 // make global outside of vue
 window.$personalization = personalization;

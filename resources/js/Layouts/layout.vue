@@ -72,7 +72,7 @@ watch(usePage, () => {
     <Head :title="currentPageName" />
     <keep-alive>
         <div flex flex-col h-screen text-5 color-font bg-background>
-            <Toast></Toast>
+            <Alerts />
             <header flex max-h-10 bg-primary color-font-inverted select-none>
 
                 <div flex-none flex>
