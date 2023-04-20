@@ -87,7 +87,7 @@ watch(usePage, () => {
                     </HeaderBox>
                 </div>
 
-                <div flex-1 flex overflow-y-hidden overflow-x-auto data-slot="header"></div>
+                <div flex-1 flex overflow="y-hidden x-auto" data-slot="header"></div>
 
                 <div flex-none flex>
                     <HeaderBox>
@@ -97,21 +97,21 @@ watch(usePage, () => {
                     <HeaderBox relative m-r-1 v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
                         <i i-ph-user-circle></i>
 
-                        <div v-show="isProfileMenuOpen" flex flex-col cursor-auto absolute right-0 b-1 b-solid border-color-background-dark z-1000 shadow-xl class="top-[110%]">
+                        <div v-show="isProfileMenuOpen" b="1 solid background-dark" flex flex-col cursor-auto absolute right-0 z-1000 shadow-xl class="top-[110%]">
 
-                            <div bg-primary text-font-inverted text-6 text-center px-4 py-1 whitespace-nowrap>
+                            <div bg-primary text-font-inverted text="6 center" px4 py1 whitespace-nowrap>
                                 <div>{{ $user.value.naam }}</div>
-                                <Link text-5 class="hover-clickable" :href="route('logout')" method="post" as="button">
+                                <Link text-4 class="hover-clickable" :href="route('logout')" method="post" as="button">
                                     {{ __('setup_2fa') }}
                                 </Link>
                             </div>
 
-                            <div bg-background text-5 flex justify-around p-2 whitespace-nowrap h-12 items-center>
+                            <div bg-background flex justify-around p-2>
                                 <img src="assets/nl.svg" @click="changeLanguage('nl')" h-10 cursor-pointer>
                                 <img src="assets/en.svg" @click="changeLanguage('en')" h-10 cursor-pointer>
                             </div>
 
-                            <Link class="hover-clickable" text-5 p-2 text-center bg-background-dark text-font :href="route('logout')" method="post" as="button">
+                            <Link class="hover-clickable" p-2 text-center bg-background-dark text-font :href="route('logout')" method="post" as="button">
                                     <span class="hover-clickable-target">{{ __('logout') }}</span>
                             </Link>
                         </div>
@@ -120,20 +120,14 @@ watch(usePage, () => {
             </header>
 
             <div flex flex-row flex-1>
-                <aside select-none whitespace-nowrap overflow-hidden hover:max-w-screen transition-max-width duration-300 ease-in-out
-                :class="{'max-w-screen': toggleLeftSidebar, 'md:max-w-10 max-w-0': !toggleLeftSidebar}"
-                @mouseover="isHovering=true" @mouseout="isHovering=false">
+                <aside transition="max-width duration-300 ease-in-out" select-none whitespace-nowrap overflow-hidden hover:max-w-screen :class="{'max-w-screen': toggleLeftSidebar, 'md:max-w-10 max-w-0': !toggleLeftSidebar}" @mouseover="isHovering=true" @mouseout="isHovering=false">
                     <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="mainMenuIndex" :class="{'bg-stone-200': expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex}">
                         <template v-if="mainMenu.items.length > 1">
-                            <button v-on:click="MainClicked(mainMenuIndex)" flex items-center w-full pr-1>
-                                <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-8 min-w-8></div>
+                            <button v-on:click="MainClicked(mainMenuIndex)" flex items-center w-full pr1>
+                                <div :class="mainMenu.hoofdmenu_icon" px1 text-8 min-w-8></div>
                                 <div text-5>{{ mainMenu.hoofdmenu_naam }}</div>
                             </button>
-                            <div flex flex-col pl-2 text-4 overflow-hidden transition-max-height duration-300 ease-in-out
-                                :class="{
-                                    'max-h-0': expandedMainMenuIndex !== mainMenuIndex || (!isHovering || !toggleLeftSidebar),
-                                    'max-h-screen p-b-1': expandedMainMenuIndex === mainMenuIndex && (isHovering || toggleLeftSidebar),
-                                }">
+                            <div transition="max-height duration-300 ease-in-out" flex flex-col pl2 text-4 overflow-hidden :class="{'max-h-0': expandedMainMenuIndex !== mainMenuIndex || (!isHovering || !toggleLeftSidebar), 'max-h-screen p-b-1': expandedMainMenuIndex === mainMenuIndex && (isHovering || toggleLeftSidebar)}">
                                 <Link v-for="(menu, menuIndex) in mainMenu.items" :key="menuIndex" class="hover-clickable" :href="route(menu.route)" as="button" :aria-expanded="(expandedMenuIndex === menuIndex && expandedMainMenuIndex === mainMenuIndex) || (currentMenuIndex === menuIndex && currentMainMenuIndex === mainMenuIndex)">
                                     <span class="hover-clickable-target">{{ menu.menu_naam }}</span>
                                 </Link>
@@ -141,15 +135,15 @@ watch(usePage, () => {
                         </template>
 
                         <template v-else>
-                            <Link class="hover-clickable" :href="route(mainMenu.items[0].route)" as="button" flex items-center w-full pr-1>
-                                <div :class="mainMenu.hoofdmenu_icon" pl-1 pr-1 text-8 min-w-8></div>
+                            <Link class="hover-clickable" :href="route(mainMenu.items[0].route)" as="button" flex items-center w-full pr1>
+                                <div :class="mainMenu.hoofdmenu_icon" px1 text-8 min-w-8></div>
                                 <div class="hover-clickable-target" text-5 :aria-expanded="expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex">{{ mainMenu.items[0].menu_naam }}</div>
                             </Link>
                         </template>
                     </div>
                 </aside>
 
-                <main flex-1 b-l-1px b-0 border-color-background-dark b-solid p-1rem>
+                <main flex-1 b="l-1 0 background-dark solid" p-1rem>
                     <slot/>
                 </main>
             </div>
