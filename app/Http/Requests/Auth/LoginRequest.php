@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use App\Models\Agent;
-use App\Services\AlertsService;
+use App\Services\AlertService;
 
 class LoginRequest extends FormRequest
 {
@@ -49,11 +49,9 @@ class LoginRequest extends FormRequest
         if(!$user || !hash::check($this->password, $user->wachtwoord)) {
             RateLimiter::hit($this->throttleKey());
 
-            AlertsService::create('error', __('auth.failed'));
+            AlertService::create('error', __('auth.failed'));
 
-            throw ValidationException::withMessages([
-                'login' => __('auth.failed'),
-            ]);
+            throw ValidationException::withMessages(['login' => __('auth.failed')]);
         }
 
         Auth::login($user);
@@ -75,7 +73,7 @@ class LoginRequest extends FormRequest
 
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
-        AlertsService::create('warning', __('auth.throttle', [
+        AlertService::create('warning', __('auth.throttle', [
             'seconds' => $seconds,
             'minutes' => ceil($seconds / 60),
         ]));

@@ -4,7 +4,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 
-class AlertsService {
+class AlertService {
 
     static function create($type, $message) {
         $data = Session::get('alerts');
