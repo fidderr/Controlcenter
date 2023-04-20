@@ -4,6 +4,42 @@ import vue from '@vitejs/plugin-vue';
 import UnoCSS from 'unocss/vite';
 import {presetUno, transformerDirectives, presetAttributify, presetIcons} from 'unocss';
 
+const safelistEffects = ['hover','focus','group-hover','active'];
+const safelistColors = ['red','yellow','blue','green'];
+const safelistColorRanges = ['100','200','300','400','500','600','700','800','900'];
+const safelistTypes = ['b','bg','text','color'];
+
+let safelistArray = [];
+
+for (const type of safelistTypes) {
+    for (const color of safelistColors) {
+        for (const range of safelistColorRanges) {
+            for (const effect of safelistEffects) {
+                safelistArray.push(`${effect}:${type}-${color}-${range}`);
+            }
+            safelistArray.push(`${type}-${color}-${range}`);
+        }
+    }
+}
+
+const safelistIcons = [
+    'i-ph-house',
+    'i-ph-users',
+    'i-ph-buildings',
+    'i-ph-projector-screen-chart',
+    'i-ph-headset',
+    'i-ph-chart-pie-slice',
+    'i-ph-gear',
+    'i-ph-currency-eur',
+    'i-ph-list',
+    'i-ph-bell',
+    'i-ph-user-circle',
+    'i-ph-moon',
+    'i-ph-sun',
+];
+
+safelistArray = safelistArray.concat(safelistIcons);
+
 export default defineConfig({
     plugins: [
         laravel({
@@ -45,22 +81,7 @@ export default defineConfig({
                   },
               },
             presets:[presetUno(), presetAttributify(), presetIcons()],
-            safelist: [
-                 // you can find the icons at https://icon-sets.iconify.design/ph/ or https://icones.netlify.app/collection/ph
-                'i-ph-house',
-                'i-ph-users',
-                'i-ph-buildings',
-                'i-ph-projector-screen-chart',
-                'i-ph-headset',
-                'i-ph-chart-pie-slice',
-                'i-ph-gear',
-                'i-ph-currency-eur',
-                'i-ph-list',
-                'i-ph-bell',
-                'i-ph-user-circle',
-                'i-ph-moon',
-                'i-ph-sun',
-            ],
+            safelist: safelistArray
         })
     ],
 });

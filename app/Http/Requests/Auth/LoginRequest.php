@@ -31,7 +31,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'login' => ['required', 'string'],
-            'wachtwoord' => ['required', 'string'],
+            'password' => ['required', 'string'],
         ];
     }
 
@@ -46,13 +46,13 @@ class LoginRequest extends FormRequest
 
         $user = Agent::where('login',$this->login)->first();
 
-        if(!$user || !hash::check($this->wachtwoord, $user->wachtwoord)) {
+        if(!$user || !hash::check($this->password, $user->wachtwoord)) {
             RateLimiter::hit($this->throttleKey());
 
-            AlertsService::create('error', 'Login not correct');
+            AlertsService::create('error', __('auth.failed'));
 
             throw ValidationException::withMessages([
-                'login' => trans('auth.failed'),
+                'login' => __('auth.failed'),
             ]);
         }
 
@@ -75,8 +75,13 @@ class LoginRequest extends FormRequest
 
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
+        AlertsService::create('warning', __('auth.throttle', [
+            'seconds' => $seconds,
+            'minutes' => ceil($seconds / 60),
+        ]));
+
         throw ValidationException::withMessages([
-            'login' => trans('auth.throttle', [
+            'login' => __('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),

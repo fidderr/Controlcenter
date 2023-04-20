@@ -1,11 +1,11 @@
 {
-    "login":            "Login",
-    "log_in":           "Sign in",
-    "logout":           "Logout",
-    "setup_2fa":        "Set up 2fa",
-    "password":         "Password",
-    "dashboard":        "Dashboard",
-    "agent-managment":  "Agent managment",
-    "agentstatus":      "Agent status",
-    "agents":           "Agents"
+    "login":                                        "Login",
+    "log_in":                                       "Sign in",
+    "logout":                                       "Logout",
+    "setup_2fa":                                    "Set up 2fa",
+    "password":                                     "Password",
+    "dashboard":                                    "Dashboard",
+    "agent-managment":                              "Agent managment",
+    "agentstatus":                                  "Agent status",
+    "agents":                                       "Agents"
 }

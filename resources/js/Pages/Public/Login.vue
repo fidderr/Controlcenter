@@ -4,7 +4,7 @@ import { Head, router } from '@inertiajs/vue3';
 
 const form = ref({
     login: '',
-    wachtwoord: '',
+    password: '',
 });
 
 const submit = () => {
@@ -25,7 +25,7 @@ const submit = () => {
 
                 <div flex flex-col>
                     <Input type="text" placeholder="Username" v-model="form.login"/>
-                    <Input type="password" placeholder="Password" v-model="form.wachtwoord" />
+                    <Input type="password" placeholder="Password" v-model="form.password" />
                     <Button type="submit">Login</Button>
                 </div>
             </div>
