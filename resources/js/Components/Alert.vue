@@ -23,13 +23,19 @@ const props = defineProps({
 
 let timer = ref(props.time * 1000);
 let intervalId;
+let hover = ref(false);
 
 onMounted(() => {
     if (props.time !== 0) {
         intervalId = setInterval(() => {
-            timer.value = timer.value - 10;
-            if (timer.value <= 0) {
-            remove();
+            if (!hover.value) {
+                timer.value = timer.value - 10;
+                if (timer.value <= 0) {
+                    remove();
+                }
+            }
+            else{
+                timer.value = props.time * 1000;
             }
         }, 10);
     }
@@ -78,7 +84,7 @@ const timeBarWidth = computed(() => {
 
 
 <template>
-    <div class="group" overflow-hidden relative :class="`bg-${color}-100 text-${color}-500 hover:text-${color}-600 hover:bg-${color}-200`" hover:shadow-xl flex items-center p-3 min-h-1rem w-full shadow rounded-10px m-b-1>
+    <div class="group" overflow-hidden relative :class="`bg-${color}-100 text-${color}-500 hover:text-${color}-600 hover:bg-${color}-200`" hover:shadow-xl flex items-center p-3 min-h-1rem w-full shadow rounded-10px m-b-1 @mouseenter="hover = true" @mouseleave="hover = false">
         <div :class="`bg-${color}-200 group-hover:bg-${color}-300`"  p-2 rounded-10px m-r-2><div :class="`${icon} bg-${color}-500`"></div></div>
         <div flex-1>
             <div v-html="props.message"></div>
