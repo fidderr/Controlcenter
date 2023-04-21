@@ -40,32 +40,23 @@ const errors = computed(() => {
 });
 
 watch(errors, (newValue, oldValue) => {
+    const keys = Object.keys(newValue);
 
-    if(Object.keys(newValue).length === 0) {
-        return;
+    if (!keys.length) {
+      return;
     }
 
-    const filteredData = Object.keys(newValue)
-        .filter(key => key.includes(':type'))
-        .reduce((acc, key) => {
-          acc[key] = newValue[key];
-          delete newValue[key];
-          return acc;
-    }, {});
+    for (const key of keys) {
+      const typeKey = key.endsWith(':type') ? key : `${key}:type`;
+      const timeKey = key.endsWith(':time') ? key : `${key}:time`;
 
+      const { [typeKey]: type = 'error', [timeKey]: time } = newValue;
 
-    for (const key in newValue) {
-        const error = newValue[key];
-        const typeKey = key + ':type';
-        if (typeKey in filteredData) {
-            const type = filteredData[typeKey];
-            createAlert(type, error);
-        }
-        else{
-            createAlert('error', error);
-        }
+      if (!key.includes(':type') && !key.includes(':time')) {
+        createAlert(type, newValue[key], time);
+      }
     }
-});
+  });
 
 const alerts = computed(() => {
     if(usePage() !== null && usePage().props !== undefined) {
@@ -77,17 +68,26 @@ const alerts = computed(() => {
 watch(alerts, (newValue, oldValue) => {
     for (const key in newValue) {
         const alert = newValue[key];
-        createAlert(alert.type, alert.message);
+
+        alert.time = parseInt(alert.time);
+
+        if(isNaN(alert.time)) {
+            createAlert(alert.type, alert.message);
+        }
+        else{
+            createAlert(alert.type, alert.message, alert.time);
+        }
     }
 });
 
-const createAlert = (type, message) => {
+const createAlert = (type, message, time) => {
 
     const id = 'alert-' + Math.random().toString(36).substring(2);
 
     const alertComponent = h(Alert, {
       type: type,
       message: message,
+      time: time,
       id: id
     });
 

@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const props = defineProps({
     type: {
@@ -13,10 +13,30 @@ const props = defineProps({
     id: {
         type: String,
         required: true
+    },
+    time: {
+        type: Number,
+        required: false,
+        default: 5,
+    }
+});
+
+let timer = ref(props.time * 1000);
+let intervalId;
+
+onMounted(() => {
+    if (props.time !== 0) {
+        intervalId = setInterval(() => {
+            timer.value = timer.value - 1000;
+            if (timer.value <= 0) {
+            remove();
+            }
+        }, 1000);
     }
 });
 
 const remove = () => {
+    clearInterval(intervalId);
     const alertElement = document.getElementById(props.id);
     alertElement.parentNode.removeChild(alertElement);
 }

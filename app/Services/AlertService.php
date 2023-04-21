@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Session;
 
 class AlertService {
 
-    static function create($type, $message) {
+    static function create($type, $message, $time=null) {
         $data = Session::get('alerts');
-        $data[] = ['type' => $type , 'message' => $message];
+        $data[] = ['type' => $type , 'message' => $message, 'time' => $time];
         Session::put('alerts', $data);
     }
 
