@@ -1,14 +1,13 @@
 <script setup>
-import { ref, computed, watch } from 'vue';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 
-const form = ref({
+const form = useForm({
     login: '',
     password: '',
 });
 
 const submit = () => {
-    router.post(route('login', form.value));
+    form.post('/login');
 };
 </script>
 

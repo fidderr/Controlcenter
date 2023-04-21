@@ -49,9 +49,9 @@ class LoginRequest extends FormRequest
         if(!$user || !hash::check($this->password, $user->wachtwoord)) {
             RateLimiter::hit($this->throttleKey());
 
-            AlertService::create('error', __('auth.failed'));
-
-            throw ValidationException::withMessages(['login' => __('auth.failed')]);
+            throw ValidationException::withMessages([
+                'login' => __('auth.failed')
+            ]);
         }
 
         Auth::login($user);
@@ -73,16 +73,12 @@ class LoginRequest extends FormRequest
 
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
-        AlertService::create('warning', __('auth.throttle', [
-            'seconds' => $seconds,
-            'minutes' => ceil($seconds / 60),
-        ]));
-
         throw ValidationException::withMessages([
             'login' => __('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),
+            'login:type' => 'warning',
         ]);
     }
 

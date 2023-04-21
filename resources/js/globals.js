@@ -32,8 +32,43 @@ const mainMenus = computed(() => {
   return usePage().props.mainMenus;
 });
 
+const errors = computed(() => {
+    if(usePage() !== null && usePage().props !== undefined) {
+        return usePage().props.errors;
+    }
+    return;
+});
+
+watch(errors, (newValue, oldValue) => {
+
+    if(Object.keys(newValue).length === 0) {
+        return;
+    }
+
+    const filteredData = Object.keys(newValue)
+        .filter(key => key.includes(':type'))
+        .reduce((acc, key) => {
+          acc[key] = newValue[key];
+          delete newValue[key];
+          return acc;
+    }, {});
+
+
+    for (const key in newValue) {
+        const error = newValue[key];
+        const typeKey = key + ':type';
+        if (typeKey in filteredData) {
+            const type = filteredData[typeKey];
+            createAlert(type, error);
+        }
+        else{
+            createAlert('error', error);
+        }
+    }
+});
+
 const alerts = computed(() => {
-    if(usePage() !== null) {
+    if(usePage() !== null && usePage().props !== undefined) {
         return usePage().props.alerts;
     }
     return;
@@ -47,9 +82,13 @@ watch(alerts, (newValue, oldValue) => {
 });
 
 const createAlert = (type, message) => {
+
+    const id = 'alert-' + Math.random().toString(36).substring(2);
+
     const alertComponent = h(Alert, {
       type: type,
       message: message,
+      id: id
     });
 
     const app = createApp({
@@ -59,6 +98,7 @@ const createAlert = (type, message) => {
     });
 
     const alertElement = document.createElement('div');
+    alertElement.id = id;
     app.mount(alertElement);
 
     const alertsContainer = document.querySelector('#alerts');
@@ -69,8 +109,8 @@ const createAlert = (type, message) => {
 
 // make global outside of vue
 window.$personalization = personalization;
-window.$locale = locale;
 window.__ = __;
+window.createAlert = createAlert;
 window.$user = user;
 window.$mainMenus = mainMenus;
 
@@ -78,8 +118,8 @@ window.$mainMenus = mainMenus;
 export default {
   install: (app) => {
     app.config.globalProperties.$personalization = personalization;
-    app.config.globalProperties.$locale = locale;
     app.config.globalProperties.__ = __;
+    app.config.globalProperties.createAlert = createAlert;
     app.config.globalProperties.$user = user;
     app.config.globalProperties.$mainMenus = mainMenus;
   }

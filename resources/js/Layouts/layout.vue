@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
-import { Link, Head, router, usePage } from '@inertiajs/vue3';
+import { Link, Head, useForm } from '@inertiajs/vue3';
 
 var isProfileMenuOpen = ref(false);
 
@@ -20,9 +20,7 @@ const profileMenuClick = () => {
 }
 
 const changeLanguage = (language) => {
-    axios.post('api/personalization', {'personalization': {'locale': language} }).then(() => {
-        router.reload();
-    });
+    useForm({'personalization': {'locale': language} }).post(route('personalization'));
 }
 
 const MainClicked = (index) => {
@@ -42,7 +40,7 @@ const currentPageName = computed(() => {
 
 const toggleSidebarClick = () => {
      toggleLeftSidebar.value = !toggleLeftSidebar.value;
-     axios.post('api/personalization', {'personalization': {'sidebar': toggleLeftSidebar.value} });
+     useForm({'personalization': {'sidebar': toggleLeftSidebar.value} }).post(route('personalization'));
 }
 
 const setSidebar = () => {
@@ -63,7 +61,7 @@ const setSidebar = () => {
     }
 };
 
-watch(usePage, () => {
+watch($mainMenus, () => {
   setSidebar();
 }, { immediate: true });
 </script>

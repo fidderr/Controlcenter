@@ -18,5 +18,5 @@ Route::middleware('auth:sanctum')->group(function () {
     // Route::get('/user', function (Request $request) {
     //     return $request->user();
     // });
-    Route::post('/personalization', [Controller::class, 'personalization']);
+    Route::post('/personalization', [Controller::class, 'personalization'])->name('personalization');
 });
