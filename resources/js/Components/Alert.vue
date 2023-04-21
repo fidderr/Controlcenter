@@ -27,11 +27,11 @@ let intervalId;
 onMounted(() => {
     if (props.time !== 0) {
         intervalId = setInterval(() => {
-            timer.value = timer.value - 1000;
+            timer.value = timer.value - 10;
             if (timer.value <= 0) {
             remove();
             }
-        }, 1000);
+        }, 10);
     }
 });
 
@@ -70,15 +70,22 @@ const icon = computed(() => {
             return 'i-ph-x-bold'
     }
 });
+
+const timeBarWidth = computed(() => {
+  return (timer.value / (props.time * 1000)) * 100 + '%';
+});
 </script>
 
 
 <template>
-    <div class="group" :class="`bg-${color}-100 text-${color}-500 hover:text-${color}-600 hover:bg-${color}-200`" hover:shadow-xl flex items-center p-3 min-h-1rem w-full shadow rounded-10px m-b-1>
+    <div class="group" overflow-hidden relative :class="`bg-${color}-100 text-${color}-500 hover:text-${color}-600 hover:bg-${color}-200`" hover:shadow-xl flex items-center p-3 min-h-1rem w-full shadow rounded-10px m-b-1>
         <div :class="`bg-${color}-200 group-hover:bg-${color}-300`"  p-2 rounded-10px m-r-2><div :class="`${icon} bg-${color}-500`"></div></div>
         <div flex-1>
             <div v-html="props.message"></div>
         </div>
         <button @click="remove()" p-4 rounded-10px cursor-pointer :class="`hover:bg-${color}-300`"><div i-ph-x></div></button>
+        <div absolute bottom-0 left-0 w-full h-1>
+            <div h-full rounded-10px :style="{ width: timeBarWidth }" :class="`bg-${color}-400 group-hover:bg-${color}-500`"></div>
+        </div>
     </div>
 </template>
