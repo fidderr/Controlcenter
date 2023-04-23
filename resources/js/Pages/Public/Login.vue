@@ -13,7 +13,6 @@ const submit = () => {
 
 <template>
     <Head title="Log in" />
-    <Alerts />
     <form @submit.prevent="submit">
         <div flex items-center justify-center bg-primary h-screen>
             <div min-w-fit flex-col border-1 px-6 py-14 bg-primary-light shadow-md rounded-10px w-80>

@@ -7,7 +7,6 @@ import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy/dist/vue.m';
-import Alerts from '@/Components/Alerts.vue';
 import Layout from '@/Layouts/Layout.vue';
 import LayoutSlot from '@/Components/LayoutSlot.vue';
 import HeaderBox from '@/Components/HeaderBox.vue';
@@ -42,7 +41,6 @@ createInertiaApp({
         .use(globals)
         .use(plugin)
         .use(ZiggyVue, Ziggy);
-        app.component('Alerts', Alerts);
         app.component('HeaderBox', HeaderBox);
         app.component('LayoutSlot', LayoutSlot);
         app.component('Button', Button);
