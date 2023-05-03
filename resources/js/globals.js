@@ -58,28 +58,6 @@ watch(errors, (newValue, oldValue) => {
     }
   });
 
-const alerts = computed(() => {
-    if(usePage() !== null && usePage().props !== undefined) {
-        return usePage().props.alerts;
-    }
-    return;
-});
-
-watch(alerts, (newValue, oldValue) => {
-    for (const key in newValue) {
-        const alert = newValue[key];
-
-        alert.time = parseInt(alert.time);
-
-        if(isNaN(alert.time)) {
-            createAlert(alert.type, alert.message);
-        }
-        else{
-            createAlert(alert.type, alert.message, alert.time);
-        }
-    }
-});
-
 const createAlert = (type, message, time) => {
 
     const id = 'alert-' + Math.random().toString(36).substring(2);
@@ -103,7 +81,7 @@ const createAlert = (type, message, time) => {
 
     const alertsContainer = document.querySelector('#alerts');
     alertsContainer.insertBefore(alertElement, alertsContainer.firstChild);
-  };
+};
 
 
 

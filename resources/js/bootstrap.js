@@ -9,6 +9,31 @@ window.axios = axios;
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
+window.axios.interceptors.response.use(
+    response => {
+        // console.log(response.headers);
+        if(response.headers.hasOwnProperty("x-alerts")) {
+            const headerData = JSON.parse(response.headers['x-alerts']);
+
+            for (const key in headerData) {
+                const alert = headerData[key];
+
+                alert.time = parseInt(alert.time);
+
+                if(isNaN(alert.time)) {
+                    createAlert(alert.type, alert.message);
+                }
+                else{
+                    createAlert(alert.type, alert.message, alert.time);
+                }
+            }
+        }
+
+      return response;
+    },
+    error => Promise.reject(error)
+);
+
 /**
  * Echo exposes an expressive API for subscribing to channels and listening
  * for events that are broadcast by Laravel. Echo and event broadcasting
