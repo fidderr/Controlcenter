@@ -7,6 +7,28 @@ button {
     @apply cursor-pointer;
 }
 
+* {
+    scrollbar-width: thin;
+    scrollbar-color: lightgrey theme('colors.background.DEFAULT');
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: lightgrey;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: grey;
+}
+
+::-webkit-scrollbar-track {
+    background-color: theme('colors.background.DEFAULT');
+}
+
 #alerts {
     @apply fixed top-12 right-8 z-10 w-fit m-l-1 sm:w-20rem sm:m-l-0 text-4;
 }
