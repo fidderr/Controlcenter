@@ -26,7 +26,7 @@ import Modal from '@/Components/Modal.vue';
     <div>
         <button @click="openModal" class="btn btn-primary">Open Modal</button>
 
-        <Modal v-model:isVisible="isModalOpen" :title="__('agents')">
+        <Modal v-model:isVisible="isModalOpen" :title="__('agent')">
 
             <template #body>
                 <div>
@@ -47,8 +47,7 @@ import Modal from '@/Components/Modal.vue';
             </template>
 
             <template #footer>
-                <Button @click="closeModal" theme="red">{{ __('delete') }}</Button>
-                <Button @click="closeModal" theme="green" float-right>{{ __('save') }}</Button>
+                <Button @click="closeModal" theme="green" float-right><div i-ph-check></div></Button>
             </template>
         </Modal>
   </div>

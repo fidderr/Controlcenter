@@ -6,8 +6,8 @@
 
                 <h2 text-xl min-h-7 font-bold text-center flex-1 break-all>{{ props.title }}</h2>
 
-                <Button @click="closeModal()">
-                    <i i-ph-x-bold p2></i>
+                <Button @click="closeModal()" theme="yellow">
+                    <div i-ph-x></div>
                 </Button>
             </div>
 
