@@ -11,12 +11,19 @@ import Modal from '@/Components/Modal.vue';
         isModalOpen.value = false;
     }
 
+    const test = () => {
+        createAlert('error', 'test', 0);
+        createAlert('warning', 'test', 30);
+        createAlert('info', 'test', 5);
+        createAlert('success', 'test');
+    }
+
 </script>
 
 <template>
     <LayoutSlot slot="header">
         <HeaderBox>
-            <i i-ph-user-plus></i>
+            <i i-ph-user-plus @click="test()"></i>
         </HeaderBox>
         <HeaderBox>
             <i i-ph-eye-slash></i>

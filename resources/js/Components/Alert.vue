@@ -24,8 +24,13 @@ const props = defineProps({
 let timer = ref(props.time * 1000);
 let intervalId;
 let hover = ref(false);
+let locked = ref(false);
 
 onMounted(() => {
+    interval();
+});
+
+const interval = () => {
     if (props.time !== 0) {
         intervalId = setInterval(() => {
             if (!hover.value) {
@@ -39,7 +44,17 @@ onMounted(() => {
             }
         }, 10);
     }
-});
+}
+
+const lock = () => {
+    locked.value = !locked.value;
+    if(locked.value === true) {
+        clearInterval(intervalId);
+    }
+    else {
+        interval();
+    }
+}
 
 const remove = () => {
     clearInterval(intervalId);
@@ -85,7 +100,7 @@ const timeBarWidth = computed(() => {
 
 <template>
     <div class="group" overflow-hidden relative :class="`bg-${color}-100 text-${color}-500 hover:text-${color}-600 hover:bg-${color}-200`" hover:shadow-xl flex items-center p-3 min-h-1rem w-full shadow rounded-10px m-b-1 @mouseenter="hover = true" @mouseleave="hover = false">
-        <div :class="`bg-${color}-200 group-hover:bg-${color}-300`"  p-2 rounded-10px m-r-2><div :class="`${icon} bg-${color}-500`"></div></div>
+        <div :class="`bg-${locked ? color + '-300' : color + '-200'} group-hover:bg-${color}-300`" p-2 rounded-10px m-r-2 cursor-pointer @click="lock()"><div :class="`${icon} bg-${color}-500`"></div></div>
         <div flex-1>
             <div v-html="props.message"></div>
         </div>
