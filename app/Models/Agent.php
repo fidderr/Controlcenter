@@ -13,11 +13,12 @@ class Agent extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     protected $table = 'agent';
+
     protected $primaryKey = 'agent_id';
+
     public $timestamps = false;
 
     protected $guarded = [];
-
 
     /**
      * The attributes that should be hidden for serialization.
@@ -25,15 +26,16 @@ class Agent extends Authenticatable
      * @var array<int, string>
      */
     protected $hidden = [
-        'wachtwoord'
+        'wachtwoord',
     ];
 
-    public function isAdmin() {
+    public function isAdmin()
+    {
         return $this->type == 1;
     }
 
-    public function isSuperAdmin() {
+    public function isSuperAdmin()
+    {
         return $this->agent_id == -10;
     }
-
 }

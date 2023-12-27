@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('menu', function (Blueprint $table) {
             $table->increments('menu_id');
             $table->integer('hoofdmenu_id');
-            $table->string('route',100)->default('');
+            $table->string('route', 100)->default('');
             $table->integer('bc_only')->default(0);
         });
     }

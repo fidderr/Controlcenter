@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\HoofdMenu;
+use Illuminate\Database\Seeder;
 
 class HoofdmenuSeeder extends Seeder
 {
@@ -14,51 +13,51 @@ class HoofdmenuSeeder extends Seeder
     public function run(): void
     {
         Hoofdmenu::insert([
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'dashboard',
-            'hoofdmenu_icon'=>'i-ph-house',
-        ],
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'agent-managment',
-            'hoofdmenu_icon'=>'i-ph-users',
-        ],
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'callcenter-managment',
-            'hoofdmenu_icon'=>'i-ph-buildings',
-        ],
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'project-managment',
-            'hoofdmenu_icon'=>'i-ph-projector-screen-chart',
-        ],
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'operation-managment',
-            'hoofdmenu_icon'=>'i-ph-headset',
-        ],
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'report',
-            'hoofdmenu_icon'=>'i-ph-chart-pie-slice',
-        ],
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'custom-report',
-            'hoofdmenu_icon'=>'i-ph-chart-pie-slice',
-        ],
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'settings',
-            'hoofdmenu_icon'=>'i-ph-gear',
-        ],
-        [
-            'hoofdmenu_id'=>NULL,
-            'hoofdmenu_naam'=>'license-managment',
-            'hoofdmenu_icon'=>'i-ph-currency-eur',
-        ]
-     ]);
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'dashboard',
+                'hoofdmenu_icon' => 'i-ph-house',
+            ],
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'agent-managment',
+                'hoofdmenu_icon' => 'i-ph-users',
+            ],
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'callcenter-managment',
+                'hoofdmenu_icon' => 'i-ph-buildings',
+            ],
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'project-managment',
+                'hoofdmenu_icon' => 'i-ph-projector-screen-chart',
+            ],
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'operation-managment',
+                'hoofdmenu_icon' => 'i-ph-headset',
+            ],
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'report',
+                'hoofdmenu_icon' => 'i-ph-chart-pie-slice',
+            ],
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'custom-report',
+                'hoofdmenu_icon' => 'i-ph-chart-pie-slice',
+            ],
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'settings',
+                'hoofdmenu_icon' => 'i-ph-gear',
+            ],
+            [
+                'hoofdmenu_id' => null,
+                'hoofdmenu_naam' => 'license-managment',
+                'hoofdmenu_icon' => 'i-ph-currency-eur',
+            ],
+        ]);
     }
 }

@@ -1,17 +1,20 @@
 <?php
+
 namespace App\Services;
 
 use Illuminate\Support\Facades\App;
 
-class personalizationService {
-
-    static function default() {
+class personalizationService
+{
+    public static function default()
+    {
         return json_encode([
             'locale' => App::getFallbackLocale(),
         ]);
     }
-    
-    static function update($value) {
+
+    public static function update($value)
+    {
         $session = session('personalization');
         $session->value = $value;
         $session->save();
