@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\Agent;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -9,7 +10,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use App\Models\Agent;
 
 class LoginRequest extends FormRequest
 {
@@ -43,13 +43,13 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $user = Agent::where('login',$this->login)->first();
+        $user = Agent::where('login', $this->login)->first();
 
-        if(!$user || !hash::check($this->password, $user->wachtwoord)) {
+        if (! $user || ! hash::check($this->password, $user->wachtwoord)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'login' => __('auth.failed')
+                'login' => __('auth.failed'),
             ]);
         }
 

@@ -22,9 +22,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AgentSeeder::class,
             AccountGroepSeeder::class,
-        	HoofdmenuSeeder::class,
-        	MenuSeeder::class,
+            HoofdmenuSeeder::class,
+            MenuSeeder::class,
             MenuRechtenSeeder::class,
-    	]);
+        ]);
     }
 }
