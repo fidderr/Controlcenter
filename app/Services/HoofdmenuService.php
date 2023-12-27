@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\Hoofdmenu;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
