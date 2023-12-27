@@ -11,8 +11,7 @@ class RetrieveUserFromSession
     {
         if ($user = $request->session()->get('user')) {
             Auth::setUser($user);
-        }
-        else{
+        } else {
             $user = Auth::user();
             $request->session()->put('user', $user);
         }

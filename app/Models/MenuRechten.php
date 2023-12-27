@@ -8,8 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class MenuRechten extends Model
 {
     use HasFactory;
+
     protected $table = 'menu_rechten';
+
     protected $primaryKey = 'rechten_id';
+
     public $timestamps = false;
 
     protected $guarded = [];

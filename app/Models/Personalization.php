@@ -8,8 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class Personalization extends Model
 {
     use HasFactory;
+
     protected $table = 'personalization';
+
     protected $primaryKey = 'id';
+
     public $timestamps = false;
 
     protected $guarded = [];

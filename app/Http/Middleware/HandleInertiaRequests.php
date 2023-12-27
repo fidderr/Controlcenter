@@ -2,11 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\HoofdmenuService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tightenco\Ziggy\Ziggy;
-use Illuminate\Support\Facades\Session;
-use App\Services\HoofdmenuService;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -20,7 +19,7 @@ class HandleInertiaRequests extends Middleware
     /**
      * Determine the current asset version.
      */
-    public function version(Request $request): string|null
+    public function version(Request $request): ?string
     {
         return parent::version($request);
     }
@@ -42,15 +41,15 @@ class HandleInertiaRequests extends Middleware
                 ]);
             },
             'mainMenus' => function () use ($request) {
-                if($request->user()) {
+                if ($request->user()) {
                     return HoofdmenuService::sidebar();
                 }
             },
             'personalization' => function () use ($request) {
-                if(session('personalization') !== null && $request->user()) {
+                if (session('personalization') !== null && $request->user()) {
                     return session('personalization')->value;
                 }
-            }
+            },
         ]);
     }
 }

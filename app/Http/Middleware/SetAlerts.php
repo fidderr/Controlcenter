@@ -15,7 +15,7 @@ class SetAlerts
 
         $response->header('x-alerts', $alerts);
 
-        if (!$response->isRedirect()) {
+        if (! $response->isRedirect()) {
             session()->forget('alerts');
         }
 
