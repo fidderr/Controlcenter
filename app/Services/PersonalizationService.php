@@ -4,7 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\App;
 
-class personalizationService
+class PersonalizationService
 {
     public static function default()
     {

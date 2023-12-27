@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\personalizationService;
+use App\Services\PersonalizationService;
 use Closure;
 use Illuminate\Support\Facades\App;
 
@@ -24,7 +24,7 @@ class SetLocale
         } else {
             $personalization->locale = $locale;
             $value = json_encode($personalization);
-            personalizationService::update($value);
+            PersonalizationService::update($value);
         }
 
         App::setLocale($locale);

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\personalizationService;
+use App\Services\PersonalizationService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
@@ -26,7 +26,7 @@ class Controller extends BaseController
             }
 
             $value = json_encode($personalization);
-            personalizationService::update($value);
+            PersonalizationService::update($value);
         }
     }
 }
