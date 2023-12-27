@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6e70354c06b2eca6b5db8c964aa7eebd",
+    "content-hash": "74694e9a8a15d3f933e755d1bea8aa4a",
     "packages": [
         {
             "name": "brick/math",
@@ -8503,7 +8503,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {
+        "tightenco/ziggy": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

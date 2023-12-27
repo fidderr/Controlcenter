@@ -3,7 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Personalization;
-use App\Services\personalizationService;
+use App\Services\PersonalizationService;
 use Closure;
 
 class RetrievePersonalization
@@ -18,7 +18,7 @@ class RetrievePersonalization
 
         if ($session !== null) {
             if (json_decode($session->value) === null) {
-                personalizationService::update(personalizationService::default());
+                PersonalizationService::update(PersonalizationService::default());
             }
 
             return $next($request);
@@ -27,13 +27,13 @@ class RetrievePersonalization
         $personalization = Personalization::where('agent_id', auth()->id())->first();
 
         if ($personalization === null) {
-            $personalization = Personalization::create(['agent_id' => auth()->id(), 'value' => personalizationService::default()]);
+            $personalization = Personalization::create(['agent_id' => auth()->id(), 'value' => PersonalizationService::default()]);
         }
 
         session()->put('personalization', $personalization);
 
         if (json_decode($personalization->value) === null) {
-            personalizationService::update(personalizationService::default());
+            PersonalizationService::update(PersonalizationService::default());
         }
 
         return $next($request);
