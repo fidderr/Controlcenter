@@ -29,7 +29,7 @@ class MigrateFresh extends Command
 
         $db->getSchemaBuilder()->disableForeignKeyConstraints();
 
-        $this->info(PHP_EOL . hex2bin('28e295afc2b0e296a1c2b0efbc89e295afefb8b520e294bbe29481e294bb') . PHP_EOL);
+        $this->info(PHP_EOL.hex2bin('28e295afc2b0e296a1c2b0efbc89e295afefb8b520e294bbe29481e294bb').PHP_EOL);
 
         $databases = [
             env('DB_BASICALL'),
@@ -43,16 +43,15 @@ class MigrateFresh extends Command
         foreach ($databases as $dbName) {
 
             $tables = $db->select("SHOW TABLES IN `{$dbName}`");
-            $tables = array_column($tables, 'Tables_in_' . $dbName);
+            $tables = array_column($tables, 'Tables_in_'.$dbName);
 
             $tables = array_map(function ($table) use ($dbName) {
-                return '`' . $dbName . '`.`' . $table . '`';
+                return '`'.$dbName.'`.`'.$table.'`';
             }, $tables);
-
 
             foreach ($tables as $table) {
                 $db->statement("DROP TABLE {$table}");
-                $this->info('Dropped ' . str_replace('`', '', $table));
+                $this->info('Dropped '.str_replace('`', '', $table));
             }
         }
 

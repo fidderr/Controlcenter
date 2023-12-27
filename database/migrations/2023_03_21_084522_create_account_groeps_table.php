@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::connection(env('DB_ORGANIZE'))->create('account_groep', function (Blueprint $table) {
             $table->increments('groep_id');
-            $table->string('naam',100)->default('');
+            $table->string('naam', 100)->default('');
             $table->tinyInteger('verwijderd')->default('0');
             $table->integer('verwijderd_door')->default('-1');
             $table->datetime('verwijderd_datum')->nullable();

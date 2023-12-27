@@ -10,7 +10,9 @@ class AccountGroep extends Model
     use HasFactory;
 
     protected $table = 'account_groep';
+
     protected $primaryKey = 'id';
+
     public $timestamps = false;
 
     protected $guarded = [];

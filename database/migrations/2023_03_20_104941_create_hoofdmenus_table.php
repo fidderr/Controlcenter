@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('hoofdmenu', function (Blueprint $table) {
             $table->increments('hoofdmenu_id');
-            $table->string('hoofdmenu_naam',50);
-            $table->string('hoofdmenu_icon',50);
+            $table->string('hoofdmenu_naam', 50);
+            $table->string('hoofdmenu_icon', 50);
         });
     }
 
