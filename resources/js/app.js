@@ -12,6 +12,7 @@ import LayoutSlot from '@/Components/LayoutSlot.vue';
 import HeaderBox from '@/Components/HeaderBox.vue';
 import Button from '@/Components/Button.vue';
 import Input from '@/Components/Input.vue';
+import Table from '@/Components/Table.vue';
 import globals from '@/globals.js';
 
 const files = import.meta.glob('../../lang/*.json');
@@ -45,6 +46,7 @@ createInertiaApp({
         app.component('LayoutSlot', LayoutSlot);
         app.component('Button', Button);
         app.component('Input', Input);
+        app.component('Table', Table);
 
         app.directive('click-outside', {
             beforeMount(el, binding, vnode) {

@@ -1,6 +1,6 @@
 <template>
     <div v-if="isVisible" fixed inset-0 z-500 bg-background-dark bg-opacity-80 flex justify-center items-center>
-        <div w-full max-w-xl bg-background rounded-10px px-2 m-2 shadow-2xl flex flex-col class="max-h-[98vh]">
+        <div w-full max-w-xl bg-background rounded-2 px-2 m-2 shadow-2xl flex flex-col class="max-h-[98vh]">
 
             <div flex items-center justify-center>
 

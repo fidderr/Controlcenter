@@ -1,11 +1,14 @@
 {
-    "login":                                        "Inloggen",
-    "log_in":                                       "Aanmelden",
-    "logout":                                       "Uitloggen",
-    "setup_2fa":                                    "2FA instellen",
-    "password":                                     "Wachtwoord",
-    "dashboard":                                    "Dashboard",
-    "agent-managment":                              "Agent beheer",
-    "agentstatus":                                  "Agent status",
-    "agents":                                       "Agenten"
+    "login":               "Inloggen",
+    "log_in":              "Aanmelden",
+    "logout":              "Uitloggen",
+    "setup_2fa":           "2FA instellen",
+    "password":            "Wachtwoord",
+    "dashboard":           "Dashboard",
+    "agent-managment":     "Agent beheer",
+    "agentstatus":         "Agent status",
+    "agents":              "Agenten",
+    "agent_id":            "Agent id",
+    "naam":                "Naam",
+    "generic_error":       "Er is iets misgegaan aan onze kant. Probeer het later opnieuw. Als het probleem zich blijft voordoen, neem dan gerust contact op met ons ondersteuningsteam voor hulp."
 }

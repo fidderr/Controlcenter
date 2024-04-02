@@ -44,7 +44,7 @@ defineExpose({ focus: () => input.value.focus() });
 <template>
     <button
         :class="buttonThemeClass"
-        b="solid 2 focus:action-active rounded-10px"
+        b="solid 2 focus:action-active rounded-2"
         text="5 center"
         shadow-lg
         font-bold

@@ -11,28 +11,33 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
 window.axios.interceptors.response.use(
     response => {
-        // console.log(response.headers);
-        if(response.headers.hasOwnProperty("x-alerts")) {
-            const headerData = JSON.parse(response.headers['x-alerts']);
+        checkAlert(response.headers);
+        return response;
+    },
+    error => {
+        checkAlert(error.response.headers);
+        Promise.reject(error);
+    }
+);
 
-            for (const key in headerData) {
-                const alert = headerData[key];
+function checkAlert(headers) {
+    if(headers.hasOwnProperty("x-alerts")) {
+        const headerData = JSON.parse(headers['x-alerts']);
 
-                alert.time = parseInt(alert.time);
+        for (const key in headerData) {
+            const alert = headerData[key];
 
-                if(isNaN(alert.time)) {
-                    createAlert(alert.type, alert.message);
-                }
-                else{
-                    createAlert(alert.type, alert.message, alert.time);
-                }
+            alert.time = parseInt(alert.time);
+
+            if(isNaN(alert.time)) {
+                createAlert(alert.type, alert.message);
+            }
+            else{
+                createAlert(alert.type, alert.message, alert.time);
             }
         }
-
-      return response;
-    },
-    error => Promise.reject(error)
-);
+    }
+}
 
 /**
  * Echo exposes an expressive API for subscribing to channels and listening

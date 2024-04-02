@@ -20,4 +20,6 @@ Route::middleware('auth:sanctum')->group(function () {
     //     return $request->user();
     // });
     Route::post('/personalization', [Controller::class, 'personalization'])->name('personalization');
+
+    Route::post('/table', [Controller::class, 'table'])->name('table');
 });
