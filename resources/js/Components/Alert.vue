@@ -17,7 +17,7 @@ const props = defineProps({
     time: {
         type: Number,
         required: false,
-        default: 5,
+        default: 10,
     }
 });
 
@@ -99,14 +99,14 @@ const timeBarWidth = computed(() => {
 
 
 <template>
-    <div class="group" overflow-hidden relative :class="`bg-${color}-100 text-${color}-500 hover:text-${color}-600 hover:bg-${color}-200`" hover:shadow-xl flex items-center p-3 min-h-1rem w-full shadow rounded-10px m-b-1 @mouseenter="hover = true" @mouseleave="hover = false">
-        <div :class="`bg-${locked ? color + '-300' : color + '-200'} group-hover:bg-${color}-300`" p-2 rounded-10px m-r-2 cursor-pointer @click="lock()"><div :class="`${icon} bg-${color}-500`"></div></div>
+    <div class="group" overflow-hidden relative :class="`bg-${color}-100 text-${color}-500 hover:text-${color}-600 hover:bg-${color}-200`" hover:shadow-xl flex items-center p-3 min-h-1rem w-full shadow rounded-2 m-b-1 @mouseenter="hover = true" @mouseleave="hover = false">
+        <div :class="`bg-${locked ? color + '-300' : color + '-200'} group-hover:bg-${color}-300`" p-2 rounded-2 m-r-2 cursor-pointer @click="lock()"><div :class="`${icon} bg-${color}-500`"></div></div>
         <div flex-1>
             <div v-html="props.message"></div>
         </div>
-        <button @click="remove()" p-4 rounded-10px cursor-pointer :class="`hover:bg-${color}-300`"><div i-ph-x></div></button>
+        <button @click="remove()" p-4 rounded-2 cursor-pointer :class="`hover:bg-${color}-300`"><div i-ph-x></div></button>
         <div absolute bottom-0 left-0 w-full h-1>
-            <div h-full rounded-10px :style="{ width: timeBarWidth }" :class="`bg-${color}-400 group-hover:bg-${color}-500`"></div>
+            <div h-full rounded-2 :style="{ width: timeBarWidth }" :class="`bg-${color}-400 group-hover:bg-${color}-500`"></div>
         </div>
     </div>
 </template>

@@ -1,11 +1,14 @@
 {
-    "login":                                        "Login",
-    "log_in":                                       "Sign in",
-    "logout":                                       "Logout",
-    "setup_2fa":                                    "Set up 2fa",
-    "password":                                     "Password",
-    "dashboard":                                    "Dashboard",
-    "agent-managment":                              "Agent managment",
-    "agentstatus":                                  "Agent status",
-    "agents":                                       "Agents"
+    "login":               "Login",
+    "log_in":              "Sign in",
+    "logout":              "Logout",
+    "setup_2fa":           "Set up 2fa",
+    "password":            "Password",
+    "dashboard":           "Dashboard",
+    "agent-managment":     "Agent managment",
+    "agentstatus":         "Agent status",
+    "agents":              "Agents",
+    "agent_id":            "Agent id",
+    "naam":                "Name",
+    "generic_error":       "Something went wrong on our end. Please try again later. If the problem persists, feel free to contact our support team for assistance."
 }

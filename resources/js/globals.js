@@ -59,7 +59,6 @@ watch(errors, (newValue, oldValue) => {
   });
 
 const createAlert = (type, message, time) => {
-
     const id = 'alert-' + Math.random().toString(36).substring(2);
 
     const alertComponent = h(Alert, {

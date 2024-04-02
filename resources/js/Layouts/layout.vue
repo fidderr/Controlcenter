@@ -142,7 +142,7 @@ watch($mainMenus, () => {
                     </div>
                 </aside>
 
-                <main flex-1 b="l-1 0 background-dark solid" p-1rem>
+                <main flex-1 overflow-auto p-2 whitespace-break-spaces break-words>
                     <slot/>
                 </main>
             </div>
