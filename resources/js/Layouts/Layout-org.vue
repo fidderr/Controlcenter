@@ -1,0 +1,151 @@
+<script setup>
+import { ref, computed, watch } from 'vue';
+import { Link, Head, router } from '@inertiajs/vue3';
+
+var isProfileMenuOpen = ref(false);
+
+var currentMainMenuIndex = ref(null);
+var currentMenuIndex = ref(null);
+
+var expandedMainMenuIndex = ref(null);
+var expandedMenuIndex = ref(null);
+
+var isHovering = ref(false);
+var toggleLeftSidebar = ref($personalization.value.sidebar);
+
+const profileMenuClick = () => {
+    if(isProfileMenuOpen.value) {
+        isProfileMenuOpen.value = false;
+    }
+}
+
+const changeLanguage = (language) => {
+    axios.post('api/personalization', {'personalization': {'locale': language} }).then(() => {
+        router.reload();
+    });
+}
+
+const MainClicked = (index) => {
+    expandedMenuIndex.value = null;
+    expandedMainMenuIndex.value = index;
+}
+
+const currentPageName = computed(() => {
+    if(currentMainMenuIndex.value !== null && currentMainMenuIndex.value !== undefined) {
+        if(currentMenuIndex.value !== null && currentMenuIndex.value !== undefined) {
+            return $mainMenus.value[currentMainMenuIndex.value]['items'][currentMenuIndex.value].menu_naam;
+        }
+        return $mainMenus.value[currentMainMenuIndex.value]['items'][0].menu_naam;
+    }
+    return 'Controlcenter';
+});
+
+const toggleSidebarClick = () => {
+     toggleLeftSidebar.value = !toggleLeftSidebar.value;
+     axios.post('api/personalization', {'personalization': {'sidebar': toggleLeftSidebar.value} });
+}
+
+const setSidebar = () => {
+    for (let mainIndex = 0; mainIndex < $mainMenus.value.length; mainIndex++) {
+        const mainMenu = $mainMenus.value[mainIndex];
+
+        for (let menuIndex = 0; menuIndex < mainMenu.items.length; menuIndex++) {
+            const menu = mainMenu.items[menuIndex];
+            if(route(menu.route) === window.location.href) {
+                currentMainMenuIndex.value = mainIndex;
+                currentMenuIndex.value = menuIndex;
+
+                expandedMainMenuIndex.value = mainIndex;
+                expandedMenuIndex.value = menuIndex;
+            }
+
+        }
+    }
+};
+
+watch($mainMenus, () => {
+  setSidebar();
+}, { immediate: true });
+</script>
+
+<template>
+    <Head :title="currentPageName" />
+    <keep-alive>
+        <div flex flex-col h-screen text-5 color-font bg-background>
+            <header flex max-h-10 bg-primary color-font-inverted select-none>
+
+                <div flex-none flex>
+                    <HeaderBox>
+                        <Link :href="route('/')" method="get" as="button">
+                            <img src="assets/logo-large.svg" alt="Logo" hidden md:block h-7>
+                            <img src="assets/logo-small.png" alt="Logo" block md:hidden h-7>
+                        </Link>
+                    </HeaderBox>
+                    <HeaderBox v-on:click="toggleSidebarClick">
+                        <i i-ph-list></i>
+                    </HeaderBox>
+                </div>
+
+                <div flex-1 flex overflow="y-hidden x-auto" data-slot="header"></div>
+
+                <div flex-none flex>
+                    <HeaderBox>
+                        <i i-ph-bell></i>
+                    </HeaderBox>
+
+                    <HeaderBox relative m-r-1 v-on:click="isProfileMenuOpen = !isProfileMenuOpen" v-click-outside="profileMenuClick">
+                        <i i-ph-user-circle></i>
+
+                        <div v-show="isProfileMenuOpen" b="1 solid background-dark" flex flex-col cursor-auto absolute right-0 z-1000 shadow-xl class="top-[110%]">
+
+                            <div bg-primary text-font-inverted text="6 center" px4 py1 whitespace-nowrap>
+                                <div>{{ $user.value.naam }}</div>
+                                <Link text-4 class="hover-clickable" :href="route('logout')" method="post" as="button">
+                                    {{ __('setup_2fa') }}
+                                </Link>
+                            </div>
+
+                            <div bg-background flex justify-around p-2>
+                                <img src="assets/nl.svg" @click="changeLanguage('nl')" h-10 cursor-pointer>
+                                <img src="assets/en.svg" @click="changeLanguage('en')" h-10 cursor-pointer>
+                            </div>
+
+                            <Link class="hover-clickable" p-2 text-center bg-background-dark text-font :href="route('logout')" method="post" as="button">
+                                    <span class="hover-clickable-target">{{ __('logout') }}</span>
+                            </Link>
+                        </div>
+                    </HeaderBox>
+                </div>
+            </header>
+
+            <div flex flex-row flex-1>
+                <aside transition="max-width duration-300 ease-in-out" select-none whitespace-nowrap overflow-hidden hover:max-w-screen :class="{'max-w-screen': toggleLeftSidebar, 'md:max-w-10 max-w-0': !toggleLeftSidebar}" @mouseover="isHovering=true" @mouseout="isHovering=false">
+                    <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="mainMenuIndex" :class="{'bg-stone-200': expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex}">
+                        <template v-if="mainMenu.items.length > 1">
+                            <button v-on:click="MainClicked(mainMenuIndex)" flex items-center w-full pr1>
+                                <div :class="mainMenu.hoofdmenu_icon" px1 text-8 min-w-8></div>
+                                <div text-5>{{ mainMenu.hoofdmenu_naam }}</div>
+                            </button>
+                            <div transition="max-height duration-300 ease-in-out" flex flex-col pl2 text-4 overflow-hidden :class="{'max-h-0': expandedMainMenuIndex !== mainMenuIndex || (!isHovering || !toggleLeftSidebar), 'max-h-screen p-b-1': expandedMainMenuIndex === mainMenuIndex && (isHovering || toggleLeftSidebar)}">
+                                <Link v-for="(menu, menuIndex) in mainMenu.items" :key="menuIndex" class="hover-clickable" :href="route(menu.route)" as="button" :aria-expanded="(expandedMenuIndex === menuIndex && expandedMainMenuIndex === mainMenuIndex) || (currentMenuIndex === menuIndex && currentMainMenuIndex === mainMenuIndex)">
+                                    <span class="hover-clickable-target">{{ menu.menu_naam }}</span>
+                                </Link>
+                            </div>
+                        </template>
+
+                        <template v-else>
+                            <Link class="hover-clickable" :href="route(mainMenu.items[0].route)" as="button" flex items-center w-full pr1>
+                                <div :class="mainMenu.hoofdmenu_icon" px1 text-8 min-w-8></div>
+                                <div class="hover-clickable-target" text-5 :aria-expanded="expandedMainMenuIndex === mainMenuIndex || currentMainMenuIndex === mainMenuIndex">{{ mainMenu.items[0].menu_naam }}</div>
+                            </Link>
+                        </template>
+                    </div>
+                </aside>
+
+                <main flex-1 overflow-auto p-2 whitespace-break-spaces break-words>
+                    <slot/>
+                </main>
+            </div>
+        </div>
+    </keep-alive>
+</template>

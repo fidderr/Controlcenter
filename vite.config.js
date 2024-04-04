@@ -37,7 +37,9 @@ const safelistIcons = [
     'i-ph-moon',
     'i-ph-sun',
     'i-ph-sort-ascending',
-    'i-ph-sort-descending'
+    'i-ph-sort-descending',
+    'i-ph-caret-down',
+    'i-ph-caret-up'
 ];
 
 safelistArray = safelistArray.concat(safelistIcons);

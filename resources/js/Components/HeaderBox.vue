@@ -1,5 +1,5 @@
 <template>
-    <div inline-flex h-10 items-center px2 py1 box-border hover:bg-primary-light cursor-pointer>
-        <slot />
+    <div class="flex inline-flex items-center justify-center text-white h-full px-2 cursor-pointer hover:bg-primary-light text-5">
+      <slot/>
     </div>
-</template>
+  </template>
