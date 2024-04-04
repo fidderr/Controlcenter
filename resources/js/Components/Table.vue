@@ -81,12 +81,17 @@ watch(url, () => {
 </script>
 
 <template>
-    <div class="border border-gray-300 rounded-2 overflow-hidden">
-        <div class="bg-gray-100 p-4 flex justify-between items-center">
+    <div class="border border-gray-300 rounded-2 flex flex-col h-full max-h-full bg-background">
+
+        <div class="bg-gray-100 p-4 justify-between items-center flex-none">
             <button class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-2">Filter</button>
-            <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-2">Refresh</button>
+
+            <button ml-2 class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-2" @click="getData()">Refresh</button>
+
+            <button float-right class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-2" @click="getData()">Download</button>
         </div>
-        <div class="p-2 overflow-auto">
+
+        <div class="flex-auto h-full overflow-auto p-2">
             <table class="w-full" text-base v-if="data['data'].length !== 0">
 
                 <thead class="bg-gray-200" cursor-pointer>
@@ -112,7 +117,8 @@ watch(url, () => {
             </table>
             <div v-else text-center text-5 text-white p-2 bg-amber>No table data</div>
         </div>
-        <div class="p-4 bg-gray-100 flex justify-between items-center">
+
+        <div class="p-4 bg-gray-100 flex justify-between items-center flex-none">
             <div>
                 <select @change="updateCountPerPage($event.target.value)" v-model="countPerPage" class="border-gray-300 rounded p-2">
                     <option v-for="option in countsPerPageDropdown" :value="option">{{ option }}</option>
@@ -129,6 +135,7 @@ watch(url, () => {
                 <button @click='navigate(true, true)' class="p-2 rounded border border-gray-300 mx-1">>|</button>
             </div>
         </div>
+
     </div>
 </template>
 

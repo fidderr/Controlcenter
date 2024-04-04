@@ -54,10 +54,10 @@ class Controller extends BaseController
         )
         ->paginate($count);
 
-        AlertService::create('error', __('generic_error'));
-        AlertService::create('warning', __('generic_error'));
-        AlertService::create('info', __('generic_error'));
-        AlertService::create('success', __('generic_error'));
+        // AlertService::create('error', __('generic_error'));
+        // AlertService::create('warning', __('generic_error'));
+        // AlertService::create('info', __('generic_error'));
+        // AlertService::create('success', __('generic_error'));
         // return response()->json(AlertService::get(), 403);
 
         return response()->json($data);
