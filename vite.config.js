@@ -5,8 +5,8 @@ import UnoCSS from 'unocss/vite';
 import {presetUno, transformerDirectives, presetAttributify, presetIcons} from 'unocss';
 
 const safelistEffects = ['hover','focus','group-hover','active'];
-const safelistColors = ['red','yellow','blue','green'];
-const safelistColorRanges = ['100','200','300','400','500','600','700','800','900'];
+const safelistColors = ['red','yellow','blue','green', 'orange', 'gray'];
+const safelistColorRanges = ['50', '100','200','300','400','500','600','700','800','900'];
 const safelistTypes = ['b','bg','text','color'];
 
 let safelistArray = [];
