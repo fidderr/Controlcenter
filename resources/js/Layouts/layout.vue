@@ -8,6 +8,9 @@ var isMenuOpen = ref(false);
 var currentMainMenuIndex = ref(null);
 var currentMenuIndex = ref(null);
 
+var hoveringMainMenuIndex = ref(null);
+var hoveringMenuIndex = ref(null);
+
 const profileMenuClick = () => {
     if(isProfileMenuOpen.value) {
         isProfileMenuOpen.value = false;
@@ -39,14 +42,49 @@ const setSidebar = () => {
             if(route(menu.route) === window.location.href) {
                 currentMainMenuIndex.value = mainIndex;
                 currentMenuIndex.value = menuIndex;
+
+                hoveringMainMenuIndex.value = mainIndex;
+                hoveringMenuIndex.value = menuIndex;
             }
         }
+    }
+};
+
+const getMenuClass = (mainMenuIndex, menuIndex) => {
+    console.log({mainMenuIndex, menuIndex}, );
+    if(currentMainMenuIndex.value === mainMenuIndex && hoveringMenuIndex.value === menuIndex && currentMenuIndex.value === menuIndex) {
+        return 'bg-orange-100';
+    }
+    else if (currentMainMenuIndex.value === mainMenuIndex && currentMenuIndex.value === menuIndex) {
+          return 'bg-orange-50';
+    }
+    else if (hoveringMenuIndex.value === menuIndex) {
+        return 'bg-gray-200';
+    }
+};
+
+const getMainMenuClass = (mainMenuIndex) => {
+    if(currentMainMenuIndex.value === mainMenuIndex && hoveringMainMenuIndex.value == mainMenuIndex) {
+        return 'bg-orange-100';
+    }
+    else if (currentMainMenuIndex.value === mainMenuIndex) {
+        return 'bg-orange-50';
+    }
+    else if (hoveringMainMenuIndex.value == mainMenuIndex) {
+        return 'bg-gray-200';
     }
 };
 
 watch($mainMenus, () => {
   setSidebar();
 }, { immediate: true });
+
+watch(isMenuOpen, (value) => {
+  if(value === false) {
+        hoveringMainMenuIndex.value = currentMainMenuIndex.value;
+        hoveringMenuIndex.value = currentMenuIndex.value;
+  }
+});
 </script>
 
 <template>
@@ -68,7 +106,7 @@ watch($mainMenus, () => {
                         'i-ph-caret-down' : isMenuOpen
                     }"></i>
 
-                    <div cursor-default v-if="isMenuOpen" class="fixed top-10 left-0 w-full h-full bg-[rgba(249,250,251,0.8)]">
+                    <!-- <div cursor-default v-if="isMenuOpen" class="fixed top-10 left-0 w-full h-full bg-[rgba(249,250,251,0.8)]">
                         <div class="p-4 bg-background flex flex-wrap items-start justify-center gap-8 text-black" v-on:click.stop>
                             <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="mainMenuIndex" class="flex flex-col items-center gap-1">
                                 <div class="font-bold flex items-center gap-2">
@@ -82,7 +120,38 @@ watch($mainMenus, () => {
                                 </div>
                             </div>
                         </div>
+                    </div> -->
+
+
+
+                    <div cursor-default v-if="isMenuOpen" class="fixed top-10 left-0 w-full h-full bg-[rgba(249,250,251,0.8)]" text-black>
+                        <div class="p-4 flex gap-8" bg-background v-on:click.stop>
+                            <!-- Main Menus Container -->
+                            <div class="flex flex-col gap-1">
+                                <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="`mainMenu-${mainMenuIndex}`" class="font-bold flex items-center gap-2 p-2 px-10 rounded-2" :class="getMainMenuClass(mainMenuIndex)" @mouseenter="hoveringMainMenuIndex = mainMenuIndex"
+                                    @mouseleave="hoveringMenuIndex = null">
+                                    <i :class="mainMenu.hoofdmenu_icon"></i>
+                                    {{ mainMenu.hoofdmenu_naam }}
+                                </div>
+                            </div>
+
+                            <!-- Sub-Menus Container, shown on hover -->
+                            <div class="gap-2" bg-background>
+                                <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="`subMenu-${mainMenuIndex}`" flex-col gap-1
+                                :class="{
+                                    'hidden': hoveringMainMenuIndex != mainMenuIndex,
+                                    'flex': hoveringMainMenuIndex == mainMenuIndex
+                                    }">
+                                    <Link v-for="(menu, menuIndex) in mainMenu.items" @mouseenter="hoveringMenuIndex = menuIndex"
+                                    @mouseleave="hoveringMenuIndex = null" :key="`menu-${menuIndex}`" :href="route(menu.route)" class="p-2 px-10 cursor-pointer rounded-2" :class="getMenuClass(mainMenuIndex, menuIndex)" as="button">
+                                        {{ menu.menu_naam }}
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
+
                 </HeaderBox>
 
                 <div h-full data-slot="header"></div>
