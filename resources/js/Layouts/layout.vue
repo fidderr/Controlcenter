@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { Link, Head, router } from '@inertiajs/vue3';
 
 var isProfileMenuOpen = ref(false);
@@ -51,33 +51,32 @@ const setSidebar = () => {
 };
 
 const getMenuClass = (mainMenuIndex, menuIndex) => {
-    console.log({mainMenuIndex, menuIndex}, );
-    if(currentMainMenuIndex.value === mainMenuIndex && hoveringMenuIndex.value === menuIndex && currentMenuIndex.value === menuIndex) {
-        return 'bg-orange-100';
+    var classes = '';
+
+    if(currentMainMenuIndex.value === mainMenuIndex && currentMenuIndex.value === menuIndex) {
+        classes += ' font-bold'
     }
-    else if (currentMainMenuIndex.value === mainMenuIndex && currentMenuIndex.value === menuIndex) {
-          return 'bg-orange-50';
+
+    if (hoveringMenuIndex.value === menuIndex) {
+        classes += ' bg-gray-200'
     }
-    else if (hoveringMenuIndex.value === menuIndex) {
-        return 'bg-gray-200';
-    }
+
+    return classes;
 };
 
 const getMainMenuClass = (mainMenuIndex) => {
-    if(currentMainMenuIndex.value === mainMenuIndex && hoveringMainMenuIndex.value == mainMenuIndex) {
-        return 'bg-orange-100';
-    }
-    else if (currentMainMenuIndex.value === mainMenuIndex) {
-        return 'bg-orange-50';
-    }
-    else if (hoveringMainMenuIndex.value == mainMenuIndex) {
-        return 'bg-gray-200';
-    }
-};
+    var classes = '';
 
-watch($mainMenus, () => {
-  setSidebar();
-}, { immediate: true });
+    if(currentMainMenuIndex.value === mainMenuIndex) {
+        classes += ' font-bold'
+    }
+
+    if(hoveringMainMenuIndex.value == mainMenuIndex) {
+        classes += ' bg-gray-200'
+    }
+
+    return classes;
+};
 
 watch(isMenuOpen, (value) => {
   if(value === false) {
@@ -85,6 +84,26 @@ watch(isMenuOpen, (value) => {
         hoveringMenuIndex.value = currentMenuIndex.value;
   }
 });
+
+const handleKeyPress = (event) => {
+    // F1 key
+    if (event.key === 'F1' || event.code === 'F1') {
+        event.preventDefault(); // Prevent the default F1 action
+        isMenuOpen.value = !isMenuOpen.value;
+    }
+};
+
+onMounted(() => {
+    window.addEventListener('keydown', handleKeyPress);
+    });
+
+onBeforeUnmount(() => {
+    window.removeEventListener('keydown', handleKeyPress);
+});
+
+watch($mainMenus, () => {
+  setSidebar();
+}, { immediate: true });
 </script>
 
 <template>
@@ -122,13 +141,11 @@ watch(isMenuOpen, (value) => {
                         </div>
                     </div> -->
 
-
-
                     <div cursor-default v-if="isMenuOpen" class="fixed top-10 left-0 w-full h-full bg-[rgba(249,250,251,0.8)]" text-black>
-                        <div class="p-4 flex gap-8" bg-background v-on:click.stop>
+                        <div class="p-4 flex gap-2" bg-background v-on:click.stop>
                             <!-- Main Menus Container -->
-                            <div class="flex flex-col gap-1">
-                                <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="`mainMenu-${mainMenuIndex}`" class="font-bold flex items-center gap-2 p-2 px-10 rounded-2" :class="getMainMenuClass(mainMenuIndex)" @mouseenter="hoveringMainMenuIndex = mainMenuIndex"
+                            <div class="flex flex-col gap-1" p-r-2 b-r="1 solid gray-200">
+                                <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="`mainMenu-${mainMenuIndex}`" class="flex items-center gap-2 p-2 px-10 rounded-2" :class="getMainMenuClass(mainMenuIndex)" @mouseenter="hoveringMainMenuIndex = mainMenuIndex;hoveringMenuIndex = null"
                                     @mouseleave="hoveringMenuIndex = null">
                                     <i :class="mainMenu.hoofdmenu_icon"></i>
                                     {{ mainMenu.hoofdmenu_naam }}
@@ -136,7 +153,7 @@ watch(isMenuOpen, (value) => {
                             </div>
 
                             <!-- Sub-Menus Container, shown on hover -->
-                            <div class="gap-2" bg-background>
+                            <div bg-background>
                                 <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="`subMenu-${mainMenuIndex}`" flex-col gap-1
                                 :class="{
                                     'hidden': hoveringMainMenuIndex != mainMenuIndex,
@@ -150,8 +167,6 @@ watch(isMenuOpen, (value) => {
                             </div>
                         </div>
                     </div>
-
-
                 </HeaderBox>
 
                 <div h-full data-slot="header"></div>
