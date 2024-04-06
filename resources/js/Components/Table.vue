@@ -81,22 +81,20 @@ watch(url, () => {
 </script>
 
 <template>
-    <div class="border border-gray-300 rounded-2 flex flex-col h-full max-h-full bg-background">
+    <div rounded-2 flex flex-col h-full max-h-full bg-background>
 
-        <div class="bg-gray-100 p-4 justify-between items-center flex-none">
-            <button class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-2">Filter</button>
-
-            <button ml-2 class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-2" @click="getData()">Refresh</button>
-
-            <button float-right class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-2" @click="getData()">Download</button>
+        <div bg-gray-100 p-4 justify-between items-center flex-none>
+            <Button theme="blue">Filter</Button>
+            <Button ml2 @click="getData()" theme="blue">Refresh</Button>
+            <Button float-right theme="green">Download</Button>
         </div>
 
-        <div class="flex-auto h-full overflow-auto p-2">
-            <table class="w-full" text-base v-if="data['data'].length !== 0">
+        <div flex-auto h-full overflow-auto p-2>
+            <table w-full text-base v-if="data['data'].length !== 0">
 
-                <thead class="bg-gray-200" cursor-pointer>
+                <thead bg-gray-200 cursor-pointer>
                     <tr>
-                        <th class="p-3 text-left" v-for="(row, index) in data['data'][0]" :key="'header-' + index" :class="{'bg-gray-300': currentSort.index == index}" @click="changeSort(index)">
+                        <th p-3 text-left v-for="(row, index) in data['data'][0]" :key="'header-' + index" :class="{'bg-gray-300': currentSort.index == index}" @click="changeSort(index)">
                             {{ __(index) }}
                             <i inline-block :class="{
                                 'i-ph-sort-ascending': currentSort.index == index && currentSort.direction === 'asc',
@@ -108,7 +106,7 @@ watch(url, () => {
 
                 <tbody text-3.5>
                     <tr v-for="(row, rowIndex) in data['data']" :key="'row-' + rowIndex" :class="{'bg-gray-50': rowIndex % 2 === 0, 'hover:bg-gray-100': true}">
-                        <td class="p-3 text-left border-b border-gray-200" v-for="(value, valueIndex) in row" :key="'cell-' + rowIndex + '-' + valueIndex">
+                        <td p-3 text-left rounded-2 v-for="(value, valueIndex) in row" :key="'cell-' + rowIndex + '-' + valueIndex">
                             {{ value }}
                         </td>
                     </tr>
@@ -118,21 +116,21 @@ watch(url, () => {
             <div v-else text-center text-5 text-white p-2 bg-amber>No table data</div>
         </div>
 
-        <div class="p-4 bg-gray-100 flex justify-between items-center flex-none">
+        <div p-4 bg-gray-100 flex justify-between items-center flex-none>
             <div>
-                <select @change="updateCountPerPage($event.target.value)" v-model="countPerPage" class="border-gray-300 rounded p-2">
+                <select @change="updateCountPerPage($event.target.value)" v-model="countPerPage" border-gray-300 rounded p-2>
                     <option v-for="option in countsPerPageDropdown" :value="option">{{ option }}</option>
                 </select>
                 <span pl-2>{{ data['from'] }} - {{ data['to'] }} ({{ data['total'] }})</span>
             </div>
             <div>
-                <button @click='navigate(false, true)' class="p-2 rounded border border-gray-300 mx-1">|<</button>
-                <button @click='navigate(false, false)' class="p-2 rounded border border-gray-300 mx-1"><</button>
-                <select @change="updateCurrentPage($event.target.value)" v-model="currentPage" class="border-gray-300 rounded p-2">
+                <button @click='navigate(false, true)' p-2 rounded-2 mx-1>|<</button>
+                <button @click='navigate(false, false)' p-2 rounded-2 mx-1><</button>
+                <select @change="updateCurrentPage($event.target.value)" v-model="currentPage" border-gray-300 rounded p-2>
                     <option v-for="option in pageCountDropdown" :value="option">{{ option }}</option>
                 </select>
-                <button @click='navigate(true, false)' class="p-2 rounded border border-gray-300 mx-1">></button>
-                <button @click='navigate(true, true)' class="p-2 rounded border border-gray-300 mx-1">>|</button>
+                <button @click='navigate(true, false)' p-2 rounded-2 mx-1>></button>
+                <button @click='navigate(true, true)' p-2 rounded-2 mx-1>>|</button>
             </div>
         </div>
 

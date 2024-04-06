@@ -109,12 +109,12 @@ watch($mainMenus, () => {
 <template>
     <Head :title="currentPageName" />
     <keep-alive>
-        <div class="h-screen flex flex-col">
-            <header class="h-10 max-h-10 bg-primary flex items-center select-none">
+        <div h-screen flex flex-col>
+            <header h-10 max-h-10 bg-primary flex items-center select-none>
                 <HeaderBox>
-                    <Link :href="route('/')" method="get" as="button" class="h-full inline-flex items-center">
-                        <img src="assets/logo-large.svg" alt="Logo" class="hidden md:block h-8">
-                        <img src="assets/logo-small.png" alt="Logo" class="block md:hidden h-8">
+                    <Link :href="route('/')" method="get" as="button" h-full inline-flex items-center>
+                        <img src="assets/logo-large.svg" alt="Logo" hidden md:block h-8>
+                        <img src="assets/logo-small.png" alt="Logo" block md:hidden h-8>
                     </Link>
                 </HeaderBox>
 
@@ -141,11 +141,11 @@ watch($mainMenus, () => {
                         </div>
                     </div> -->
 
-                    <div cursor-default v-if="isMenuOpen" class="fixed top-10 left-0 w-full h-full bg-[rgba(249,250,251,0.8)]" text-black>
-                        <div class="p-4 flex gap-2" bg-background v-on:click.stop>
+                    <div cursor-default v-if="isMenuOpen" class="bg-[rgba(249,250,251,0.8)]" fixed top-10 left-0 w-full h-full text-black>
+                        <div p-4 flex gap-2 bg-background v-on:click.stop>
                             <!-- Main Menus Container -->
-                            <div class="flex flex-col gap-1" p-r-2 b-r="1 solid gray-200">
-                                <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="`mainMenu-${mainMenuIndex}`" class="flex items-center gap-2 p-2 px-10 rounded-2" :class="getMainMenuClass(mainMenuIndex)" @mouseenter="hoveringMainMenuIndex = mainMenuIndex;hoveringMenuIndex = null"
+                            <div flex flex-col gap-1 p-r-2 b-r="1 solid gray-200">
+                                <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="`mainMenu-${mainMenuIndex}`" flex items-center gap-2 p-2 px-10 rounded-2 :class="getMainMenuClass(mainMenuIndex)" @mouseenter="hoveringMainMenuIndex = mainMenuIndex;hoveringMenuIndex = null"
                                     @mouseleave="hoveringMenuIndex = null">
                                     <i :class="mainMenu.hoofdmenu_icon"></i>
                                     {{ mainMenu.hoofdmenu_naam }}
@@ -160,7 +160,7 @@ watch($mainMenus, () => {
                                     'flex': hoveringMainMenuIndex == mainMenuIndex
                                     }">
                                     <Link v-for="(menu, menuIndex) in mainMenu.items" @mouseenter="hoveringMenuIndex = menuIndex"
-                                    @mouseleave="hoveringMenuIndex = null" :key="`menu-${menuIndex}`" :href="route(menu.route)" class="p-2 px-10 cursor-pointer rounded-2" :class="getMenuClass(mainMenuIndex, menuIndex)" as="button">
+                                    @mouseleave="hoveringMenuIndex = null" :key="`menu-${menuIndex}`" :href="route(menu.route)" p-2 px-10 cursor-pointer rounded-2 :class="getMenuClass(mainMenuIndex, menuIndex)" as="button">
                                         {{ menu.menu_naam }}
                                     </Link>
                                 </div>
@@ -199,7 +199,7 @@ watch($mainMenus, () => {
                 </HeaderBox>
             </header>
 
-            <main class="main-content flex-1 overflow-auto p2">
+            <main flex-1 overflow-auto p2>
                 <div h-full>
                     <slot/>
                 </div>

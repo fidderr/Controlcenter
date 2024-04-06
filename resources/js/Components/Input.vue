@@ -20,7 +20,7 @@ defineExpose({ focus: () => input.value.focus() });
     <input
         mb-2
         b="background-dark solid 2 hover:action focus:action-active rounded-2"
-        p-2
+        px4 py1.5
         text-5
         outline-none
         :value="modelValue"

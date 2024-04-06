@@ -24,7 +24,7 @@ const submit = () => {
                 <div flex flex-col>
                     <Input type="text" placeholder="Username" v-model="form.login"/>
                     <Input type="password" placeholder="Password" v-model="form.password" />
-                    <Button type="submit">Login</Button>
+                    <Button theme="action" type="submit">Login</Button>
                 </div>
             </div>
         </div>
