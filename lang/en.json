@@ -1,14 +1,39 @@
 {
-    "login":               "Login",
-    "log_in":              "Sign in",
-    "logout":              "Logout",
-    "setup_2fa":           "Set up 2fa",
-    "password":            "Password",
-    "dashboard":           "Dashboard",
-    "agent-managment":     "Agent managment",
-    "agentstatus":         "Agent status",
-    "agents":              "Agents",
-    "agent_id":            "Agent id",
-    "naam":                "Name",
-    "generic_error":       "Something went wrong on our end. Please try again later. If the problem persists, feel free to contact our support team for assistance."
+    "LOGIN": "Default login translations",
+
+    "login":                    "Login",
+    "log_in":                   "Sign in",
+    "logout":                   "Logout",
+    "setup_2fa":                "Set up 2fa",
+    "password":                 "Password",
+
+
+    "MAIN-MENUS": "Main menu translations",
+
+    "dashboard":                "Dashboard",
+    "agent-managment":          "Agent managment",
+    "callcenter-managment":     "Callcenter managment",
+    "project-managment":        "Project managment",
+    "operation-managment":      "Operation managment",
+    "reporting":                "Reporting",
+    "custom-reporting":         "Custom reporting",
+    "settings":                 "Settings",
+    "license-managment":        "License managment",
+
+
+    "MENUS": "Menu translations",
+
+    "agents":                   "Agents",
+    "agent-status":             "Agent status",
+
+
+    "ERRORS": "Error translations",
+
+    "generic_error":            "Something went wrong on our end. Please try again later. If the problem persists, feel free to contact our support team for assistance.",
+
+
+    "DEFAULT": "Default translations",
+
+    "agent_id":                 "Agent id",
+    "naam":                     "Name"
 }

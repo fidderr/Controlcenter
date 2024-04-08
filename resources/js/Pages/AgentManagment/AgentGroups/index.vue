@@ -4,6 +4,6 @@
 
 <template>
     <div h-full>
-        {{ __('dashboard') }}
+        {{ $currentPageName }}
     </div>
 </template>

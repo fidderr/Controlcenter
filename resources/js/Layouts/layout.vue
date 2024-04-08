@@ -5,9 +5,6 @@ import { Link, Head, router } from '@inertiajs/vue3';
 var isProfileMenuOpen = ref(false);
 var isMenuOpen = ref(false);
 
-var currentMainMenuIndex = ref(null);
-var currentMenuIndex = ref(null);
-
 var hoveringMainMenuIndex = ref(null);
 var hoveringMenuIndex = ref(null);
 
@@ -23,37 +20,10 @@ const changeLanguage = (language) => {
     });
 }
 
-const currentPageName = computed(() => {
-    isMenuOpen.value = false;
-    if(currentMainMenuIndex.value !== null && currentMainMenuIndex.value !== undefined) {
-        if(currentMenuIndex.value !== null && currentMenuIndex.value !== undefined) {
-            return $mainMenus.value[currentMainMenuIndex.value]['items'][currentMenuIndex.value].menu_naam;
-        }
-        return $mainMenus.value[currentMainMenuIndex.value]['items'][0].menu_naam;
-    }
-    return 'Controlcenter';
-});
-
-const setSidebar = () => {
-    for (let mainIndex = 0; mainIndex < $mainMenus.value.length; mainIndex++) {
-        const mainMenu = $mainMenus.value[mainIndex];
-        for (let menuIndex = 0; menuIndex < mainMenu.items.length; menuIndex++) {
-            const menu = mainMenu.items[menuIndex];
-            if(route(menu.route) === window.location.href) {
-                currentMainMenuIndex.value = mainIndex;
-                currentMenuIndex.value = menuIndex;
-
-                hoveringMainMenuIndex.value = mainIndex;
-                hoveringMenuIndex.value = menuIndex;
-            }
-        }
-    }
-};
-
 const getMenuClass = (mainMenuIndex, menuIndex) => {
     var classes = '';
 
-    if(currentMainMenuIndex.value === mainMenuIndex && currentMenuIndex.value === menuIndex) {
+    if($currentMainMenuIndex.value === mainMenuIndex && $currentMenuIndex.value === menuIndex) {
         classes += ' font-bold'
     }
 
@@ -67,7 +37,7 @@ const getMenuClass = (mainMenuIndex, menuIndex) => {
 const getMainMenuClass = (mainMenuIndex) => {
     var classes = '';
 
-    if(currentMainMenuIndex.value === mainMenuIndex) {
+    if($currentMainMenuIndex.value === mainMenuIndex) {
         classes += ' font-bold'
     }
 
@@ -77,13 +47,6 @@ const getMainMenuClass = (mainMenuIndex) => {
 
     return classes;
 };
-
-watch(isMenuOpen, (value) => {
-  if(value === false) {
-        hoveringMainMenuIndex.value = currentMainMenuIndex.value;
-        hoveringMenuIndex.value = currentMenuIndex.value;
-  }
-});
 
 const handleKeyPress = (event) => {
     // F1 key
@@ -101,13 +64,20 @@ onBeforeUnmount(() => {
     window.removeEventListener('keydown', handleKeyPress);
 });
 
-watch($mainMenus, () => {
-  setSidebar();
-}, { immediate: true });
+watch(isMenuOpen, (value) => {
+  if(value === false) {
+        hoveringMainMenuIndex.value = $currentMainMenuIndex.value;
+        hoveringMenuIndex.value = $currentMenuIndex.value;
+  }
+});
+
+watch($currentPageName, (value) => {
+    isMenuOpen.value = false;
+});
 </script>
 
 <template>
-    <Head :title="currentPageName" />
+    <Head :title="$currentPageName" />
     <keep-alive>
         <div h-screen flex flex-col>
             <header h-10 max-h-10 bg-primary flex items-center select-none>
@@ -119,27 +89,11 @@ watch($mainMenus, () => {
                 </HeaderBox>
 
                 <HeaderBox m-l-2 v-on:click="isMenuOpen = !isMenuOpen">
-                    <div pr-2> {{ currentPageName }}</div>
+                    <div pr-2> {{ $currentPageName }}</div>
                     <i :class="{
                         'i-ph-caret-up': !isMenuOpen,
                         'i-ph-caret-down' : isMenuOpen
                     }"></i>
-
-                    <!-- <div cursor-default v-if="isMenuOpen" class="fixed top-10 left-0 w-full h-full bg-[rgba(249,250,251,0.8)]">
-                        <div class="p-4 bg-background flex flex-wrap items-start justify-center gap-8 text-black" v-on:click.stop>
-                            <div v-for="(mainMenu, mainMenuIndex) in $mainMenus.value" :key="mainMenuIndex" class="flex flex-col items-center gap-1">
-                                <div class="font-bold flex items-center gap-2">
-                                    <i :class="mainMenu.hoofdmenu_icon"></i>
-                                    {{ mainMenu.hoofdmenu_naam }}
-                                </div>
-                                <div class="flex flex-col items-center text-center text-4.5 gap-1 w-full">
-                                    <Link as="button" v-for="(menu, menuIndex) in mainMenu.items" :key="menuIndex" class="hover-clickable w-full" :href="route(menu.route)">
-                                        <span class="hover-clickable-target">{{ menu.menu_naam }}</span>
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
 
                     <div cursor-default v-if="isMenuOpen" class="bg-[rgba(249,250,251,0.8)]" fixed top-10 left-0 w-full h-full text-black>
                         <div p-4 flex gap-2 bg-background v-on:click.stop>

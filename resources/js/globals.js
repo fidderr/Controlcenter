@@ -29,7 +29,33 @@ const user = computed(() => {
 });
 
 const mainMenus = computed(() => {
-  return usePage().props.mainMenus;
+  return Object.values(usePage().props.mainMenus);
+});
+
+const currentMainMenuIndex = computed(() => {
+    if (mainMenus.value && mainMenus.value.length) {
+        return mainMenus.value.findIndex(mainMenu => {
+            return mainMenu.items.some(menu => route(menu.route) === window.location.href);
+        });
+    }
+    return null;
+});
+
+const currentMenuIndex = computed(() => {
+    if (currentMainMenuIndex.value !== null) {
+      const mainMenu = mainMenus.value[currentMainMenuIndex.value];
+      return mainMenu.items.findIndex(menu => route(menu.route) === window.location.href);
+    }
+    return null;
+});
+
+const currentPageName = computed(() => {
+    if (currentMainMenuIndex.value !== null && currentMenuIndex.value !== null) {
+        const mainMenu = mainMenus.value[currentMainMenuIndex.value];
+        const menuItem = mainMenu.items[currentMenuIndex.value];
+        return menuItem.menu_naam;
+    }
+    return 'Controlcenter'
 });
 
 const errors = computed(() => {
@@ -90,6 +116,9 @@ window.__ = __;
 window.createAlert = createAlert;
 window.$user = user;
 window.$mainMenus = mainMenus;
+window.$currentMainMenuIndex = currentMainMenuIndex;
+window.$currentMenuIndex = currentMenuIndex;
+window.$currentPageName = currentPageName;
 
 // make global inside of vue
 export default {
@@ -99,5 +128,10 @@ export default {
     app.config.globalProperties.createAlert = createAlert;
     app.config.globalProperties.$user = user;
     app.config.globalProperties.$mainMenus = mainMenus;
+    app.config.globalProperties.$currentMainMenuIndex = currentMainMenuIndex;
+    app.config.globalProperties.$currentMenuIndex = currentMenuIndex;
+    Object.defineProperty(app.config.globalProperties, '$currentPageName', { // make string
+        get: () => currentPageName.value,
+    });
   }
 };
