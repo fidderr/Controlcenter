@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\PersonalizationService;
+use App\Models\Agent;
 use App\Services\AlertService;
+use App\Services\PersonalizationService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
-use App\Models\Agent;
-use Illuminate\Validation\ValidationException;
-use Debugbar;
 
 class Controller extends BaseController
 {
@@ -44,15 +42,14 @@ class Controller extends BaseController
         $count = $validatedData['countPerPage'];
         $currentSort = $validatedData['currentSort'];
 
-        $data = Agent::
-        select('agent_id', 'naam', 'login')
-        ->when(
-            $currentSort['index'] !== null && in_array($currentSort['direction'], ['asc', 'desc']),
-            function ($query) use ($currentSort) {
-                $query->orderBy($currentSort['index'], $currentSort['direction']);
-            }
-        )
-        ->paginate($count);
+        $data = Agent::select('agent_id', 'naam', 'login')
+            ->when(
+                $currentSort['index'] !== null && in_array($currentSort['direction'], ['asc', 'desc']),
+                function ($query) use ($currentSort) {
+                    $query->orderBy($currentSort['index'], $currentSort['direction']);
+                }
+            )
+            ->paginate($count);
 
         // AlertService::create('error', __('generic_error'));
         // AlertService::create('warning', __('generic_error'));
@@ -62,5 +59,4 @@ class Controller extends BaseController
 
         return response()->json($data);
     }
-
 }
