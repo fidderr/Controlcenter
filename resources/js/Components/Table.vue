@@ -136,5 +136,3 @@ watch(url, () => {
 
     </div>
 </template>
-
-

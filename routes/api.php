@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\AgentManagment\AgentsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -21,5 +22,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // });
     Route::post('/personalization', [Controller::class, 'personalization'])->name('personalization');
 
-    Route::post('/table', [Controller::class, 'table'])->name('table');
+    // Main menu 2. agent-managment
+    Route::post('/agents', [AgentsController::class, 'index'])->name('agents');
 });

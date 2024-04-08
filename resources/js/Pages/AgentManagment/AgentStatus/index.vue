@@ -1,3 +1,5 @@
 <template>
-    <Table url="api/table"></Table>
+    <div h-full>
+        {{ $currentPageName }}
+    </div>
 </template>
