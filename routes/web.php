@@ -29,7 +29,6 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('Dashboard/Dashboard/index');
     })->name('dashboard');
 
-
     // Main menu 2. agent-managment
     Route::get('/agents', function () {
         return Inertia::render('AgentManagment/Agents/index');
@@ -50,7 +49,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/agent-groups', function () {
         return Inertia::render('AgentManagment/AgentGroups/index');
     })->name('agent-groups');
-
 
     // Main menu 3. callcenter-managment
     Route::get('/email-templates', function () {
@@ -84,7 +82,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/bulletin-board', function () {
         return Inertia::render('CallcenterManagment/BulletinBoard/index');
     })->name('bulletin-board');
-
 
     // Main menu 4. project-managment
     Route::get('/project-managment', function () {
@@ -127,7 +124,6 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('ProjectManagment/BlacklistManagment/index');
     })->name('blacklist-managment');
 
-
     // Main menu 5. operation-managment
     Route::get('/realtime-monitor', function () {
         return Inertia::render('OperationManagment/RealtimeMonitor/index');
@@ -156,7 +152,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/inbound-managment', function () {
         return Inertia::render('OperationManagment/InboundManagment/index');
     })->name('inbound-managment');
-
 
     // Main menu 6. reporting
     Route::get('/service-level-reporting', function () {
@@ -219,10 +214,7 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('Reporting/ChatHistoryReporting/index');
     })->name('chat-history-reporting');
 
-
     // Main menu 7. custom-reporting
-
-
 
     // Main menu 8. settings
     Route::get('/sip-trunk-managment', function () {
@@ -240,7 +232,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/copy-project', function () {
         return Inertia::render('Settings/CopyProject/index');
     })->name('copy-project');
-
 
     // Main menu 9. license-managment
     Route::get('/license-managment', function () {
